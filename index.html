@@ -70,6 +70,12 @@ p{margin:0}
 .nav a[aria-current="page"]{color:var(--fg); border-bottom-color:var(--accent)}
 .nav .acct-link{color:var(--fg); font-weight:700; border:1.5px solid var(--rule); border-radius:999px; padding:.35rem .9rem}
 .nav .acct-link[aria-current="page"]{border-color:var(--fg)}
+.nav .donate-link{color:#1B2A4A; background:var(--gold); font-weight:700; border:1.5px solid var(--gold); border-radius:999px; padding:.35rem .9rem}
+.nav .donate-link:hover{color:#1B2A4A; filter:brightness(1.06)}
+.nav .donate-link[aria-current="page"]{border-color:var(--fg)}
+.give{display:flex; flex-direction:column; gap:2rem}
+.give .actions{display:flex; flex-wrap:wrap; gap:1rem; align-items:center}
+.give .small-note{max-width:44rem}
 .nav .admin-link{color:var(--accent-text); font-weight:700}
 .ak-modal{position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(16,24,40,.55)}
 .ak-modal .box{background:var(--surface); color:var(--fg); border-radius:16px; padding:1.75rem; width:min(420px,100%); box-shadow:0 20px 50px rgba(0,0,0,.25)}
@@ -482,6 +488,7 @@ body.has-back .page{padding-top:1.75rem}
         <a href="#resources" data-nav="resources" data-t="nav_resources">Resources</a>
         <a href="#faq" data-nav="faq" data-t="nav_faq">FAQ</a>
         <a href="#contact" data-nav="contact" data-t="nav_contact">Contact</a>
+        <a href="#donate" data-nav="donate" class="donate-link" data-t="nav_donate">Donate</a>
         <a href="#learn" data-nav="learn" id="acct-link" class="acct-link">Sign in</a>
         <a href="#admin" data-nav="admin" id="admin-link" class="admin-link" style="display:none">Admin</a>
       </nav>
@@ -614,6 +621,22 @@ body.has-back .page{padding-top:1.75rem}
     <div class="callout"><p data-t="c_status"></p><a class="btn" href="#learn" data-nav="learn" data-t="cta_account"></a></div>
   </main>
 
+  <!-- DONATE -->
+  <main class="page give" id="page-donate" data-page="donate" hidden>
+    <div class="page-head"><h1 data-t="dn_title" tabindex="-1"></h1><p data-t="dn_lede"></p></div>
+    <div class="actions"><a class="btn" href="https://www.zeffy.com/en-US/donation-form/support-autism-kin" target="_blank" rel="noopener" data-t="dn_btn"></a><span class="muted" data-t="dn_monthly"></span></div>
+    <section aria-labelledby="dn-where">
+      <h2 class="section-title" id="dn-where" data-t="dn_where" style="margin-bottom:1.5rem"></h2>
+      <div class="facts">
+        <div><b>$5</b><span data-t="dn_a1"></span></div>
+        <div><b>$10</b><span data-t="dn_a2"></span></div>
+        <div><b>$20</b><span data-t="dn_a3"></span></div>
+        <div><b>$30</b><span data-t="dn_a4"></span></div>
+      </div>
+    </section>
+    <p class="small-note" data-t="dn_note"></p>
+  </main>
+
   <!-- RESOURCES -->
   <main class="page" id="page-resources" data-page="resources" hidden>
     <div class="page-head"><h1 data-t="r_title" tabindex="-1"></h1><p data-t="r_lede"></p></div>
@@ -678,6 +701,7 @@ body.has-back .page{padding-top:1.75rem}
       <a href="#resources" data-nav="resources" data-t="nav_resources"></a>
       <a href="#contact" data-nav="contact" data-t="nav_contact"></a>
       <a href="#faq" data-nav="faq" data-t="nav_faq"></a>
+      <a href="#donate" data-nav="donate" data-t="nav_donate"></a>
       <a href="#privacy" data-nav="privacy" data-t="nav_privacy"></a>
       <span>© 2026 Autism Kin Association</span>
     </div>
@@ -766,6 +790,7 @@ en:{
  d_iep_meeting_prep_t:"Preparing for an IEP meeting", d_iep_meeting_prep_m:"Pillar II", d_iep_meeting_prep_d:"A before, during and after checklist so you can take part as an equal member of your child's school team.",
  d_visual_schedule_kit_t:"Visual schedule starter kit", d_visual_schedule_kit_m:"Pillar III", d_visual_schedule_kit_d:"Five steps to a visual schedule, plus printable first-then board and routine strip templates.",
  back:"Back",
+ nav_donate:"Donate", dn_title:"Help a family take the next step.", dn_lede:"Your gift helps families of children with autism get free caregiver training and guides in English, Spanish and Mandarin, from diagnosis through the years after services end.", dn_btn:"Donate securely with Zeffy", dn_monthly:"Give once or monthly. It takes about a minute.", dn_where:"Where your gift goes", dn_a1:"Prints a set of guides for a family", dn_a2:"Helps a parent join a free workshop", dn_a3:"Adds a visual timer and first-then board to a care package", dn_a4:"Sends a full care package to a family", dn_note:"Donations are processed by Zeffy, a free platform for nonprofits, so all of your gift reaches Autism Kin. At checkout, Zeffy may suggest an optional tip to support its platform; you can change it to $0. Autism Kin Association is a California nonprofit, and our 501(c)(3) application is pending with the IRS. Questions? Email info@autismkin.com.",
  legal:"Autism Kin Association is a California nonprofit public benefit corporation based in Los Angeles. We have not yet received federal tax-exempt status."
 },
 es:{
@@ -835,6 +860,7 @@ es:{
  d_iep_meeting_prep_t:"Cómo prepararse para una reunión del IEP", d_iep_meeting_prep_m:"Pilar II", d_iep_meeting_prep_d:"Una lista para antes, durante y después, para participar como miembro igual del equipo escolar de su hijo.",
  d_visual_schedule_kit_t:"Kit para empezar un horario visual", d_visual_schedule_kit_m:"Pilar III", d_visual_schedule_kit_d:"Cinco pasos para un horario visual, más plantillas para imprimir de primero y luego y de tira de rutina.",
  back:"Atrás",
+ nav_donate:"Donar", dn_title:"Ayude a una familia a dar el siguiente paso.", dn_lede:"Su donación ayuda a familias de niños con autismo a recibir capacitación gratuita para cuidadores y guías en inglés, español y mandarín, desde el diagnóstico hasta los años después de que terminan los servicios.", dn_btn:"Done de forma segura con Zeffy", dn_monthly:"Done una vez o cada mes. Toma alrededor de un minuto.", dn_where:"A dónde va su donación", dn_a1:"Imprime un juego de guías para una familia", dn_a2:"Ayuda a un padre o madre a asistir a un taller gratuito", dn_a3:"Agrega un temporizador visual y un tablero primero-después a un paquete", dn_a4:"Envía un paquete completo a una familia", dn_note:"Las donaciones se procesan a través de Zeffy, una plataforma gratuita para organizaciones sin fines de lucro, así que toda su donación llega a Autism Kin. Al pagar, Zeffy puede sugerir una propina opcional para su plataforma; puede cambiarla a $0. Autism Kin Association es una organización sin fines de lucro de California, y nuestra solicitud 501(c)(3) está pendiente ante el IRS. ¿Preguntas? Escriba a info@autismkin.com.",
  legal:"Autism Kin Association es una corporación sin fines de lucro de beneficio público de California con sede en Los Ángeles. Aún no hemos recibido la exención de impuestos federales."
 },
 zh:{
@@ -904,10 +930,11 @@ zh:{
  d_iep_meeting_prep_t:"IEP会议准备清单", d_iep_meeting_prep_m:"支柱二", d_iep_meeting_prep_d:"会议前、会议中和会议后的清单，帮助您作为平等的一员参与孩子的学校团队。",
  d_visual_schedule_kit_t:"视觉日程表入门工具包", d_visual_schedule_kit_m:"支柱三", d_visual_schedule_kit_d:"制作视觉日程表的五个步骤，并附可打印的“先……再……”板和日常流程条模板。",
  back:"返回",
+ nav_donate:"捐款", dn_title:"帮助一个家庭迈出下一步。", dn_lede:"您的捐款帮助自闭症儿童的家庭获得免费的家长培训和英文、西班牙文、中文指南，从确诊开始，一直陪伴到服务结束之后。", dn_btn:"通过 Zeffy 安全捐款", dn_monthly:"可以一次性捐款，也可以每月捐款，大约只需一分钟。", dn_where:"您的捐款用在哪里", dn_a1:"为一个家庭印制一套指南", dn_a2:"帮助一位家长参加免费讲座", dn_a3:"为关爱礼包添加视觉计时器和“先-后”板", dn_a4:"为一个家庭送出一份完整的关爱礼包", dn_note:"捐款由非营利组织免费平台 Zeffy 处理，您的捐款将全部用于 Autism Kin。结账时，Zeffy 可能会建议您向其平台支付一笔自愿小费，您可以将其改为 $0。Autism Kin Association 是一家加州非营利组织，我们的 501(c)(3) 申请正在美国国税局审核中。如有疑问，请发邮件至 info@autismkin.com。",
  legal:"Autism Kin Association 是一家总部位于洛杉矶的加州公益非营利法人。我们尚未获得联邦免税资格。"
 }};
 
-var currentPage = "home", lang = "en", PAGES = ["home","about","course","resources","faq","contact","learn","privacy","admin"];
+var currentPage = "home", lang = "en", PAGES = ["home","about","course","resources","faq","contact","donate","learn","privacy","admin"];
 function t(k){ return (T[lang] && T[lang][k]) || T.en[k] || ""; }
 
 var PRIVACY = {
@@ -1928,7 +1955,7 @@ function drawAdmin(d, live){
     mrows.map(function(r){ return '<tr><th scope="row">' + r[0] + '</th>' + mon.map(function(m){ return '<td>' + num(mval(m, r[1])) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
 
   // pages + languages
-  var pages = ["home","about","course","resources","faq","contact","learn","privacy"].map(function(p){ return [T.en["nav_" + p] || p, A["pv_" + p] || 0]; }).sort(function(a, b){ return b[1] - a[1]; });
+  var pages = ["home","about","course","resources","faq","contact","donate","learn","privacy"].map(function(p){ return [T.en["nav_" + p] || p, A["pv_" + p] || 0]; }).sort(function(a, b){ return b[1] - a[1]; });
   var pmax = Math.max(1, pages[0][1]);
   var pageList = pages.map(function(p){ return '<li class="frow"><span class="fl">' + esc(p[0]) + '</span><span class="fb" aria-hidden="true"><span style="width:' + Math.round(p[1] / pmax * 100) + '%"></span></span><span class="fn">' + num(p[1]) + '</span></li>'; }).join("");
   var langs = {en:0, es:0, zh:0}; users.forEach(function(p){ if (p && langs[p.lang] !== undefined) langs[p.lang]++; });
