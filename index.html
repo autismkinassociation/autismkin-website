@@ -225,7 +225,34 @@ textarea{min-height:9rem; resize:vertical}
 .callout{background:var(--panel); border-radius:14px; padding:1.25rem 1.5rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem}
 
 /* resources */
-.shelf{border-top:2px solid var(--fg)}
+.shelf{border-top:2px solid var(--fg); display:flex; flex-direction:column}
+.gsearch{margin:0 0 1rem}
+.gs-box{display:flex; align-items:center; gap:.6rem; border:1.5px solid var(--fg); border-radius:999px; padding:.2rem .5rem .2rem 1rem; background:var(--surface); max-width:40rem}
+.gs-box svg{width:20px; height:20px; fill:none; stroke:var(--muted); stroke-width:2; flex:none}
+.gs-box input{flex:1; border:0; background:transparent; font:inherit; font-size:1.05rem; color:var(--fg); padding:.65rem 0; min-width:0; outline:none}
+.gs-box:focus-within{box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent)}
+.gs-box button{font:inherit; font-size:.9rem; border:0; background:transparent; color:var(--muted); cursor:pointer; padding:.4rem .7rem; min-height:40px}
+.gs-chips{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.9rem}
+.gs-chips button{font:inherit; font-size:.95rem; min-height:40px; padding:.35rem .95rem; border-radius:999px; border:1.5px solid var(--rule); background:transparent; color:var(--fg); cursor:pointer}
+.gs-chips button[aria-pressed="true"]{background:var(--fg); color:var(--bg); border-color:var(--fg)}
+#g-results:empty,#g-pages:empty{display:none}
+#g-pages{margin-top:2rem}
+@media (max-width:760px){.gs-chips{flex-wrap:nowrap; overflow-x:auto; margin-right:-1.25rem; padding-right:1.25rem; scrollbar-width:none} .gs-chips button{flex:none}}
+#g-results{margin-top:1.2rem; display:grid; gap:1rem}
+.gs-def{background:var(--panel); border-radius:14px; padding:1rem 1.2rem}
+.gs-def .lab{font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); font-weight:700}
+.gs-def b{font-size:1.15rem}
+.gs-pages h3{font-size:1rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-family:var(--body); font-weight:700; margin-bottom:.4rem}
+.gs-hit{display:block; text-decoration:none; color:inherit; padding:.7rem 0; border-top:1px solid var(--rule)}
+.gs-hit:hover .gs-t{text-decoration:underline}
+.gs-t{font-weight:700} .gs-pg{color:var(--accent-text); font-size:.9rem; margin-left:.4rem}
+.gs-snip{display:block; color:var(--muted); font-size:.95rem; margin-top:.15rem}
+.gs-snip mark{background:color-mix(in srgb, var(--accent) 35%, transparent); color:inherit; border-radius:3px; padding:0 .1em}
+.gs-more{font:inherit; border:0; background:transparent; color:var(--accent-text); text-decoration:underline; cursor:pointer; padding:.4rem 0}
+.doc.gs-hide{display:none}
+.gs-box input:focus,.gs-box input:focus-visible{outline:none; box-shadow:none}
+.gs-box input::-webkit-search-cancel-button{-webkit-appearance:none; display:none}
+.visually-hidden{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 .doc{display:grid; grid-template-columns:4.5rem minmax(0,1fr) auto; gap:1.5rem; align-items:center; padding-block:1.6rem; border-bottom:1px solid var(--rule)}
 .doc-icon{width:4.5rem; aspect-ratio:8.5/11; border-radius:6px; background:var(--surface); border:1px solid var(--rule); position:relative; overflow:hidden; display:flex; align-items:flex-end; justify-content:center; padding-bottom:.55rem}
 .doc-icon::before{content:""; position:absolute; left:0; right:0; top:0; height:6px; background:var(--accent)}
@@ -674,7 +701,16 @@ body.has-back .page{padding-top:1.75rem}
   <!-- RESOURCES -->
   <main class="page" id="page-resources" data-page="resources" hidden>
     <div class="page-head"><h1 data-t="r_title" tabindex="-1"></h1><p data-t="r_lede"></p></div>
+    <div class="gsearch">
+      <label for="g-q" class="visually-hidden" data-t="gs_label"></label>
+      <div class="gs-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="g-q" type="search" autocomplete="off" data-tph="gs_ph"><button type="button" id="g-clear" hidden data-t="gs_clear"></button></div>
+      <div class="gs-chips" id="g-chips" role="group" aria-label="Topics"></div>
+      <div id="g-results" aria-live="polite"></div>
+    </div>
     <section class="shelf" id="shelf" aria-label="Downloads"></section>
+    <p class="small-note" id="g-none" hidden></p>
+    <div id="g-pages"></div>
     <p class="notice" id="dl-status" role="status" hidden></p>
     <section aria-labelledby="v-title" class="callout" style="display:block">
       <h2 id="v-title" style="font-size:1.4rem; margin-bottom:.4rem" data-t="v_title"></h2>
@@ -829,6 +865,7 @@ en:{
  d_visual_schedule_kit_t:"Visual schedules: a family starter kit", d_visual_schedule_kit_m:"Updated · Guide 10 · Pillar III", d_visual_schedule_kit_d:"Why visual supports help, five types, how to make one, printable first-then and routine templates, and 36 common picture cards.",
  back:"Back",
  nav_support:"Find support", bn_title:"Find support in your state", bn_lede:"Free programs and rights for families of children with autism, with a link to each official agency. Pick your state and your child's age.", bn_state:"Your state", bn_age:"Your child's age", bn_all:"All ages", bn_a03:"0 to 3", bn_a35:"3 to 5", bn_asch:"School age", bn_a18:"18 and up", bn_t03:"Ages 0 to 3", bn_t35:"Ages 3 to 5", bn_tsch:"School age", bn_t18:"18 and up", bn_checked:"Last checked", bn_date:"Dec 8, 2026", bn_natdate:" (national programs)", bn_report:"Report an outdated link", bn_official:"Official site →", bn_one:"program", bn_many:"programs", bn_partial:"We've added {st}'s early intervention program and are adding more state programs. The national programs below apply in every state.", bn_notify:"Get an email when it's ready", bn_empty:"No programs listed for this age yet. Try \"All ages.\"", bn_note:"General information, not legal advice. Each agency decides who qualifies. Program details change, so confirm with the agency before you apply.", bn_home:"Find free programs and rights in your state, from early intervention to SSI.", bn_home_btn:"Find support in your state",
+ gs_label:"Search the guides", gs_ph:"Search guides, like \"AAC device\" or \"IEP\"", gs_clear:"Clear", gs_def:"Quick definition", gs_inside:"Inside the guides", gs_page:"page {n}", gs_more:"Show {n} more", gs_none:"No guides match \"{q}\" yet. Try a simpler word like \"school\" or \"speech\", or email info@autismkin.com and tell us what you're looking for.",
  nav_donate:"Donate", dn_title:"Help a family take the next step.", dn_lede:"Your gift helps families of children with autism get free caregiver training and guides in English, Spanish and Mandarin, from diagnosis through the years after services end.", dn_btn:"Donate", dn_monthly:"Give once or monthly. It takes about a minute.", dn_where:"Where your gift goes", dn_a1:"Prints a set of guides for a family", dn_a2:"Helps a parent join a free workshop", dn_a3:"Adds a visual timer and first-then board to a care package", dn_a4:"Sends a full care package to a family", dn_note:"Donations are processed by Zeffy, a free platform for nonprofits, so all of your gift reaches Autism Kin. At checkout, Zeffy may suggest an optional tip to support its platform; you can change it to $0. Autism Kin Association is a California nonprofit, and our 501(c)(3) application is pending with the IRS. Questions? Email info@autismkin.com.",
  legal:"Autism Kin Association is a California nonprofit public benefit corporation based in Los Angeles. We have not yet received federal tax-exempt status."
 },
@@ -901,6 +938,7 @@ es:{
  d_visual_schedule_kit_t:"Horarios visuales: kit de inicio para familias", d_visual_schedule_kit_m:"Actualizada · Guía 10 · Pilar III", d_visual_schedule_kit_d:"Por qué ayudan los apoyos visuales, cinco tipos, cómo hacer uno, plantillas para imprimir y 36 tarjetas con imágenes comunes.",
  back:"Atrás",
  nav_support:"Encontrar apoyo", bn_title:"Encuentre apoyo en su estado", bn_lede:"Programas y derechos gratuitos para familias de niños con autismo, con un enlace a cada agencia oficial. Elija su estado y la edad de su hijo o hija.", bn_state:"Su estado", bn_age:"Edad de su hijo o hija", bn_all:"Todas las edades", bn_a03:"0 a 3", bn_a35:"3 a 5", bn_asch:"Edad escolar", bn_a18:"18 o más", bn_t03:"De 0 a 3 años", bn_t35:"De 3 a 5 años", bn_tsch:"Edad escolar", bn_t18:"18 años o más", bn_checked:"Última revisión:", bn_date:"8 de diciembre de 2026", bn_natdate:" (programas nacionales)", bn_report:"Reportar un enlace desactualizado", bn_official:"Sitio oficial →", bn_one:"programa", bn_many:"programas", bn_partial:"Agregamos el programa de intervención temprana de {st} y estamos agregando más programas estatales. Los programas nacionales a continuación aplican en todos los estados.", bn_notify:"Reciba un correo cuando esté listo", bn_empty:"Aún no hay programas para esta edad. Pruebe \"Todas las edades\".", bn_note:"Información general, no es asesoría legal. Cada agencia decide quién califica. Los detalles de los programas cambian, así que confírmelos con la agencia antes de solicitar.", bn_home:"Encuentre programas y derechos gratuitos en su estado, desde la intervención temprana hasta el SSI.", bn_home_btn:"Encuentre apoyo en su estado",
+ gs_label:"Buscar en las guías", gs_ph:"Busque en las guías, como \"dispositivo\" o \"IEP\"", gs_clear:"Borrar", gs_def:"Definición rápida", gs_inside:"Dentro de las guías", gs_page:"página {n}", gs_more:"Mostrar {n} más", gs_none:"Todavía no hay guías que coincidan con \"{q}\". Pruebe una palabra más sencilla, como \"escuela\" o \"habla\", o escriba a info@autismkin.com para decirnos qué busca.",
  nav_donate:"Donar", dn_title:"Ayude a una familia a dar el siguiente paso.", dn_lede:"Su donación ayuda a familias de niños con autismo a recibir capacitación gratuita para cuidadores y guías en inglés, español y mandarín, desde el diagnóstico hasta los años después de que terminan los servicios.", dn_btn:"Donar", dn_monthly:"Done una vez o cada mes. Toma alrededor de un minuto.", dn_where:"A dónde va su donación", dn_a1:"Imprime un juego de guías para una familia", dn_a2:"Ayuda a un padre o madre a asistir a un taller gratuito", dn_a3:"Agrega un temporizador visual y un tablero primero-después a un paquete", dn_a4:"Envía un paquete completo a una familia", dn_note:"Las donaciones se procesan a través de Zeffy, una plataforma gratuita para organizaciones sin fines de lucro, así que toda su donación llega a Autism Kin. Al pagar, Zeffy puede sugerir una propina opcional para su plataforma; puede cambiarla a $0. Autism Kin Association es una organización sin fines de lucro de California, y nuestra solicitud 501(c)(3) está pendiente ante el IRS. ¿Preguntas? Escriba a info@autismkin.com.",
  legal:"Autism Kin Association es una corporación sin fines de lucro de beneficio público de California con sede en Los Ángeles. Aún no hemos recibido la exención de impuestos federales."
 },
@@ -973,6 +1011,7 @@ zh:{
  d_visual_schedule_kit_t:"视觉时间表：家庭入门工具包", d_visual_schedule_kit_m:"已更新 · 指南 10 · 支柱三", d_visual_schedule_kit_d:"视觉支持为什么有帮助、五种类型、如何制作、可打印模板，以及 36 张常用图片卡。",
  back:"返回",
  nav_support:"查找支持", bn_title:"查找您所在州的支持", bn_lede:"为自闭症儿童家庭提供的免费项目和权利，附各官方机构的链接。请选择您所在的州和孩子的年龄。", bn_state:"您所在的州", bn_age:"孩子的年龄", bn_all:"所有年龄", bn_a03:"0 至 3 岁", bn_a35:"3 至 5 岁", bn_asch:"学龄", bn_a18:"18 岁及以上", bn_t03:"0 至 3 岁", bn_t35:"3 至 5 岁", bn_tsch:"学龄", bn_t18:"18 岁及以上", bn_checked:"最近核查：", bn_date:"2026 年 12 月 8 日", bn_natdate:"（全国项目）", bn_report:"报告失效链接", bn_official:"官方网站 →", bn_one:"个项目", bn_many:"个项目", bn_partial:"我们已加入 {st} 的早期干预项目，并正在加入更多州级项目。以下全国项目适用于所有州。", bn_notify:"准备好后通过电子邮件通知我", bn_empty:"此年龄段暂未列出项目。请尝试“所有年龄”。", bn_note:"本页仅提供一般信息，不构成法律建议。各机构自行决定资格。项目内容可能变化，申请前请向机构确认。（项目说明目前为英文。）", bn_home:"查找您所在州的免费项目和权利，从早期干预到 SSI。", bn_home_btn:"查找您所在州的支持",
+ gs_label:"搜索指南", gs_ph:"搜索指南，例如“沟通板”或“IEP”", gs_clear:"清除", gs_def:"快速释义", gs_inside:"指南内容", gs_page:"第 {n} 页", gs_more:"再显示 {n} 条", gs_none:"暂时没有与“{q}”相符的指南。请试试更简单的词，比如“学校”或“说话”，或发邮件至 info@autismkin.com 告诉我们您在找什么。",
  nav_donate:"捐款", dn_title:"帮助一个家庭迈出下一步。", dn_lede:"您的捐款帮助自闭症儿童的家庭获得免费的家长培训和英文、西班牙文、中文指南，从确诊开始，一直陪伴到服务结束之后。", dn_btn:"捐款", dn_monthly:"可以一次性捐款，也可以每月捐款，大约只需一分钟。", dn_where:"您的捐款用在哪里", dn_a1:"为一个家庭印制一套指南", dn_a2:"帮助一位家长参加免费讲座", dn_a3:"为关爱礼包添加视觉计时器和“先-后”板", dn_a4:"为一个家庭送出一份完整的关爱礼包", dn_note:"捐款由非营利组织免费平台 Zeffy 处理，您的捐款将全部用于 Autism Kin。结账时，Zeffy 可能会建议您向其平台支付一笔自愿小费，您可以将其改为 $0。Autism Kin Association 是一家加州非营利组织，我们的 501(c)(3) 申请正在美国国税局审核中。如有疑问，请发邮件至 info@autismkin.com。",
  legal:"Autism Kin Association 是一家总部位于洛杉矶的加州公益非营利法人。我们尚未获得联邦免税资格。"
 }};
@@ -1176,6 +1215,102 @@ function renderBenefits(){
   document.getElementById("bn-empty").hidden = list.length > 0;
 }
 
+
+/* Guides search and topic filter */
+var GS_TOPICS = [
+ ["all", {en:"All", es:"Todas", zh:"全部"}, null],
+ ["start", {en:"Getting started", es:"Para empezar", zh:"入门"}, ["first-steps","regional-center-call-script","family-glossary"]],
+ ["comm", {en:"Communication and AAC", es:"Comunicación y CAA", zh:"沟通与 AAC"}, ["few-or-no-words","aac-starter-guide","visual-schedule-kit"]],
+ ["signs", {en:"Early signs", es:"Primeras señales", zh:"早期迹象"}, ["noticing-the-signs"]],
+ ["school", {en:"School and IEP", es:"Escuela e IEP", zh:"学校与 IEP"}, ["iep-meeting-prep"]],
+ ["aba", {en:"ABA and therapy", es:"ABA y terapias", zh:"ABA 与治疗"}, ["questions-for-your-aba-team"]],
+ ["home", {en:"At home", es:"En casa", zh:"在家"}, ["carrying-progress-home","visual-schedule-kit"]]
+];
+var GS_TAGS = {
+ "few-or-no-words": "nonverbal non-verbal nonspeaking minimally verbal speech talking talk words language delay late talker echolalia communication speech therapy slp no habla no verbal habla lenguaje palabras comunicación 不说话 说话 语言 沟通 言语",
+ "aac-starter-guide": "aac device talker tablet ipad app speech generating device sgd pecs picture cards picture board sign language signs communication board core words dispositivo tableta tablero de imágenes señas caa 设备 平板 沟通板 图片 手语 aac",
+ "noticing-the-signs": "signs symptoms red flags screening m-chat evaluation diagnosis worried milestones toddler baby early intervention señales síntomas detección evaluación diagnóstico preocupado 迹象 筛查 评估 诊断 里程碑",
+ "first-steps": "diagnosis new diagnosis just diagnosed next steps first steps regional center health plan insurance medi-cal bht aba school folder respite siblings diagnóstico primeros pasos seguro 诊断 第一步 保险 区域中心",
+ "regional-center-call-script": "regional center intake early start call script phone lanterman ipp ifsp appeal fair hearing service coordinator centro regional llamada admisión 区域中心 电话 接案",
+ "family-glossary": "glossary words terms acronyms abbreviations meaning definitions jargon glosario palabras siglas 术语 缩写",
+ "questions-for-your-aba-team": "aba bcba rbt behavior therapy behavioral health treatment bht parent training goals hours insurance therapist terapia conducta capacitación padres 行为治疗 家长培训",
+ "iep-meeting-prep": "iep school special education evaluation assessment district teacher 504 rights timelines meeting accommodations escuela educación especial reunión derechos 学校 特殊教育 会议 权利",
+ "carrying-progress-home": "home routines strategies behavior meltdown tantrum generalization practice siblings hogar rutinas conducta berrinche 在家 日常 策略 行为 崩溃",
+ "visual-schedule-kit": "visual schedule first then board routine pictures picture cards pecs timer transitions printable templates horario visual primero después tarjetas imágenes 视觉时间表 图片卡 模板"
+};
+var gsIdx = null, gsTopic = "all", gsLoading = false;
+function gsLoad(cb){ if (gsIdx) return cb(); if (gsLoading) return; gsLoading = true;
+  fetch("search-index.json").then(function(r){ return r.json(); }).then(function(j){ gsIdx = j; gsLoading = false; cb(); }).catch(function(){ gsLoading = false; }); }
+function gsNorm(t){ return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+function gsEsc(t){ return t.replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+function gsTerms(q){ var n = gsNorm(q).trim(); if (!n) return [];
+  var parts = n.split(/\s+/).filter(function(w){ return w.length > 1 || /[一-鿿]/.test(w); });
+  return parts.length ? parts : [n]; }
+function gsSnippet(text, terms){
+  var n = gsNorm(text), pos = -1, k;
+  for (k = 0; k < terms.length && pos < 0; k++) pos = n.indexOf(terms[k]);
+  var start = Math.max(0, pos - 70), raw = text.slice(start, start + 200);
+  var out = gsEsc((start > 0 ? "…" : "") + raw.replace(/^\d+\s+/, "") + "…");
+  terms.forEach(function(w){ if (w.length < 2 && !/[一-鿿]/.test(w)) return;
+    var re = new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"); out = out.replace(re, "<mark>$1</mark>"); });
+  return out; }
+function renderGuideSearch(){
+  var chips = document.getElementById("g-chips"); if (!chips) return;
+  var L = lang === "es" || lang === "zh" ? lang : "en";
+  chips.textContent = "";
+  GS_TOPICS.forEach(function(tp){ var b = document.createElement("button"); b.type = "button"; b.textContent = tp[1][L];
+    b.setAttribute("aria-pressed", String(gsTopic === tp[0])); b.addEventListener("click", function(){ gsTopic = tp[0]; renderGuideSearch(); }); chips.appendChild(b); });
+  var input = document.getElementById("g-q"); input.placeholder = t("gs_ph");
+  var q = input.value, terms = gsTerms(q), res = document.getElementById("g-results"); res.textContent = ""; document.getElementById("g-pages").textContent = "";
+  document.getElementById("g-clear").hidden = !q;
+  var topicSet = null; GS_TOPICS.forEach(function(tp){ if (tp[0] === gsTopic) topicSet = tp[2]; });
+  var scores = {};
+  if (terms.length){
+    if (!gsIdx){ gsLoad(renderGuideSearch); }
+    DOCS.forEach(function(d){ var key = "d_" + d.slug.replace(/-/g, "_");
+      var hay = gsNorm(GS_TAGS[d.slug] + " " + t(key + "_t") + " " + t(key + "_d") + " " + (T.en[key + "_t"] || "") + " " + (T.en[key + "_d"] || "")), sc = 0;
+      terms.forEach(function(w){ if (hay.indexOf(w) > -1) sc += 5; });
+      if (gsNorm(GS_TAGS[d.slug]).indexOf(gsNorm(q).trim()) > -1) sc += 10;
+      scores[d.slug] = sc; });
+    var hits = [];
+    if (gsIdx){
+      var rows = gsIdx[L] || gsIdx.en;
+      rows.forEach(function(r){ var n = gsNorm(r[2]), sc = 0; terms.forEach(function(w){ if (n.indexOf(w) > -1) sc++; });
+        if (sc === terms.length){ hits.push(r); scores[r[0]] = (scores[r[0]] || 0) + 1; } });
+      // definition card
+      var gl = (gsIdx.gloss[L] || []).concat(L !== "en" ? gsIdx.gloss.en : []), qn = gsNorm(q).trim(), def = null;
+      gl.forEach(function(g){ if (def) return; var a = gsNorm(g[0]).replace(/\s*\(.*\)$/, ""), full = gsNorm(g[1]).replace(/\s*[（(].*[)）]$/, "");
+        if (qn === a || qn === full || gsNorm(g[0]).indexOf("(" + qn + ")") > -1) def = g; });
+      if (def){ var dc = document.createElement("div"); dc.className = "gs-def";
+        dc.innerHTML = '<div class="lab">' + gsEsc(t("gs_def")) + '</div><b>' + gsEsc(def[0]) + '</b>' + (def[1] ? ' <span class="muted">' + gsEsc(def[1]) + '</span>' : "") + '<p style="margin:.3rem 0 0">' + gsEsc(def[2]) + '</p>';
+        res.appendChild(dc); }
+      if (topicSet) hits = hits.filter(function(r){ return topicSet.indexOf(r[0]) > -1; });
+      hits.sort(function(a, b){ return (scores[b[0]] || 0) - (scores[a[0]] || 0); });
+      var per = {}; hits = hits.filter(function(r){ per[r[0]] = (per[r[0]] || 0) + 1; return per[r[0]] <= 2; });
+      if (hits.length){ var box = document.createElement("div"); box.className = "gs-pages";
+        box.innerHTML = '<h3>' + gsEsc(t("gs_inside")) + '</h3>';
+        var shown = 0;
+        hits.forEach(function(r, i){ var d = null; DOCS.forEach(function(x){ if (x.slug === r[0]) d = x; });
+          var fl = d.pages[L] ? L : "en", key = "d_" + r[0].replace(/-/g, "_");
+          var a = document.createElement("a"); a.className = "gs-hit"; a.href = "pdfs/autismkin-" + r[0] + "-" + fl + ".pdf#page=" + r[1]; a.target = "_blank"; a.rel = "noopener";
+          a.innerHTML = '<span class="gs-t">' + gsEsc(t(key + "_t")) + '</span><span class="gs-pg">' + gsEsc(t("gs_page").replace("{n}", r[1])) + '</span><span class="gs-snip">' + gsSnippet(r[2], terms) + '</span>';
+          if (i >= 6) a.hidden = true; box.appendChild(a); });
+        if (hits.length > 6){ var more = document.createElement("button"); more.type = "button"; more.className = "gs-more"; more.textContent = t("gs_more").replace("{n}", hits.length - 6);
+          more.addEventListener("click", function(){ box.querySelectorAll(".gs-hit[hidden]").forEach(function(x){ x.hidden = false; }); more.remove(); }); box.appendChild(more); }
+        document.getElementById("g-pages").appendChild(box); }
+    }
+  }
+  // filter shelf cards
+  var shown = 0, order = [];
+  document.querySelectorAll("#shelf .doc").forEach(function(row, i){ var slug = DOCS[i].slug;
+    var ok = (!topicSet || topicSet.indexOf(slug) > -1) && (!terms.length || (scores[slug] || 0) > 0);
+    row.classList.toggle("gs-hide", !ok); row.style.order = terms.length ? -(scores[slug] || 0) : ""; if (ok) shown++; });
+  var none = document.getElementById("g-none"); none.hidden = shown > 0; none.textContent = t("gs_none").replace("{q}", q);
+}
+document.addEventListener("input", function(e){ if (e.target.id === "g-q"){ gsLoad(function(){}); renderGuideSearch(); } });
+document.addEventListener("focusin", function(e){ if (e.target.id === "g-q") gsLoad(renderGuideSearch); });
+document.addEventListener("click", function(e){ if (e.target.id === "g-clear"){ var i = document.getElementById("g-q"); i.value = ""; renderGuideSearch(); i.focus(); } });
+
 function applyLang(l){
   lang = T[l] ? l : "en";
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
@@ -1184,6 +1319,7 @@ function applyLang(l){
   renderShelf();
   renderPolicy();
   renderBenefits();
+  renderGuideSearch();
   if (window.renderFaq) renderFaq();
   document.querySelectorAll("form .error, form .notice").forEach(function(n){ n.hidden = true; });
   try{ localStorage.setItem("ak-lang", lang); }catch(e){}
