@@ -76,6 +76,22 @@ p{margin:0}
 .give{display:flex; flex-direction:column; gap:2rem}
 .give .actions{display:flex; flex-wrap:wrap; gap:1rem; align-items:center}
 .give .small-note{max-width:44rem}
+.bn{display:flex; flex-direction:column; gap:2rem}
+.bn-controls{display:flex; flex-wrap:wrap; gap:1.5rem; align-items:flex-end}
+.bn-controls label,.bn-controls .bn-lbl{display:block; font-weight:700; margin-bottom:.4rem}
+.bn-controls select{font:inherit; font-size:1rem; min-height:48px; min-width:min(260px,100%); padding:.5rem .75rem; border:1.5px solid var(--fg); border-radius:10px; background:var(--surface); color:var(--fg)}
+.bn-ages{display:flex; flex-wrap:wrap; gap:.5rem}
+.bn-ages button{font:inherit; min-height:44px; padding:.5rem 1rem; border-radius:999px; border:1.5px solid var(--fg); background:var(--surface); color:var(--fg); cursor:pointer}
+.bn-ages button[aria-pressed="true"]{background:var(--fg); color:var(--bg)}
+.bn-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.5rem 1.5rem}
+.bn-head h2{font-size:clamp(1.5rem,2.6vw,1.9rem)}
+.bn-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); gap:1rem}
+.bn-card{background:var(--surface); border:1px solid var(--rule); border-radius:14px; padding:1.25rem; display:flex; flex-direction:column; gap:.6rem}
+.bn-card h3{font-size:1.2rem; margin:0}
+.bn-card p{margin:0; color:var(--muted); flex-grow:1}
+.bn-foot{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem}
+.bn-age{font-size:.9rem; background:var(--panel); border-radius:999px; padding:.2rem .7rem}
+.bn-notice{background:var(--panel); border-radius:12px; padding:1rem 1.25rem}
 .nav .admin-link{color:var(--accent-text); font-weight:700}
 .ak-modal{position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(16,24,40,.55)}
 .ak-modal .box{background:var(--surface); color:var(--fg); border-radius:16px; padding:1.75rem; width:min(420px,100%); box-shadow:0 20px 50px rgba(0,0,0,.25)}
@@ -486,6 +502,7 @@ body.has-back .page{padding-top:1.75rem}
         <a href="#about" data-nav="about" data-t="nav_about">About</a>
         <a href="#course" data-nav="course" data-t="nav_course">Caregiver Course</a>
         <a href="#resources" data-nav="resources" data-t="nav_resources">Resources</a>
+        <a href="#support" data-nav="support" data-t="nav_support">Find support</a>
         <a href="#faq" data-nav="faq" data-t="nav_faq">FAQ</a>
         <a href="#contact" data-nav="contact" data-t="nav_contact">Contact</a>
         <a href="#donate" data-nav="donate" class="donate-link" data-t="nav_donate">Donate</a>
@@ -560,6 +577,8 @@ body.has-back .page{padding-top:1.75rem}
     </div>
     </section>
 
+    <div class="callout"><p data-t="bn_home"></p><a class="btn" href="#support" data-nav="support" data-t="bn_home_btn"></a></div>
+
     <section class="band" id="home-waitlist" aria-labelledby="w-title">
       <div><h2 id="w-title" data-t="w_title"></h2><p class="muted" data-t="w_lede"></p></div>
       <div class="actions" style="align-self:center; justify-content:flex-end">
@@ -619,6 +638,22 @@ body.has-back .page{padding-top:1.75rem}
         <ul><li data-t="cp_1"></li><li data-t="cp_2"></li><li data-t="cp_3"></li><li data-t="cp_4"></li></ul></div>
     </section>
     <div class="callout"><p data-t="c_status"></p><a class="btn" href="#learn" data-nav="learn" data-t="cta_account"></a></div>
+  </main>
+
+  <!-- FIND SUPPORT -->
+  <main class="page bn" id="page-support" data-page="support" hidden>
+    <div class="page-head"><h1 data-t="bn_title" tabindex="-1"></h1><p data-t="bn_lede"></p></div>
+    <div class="bn-controls">
+      <div><label for="bn-state" data-t="bn_state"></label><select id="bn-state"></select></div>
+      <div><span class="bn-lbl" id="bn-age-lbl" data-t="bn_age"></span><div class="bn-ages" role="group" aria-labelledby="bn-age-lbl" id="bn-ages"></div></div>
+    </div>
+    <section aria-labelledby="bn-h" aria-live="polite">
+      <div class="bn-head"><h2 id="bn-h"></h2><p class="small-note"><span data-t="bn_checked"></span> <span id="bn-date"></span> · <a href="mailto:info@autismkin.com?subject=Outdated%20link%20on%20Find%20support" data-t="bn_report"></a></p></div>
+      <div class="bn-notice" id="bn-notice" hidden></div>
+      <div class="bn-grid" id="bn-grid" style="margin-top:1rem"></div>
+      <p class="small-note" id="bn-empty" hidden data-t="bn_empty"></p>
+    </section>
+    <p class="small-note" data-t="bn_note"></p>
   </main>
 
   <!-- DONATE -->
@@ -790,6 +825,7 @@ en:{
  d_iep_meeting_prep_t:"Preparing for an IEP meeting", d_iep_meeting_prep_m:"Pillar II", d_iep_meeting_prep_d:"A before, during and after checklist so you can take part as an equal member of your child's school team.",
  d_visual_schedule_kit_t:"Visual schedule starter kit", d_visual_schedule_kit_m:"Pillar III", d_visual_schedule_kit_d:"Five steps to a visual schedule, plus printable first-then board and routine strip templates.",
  back:"Back",
+ nav_support:"Find support", bn_title:"Find support in your state", bn_lede:"Free programs and rights for families of children with autism, with a link to each official agency. Pick your state and your child's age.", bn_state:"Your state", bn_age:"Your child's age", bn_all:"All ages", bn_a03:"0 to 3", bn_a35:"3 to 5", bn_asch:"School age", bn_a18:"18 and up", bn_t03:"Ages 0 to 3", bn_t35:"Ages 3 to 5", bn_tsch:"School age", bn_t18:"18 and up", bn_checked:"Last checked", bn_date:"Dec 8, 2026", bn_natdate:" (national programs)", bn_report:"Report an outdated link", bn_official:"Official site →", bn_one:"program", bn_many:"programs", bn_partial:"We're still checking {st}'s state programs. Until then, these national programs apply in every state.", bn_notify:"Get an email when it's ready", bn_empty:"No programs listed for this age yet. Try \"All ages.\"", bn_note:"General information, not legal advice. Each agency decides who qualifies. Program details change, so confirm with the agency before you apply.", bn_home:"Find free programs and rights in your state, from early intervention to SSI.", bn_home_btn:"Find support in your state",
  nav_donate:"Donate", dn_title:"Help a family take the next step.", dn_lede:"Your gift helps families of children with autism get free caregiver training and guides in English, Spanish and Mandarin, from diagnosis through the years after services end.", dn_btn:"Donate", dn_monthly:"Give once or monthly. It takes about a minute.", dn_where:"Where your gift goes", dn_a1:"Prints a set of guides for a family", dn_a2:"Helps a parent join a free workshop", dn_a3:"Adds a visual timer and first-then board to a care package", dn_a4:"Sends a full care package to a family", dn_note:"Donations are processed by Zeffy, a free platform for nonprofits, so all of your gift reaches Autism Kin. At checkout, Zeffy may suggest an optional tip to support its platform; you can change it to $0. Autism Kin Association is a California nonprofit, and our 501(c)(3) application is pending with the IRS. Questions? Email info@autismkin.com.",
  legal:"Autism Kin Association is a California nonprofit public benefit corporation based in Los Angeles. We have not yet received federal tax-exempt status."
 },
@@ -860,6 +896,7 @@ es:{
  d_iep_meeting_prep_t:"Cómo prepararse para una reunión del IEP", d_iep_meeting_prep_m:"Pilar II", d_iep_meeting_prep_d:"Una lista para antes, durante y después, para participar como miembro igual del equipo escolar de su hijo.",
  d_visual_schedule_kit_t:"Kit para empezar un horario visual", d_visual_schedule_kit_m:"Pilar III", d_visual_schedule_kit_d:"Cinco pasos para un horario visual, más plantillas para imprimir de primero y luego y de tira de rutina.",
  back:"Atrás",
+ nav_support:"Encontrar apoyo", bn_title:"Encuentre apoyo en su estado", bn_lede:"Programas y derechos gratuitos para familias de niños con autismo, con un enlace a cada agencia oficial. Elija su estado y la edad de su hijo o hija.", bn_state:"Su estado", bn_age:"Edad de su hijo o hija", bn_all:"Todas las edades", bn_a03:"0 a 3", bn_a35:"3 a 5", bn_asch:"Edad escolar", bn_a18:"18 o más", bn_t03:"De 0 a 3 años", bn_t35:"De 3 a 5 años", bn_tsch:"Edad escolar", bn_t18:"18 años o más", bn_checked:"Última revisión:", bn_date:"8 de diciembre de 2026", bn_natdate:" (programas nacionales)", bn_report:"Reportar un enlace desactualizado", bn_official:"Sitio oficial →", bn_one:"programa", bn_many:"programas", bn_partial:"Todavía estamos revisando los programas estatales de {st}. Mientras tanto, estos programas nacionales aplican en todos los estados.", bn_notify:"Reciba un correo cuando esté listo", bn_empty:"Aún no hay programas para esta edad. Pruebe \"Todas las edades\".", bn_note:"Información general, no es asesoría legal. Cada agencia decide quién califica. Los detalles de los programas cambian, así que confírmelos con la agencia antes de solicitar.", bn_home:"Encuentre programas y derechos gratuitos en su estado, desde la intervención temprana hasta el SSI.", bn_home_btn:"Encuentre apoyo en su estado",
  nav_donate:"Donar", dn_title:"Ayude a una familia a dar el siguiente paso.", dn_lede:"Su donación ayuda a familias de niños con autismo a recibir capacitación gratuita para cuidadores y guías en inglés, español y mandarín, desde el diagnóstico hasta los años después de que terminan los servicios.", dn_btn:"Donar", dn_monthly:"Done una vez o cada mes. Toma alrededor de un minuto.", dn_where:"A dónde va su donación", dn_a1:"Imprime un juego de guías para una familia", dn_a2:"Ayuda a un padre o madre a asistir a un taller gratuito", dn_a3:"Agrega un temporizador visual y un tablero primero-después a un paquete", dn_a4:"Envía un paquete completo a una familia", dn_note:"Las donaciones se procesan a través de Zeffy, una plataforma gratuita para organizaciones sin fines de lucro, así que toda su donación llega a Autism Kin. Al pagar, Zeffy puede sugerir una propina opcional para su plataforma; puede cambiarla a $0. Autism Kin Association es una organización sin fines de lucro de California, y nuestra solicitud 501(c)(3) está pendiente ante el IRS. ¿Preguntas? Escriba a info@autismkin.com.",
  legal:"Autism Kin Association es una corporación sin fines de lucro de beneficio público de California con sede en Los Ángeles. Aún no hemos recibido la exención de impuestos federales."
 },
@@ -934,7 +971,7 @@ zh:{
  legal:"Autism Kin Association 是一家总部位于洛杉矶的加州公益非营利法人。我们尚未获得联邦免税资格。"
 }};
 
-var currentPage = "home", lang = "en", PAGES = ["home","about","course","resources","faq","contact","donate","learn","privacy","admin"];
+var currentPage = "home", lang = "en", PAGES = ["home","about","course","resources","faq","contact","donate","support","learn","privacy","admin"];
 function t(k){ return (T[lang] && T[lang][k]) || T.en[k] || ""; }
 
 var PRIVACY = {
@@ -1022,6 +1059,63 @@ function renderShelf(){
   });
 }
 
+/* Find support: benefits by state. Source of truth: Autism Kin Benefits Directory (Google Sheet). */
+var BN_STATES = ["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
+var BN_ALL = ["03","35","sch","18"];
+var BN = [
+ {st:"California", ages:["03"], url:"https://www.dds.ca.gov/", en:["Early intervention","Early Start","California's early intervention program for babies and toddlers with developmental delays, run through regional centers."], es:["Intervención temprana","Early Start","El programa de intervención temprana de California para bebés y niños pequeños con retrasos en el desarrollo, a través de los centros regionales."]},
+ {st:"California", ages:BN_ALL, url:"https://www.dds.ca.gov/rc/", en:["Disability services","Regional Centers","21 nonprofit centers that coordinate services for people with developmental disabilities, including autism, at any age."], es:["Servicios para personas con discapacidad","Centros Regionales","21 centros sin fines de lucro que coordinan servicios para personas con discapacidades del desarrollo, incluido el autismo, a cualquier edad."]},
+ {st:"California", ages:["35","sch","18"], url:"https://www.cde.ca.gov/sp/se/", en:["School services","Special education and IEPs","Free services through your school district, written into an Individualized Education Program (IEP)."], es:["Servicios escolares","Educación especial e IEP","Servicios gratuitos a través de su distrito escolar, establecidos en un Programa de Educación Individualizado (IEP)."]},
+ {st:"California", ages:BN_ALL, url:"https://www.dhcs.ca.gov/services/medi-cal-resources/behavioral-health-treatment/", en:["Health coverage","Medi-Cal","California's Medicaid program. Covers behavioral health treatment, including ABA, for eligible members under 21."], es:["Cobertura médica","Medi-Cal","El programa Medicaid de California. Cubre tratamiento de salud conductual, incluida la terapia ABA, para miembros elegibles menores de 21 años."]},
+ {st:"California", ages:BN_ALL, url:"https://www.cdss.ca.gov/ihss-for-children", en:["Help at home","In-Home Supportive Services (IHSS)","A Medi-Cal program that pays for help at home for eligible children and adults with disabilities."], es:["Ayuda en casa","Servicios de Apoyo en el Hogar (IHSS)","Un programa de Medi-Cal que paga ayuda en casa para niños y adultos elegibles con discapacidades."]},
+ {st:"California", ages:BN_ALL, url:"https://www.calable.ca.gov/", en:["Savings","CalABLE account","A savings account that doesn't count against most benefits, for people whose disability began before age 46."], es:["Ahorros","Cuenta CalABLE","Una cuenta de ahorros que no afecta la mayoría de los beneficios, para personas cuya discapacidad comenzó antes de los 46 años."]},
+ {st:"California", ages:["35","sch","18"], url:"https://www.cde.ca.gov/sp/se/caprntorg.asp", en:["Parent support","Family Empowerment Centers","Free training and support for parents of children and young adults with disabilities, ages 3 to 22."], es:["Apoyo para padres","Centros de Empoderamiento Familiar","Capacitación y apoyo gratuitos para padres de niños y jóvenes con discapacidades, de 3 a 22 años."]},
+ {st:"California", ages:BN_ALL, url:"https://www.disabilityrightsca.org/", en:["Legal help","Disability Rights California","Free legal help when a service is denied or a right is not respected."], es:["Ayuda legal","Disability Rights California","Ayuda legal gratuita cuando se niega un servicio o no se respeta un derecho."]},
+ {st:"*", ages:BN_ALL, url:"https://www.ssa.gov/ssi", en:["Income support","Supplemental Security Income (SSI)","Monthly payments for children and adults with disabilities in families with limited income and savings."], es:["Apoyo de ingresos","Seguridad de Ingreso Suplementario (SSI)","Pagos mensuales para niños y adultos con discapacidades en familias con ingresos y ahorros limitados."]},
+ {st:"*", ages:["35","sch","18"], url:"https://sites.ed.gov/idea/", en:["School services","Special education rights (IDEA)","Every public school must offer free special education to eligible children ages 3 to 21."], es:["Servicios escolares","Derechos de educación especial (IDEA)","Toda escuela pública debe ofrecer educación especial gratuita a niños elegibles de 3 a 21 años."]},
+ {st:"*", ages:BN_ALL, url:"https://www.medicaid.gov/", en:["Health coverage","Your state's Medicaid program","May cover therapies, including ABA, for eligible children."], es:["Cobertura médica","El programa Medicaid de su estado","Puede cubrir terapias, incluida la ABA, para niños elegibles."]},
+ {st:"*", ages:BN_ALL, url:"https://www.ablenrc.org/", en:["Savings","ABLE accounts","Savings accounts that don't count against most benefits; available to residents of every state."], es:["Ahorros","Cuentas ABLE","Cuentas de ahorro que no afectan la mayoría de los beneficios; disponibles para residentes de todos los estados."]}
+];
+var bnState = "California", bnAge = "all";
+function renderBenefits(){
+  var sel = document.getElementById("bn-state"); if (!sel) return;
+  if (!sel.options.length){
+    BN_STATES.forEach(function(n){ var o = document.createElement("option"); o.value = n; o.textContent = n; sel.appendChild(o); });
+    sel.addEventListener("change", function(){ bnState = sel.value; renderBenefits(); });
+  }
+  sel.value = bnState;
+  var L = lang === "es" ? "es" : "en";
+  var ages = document.getElementById("bn-ages"); ages.textContent = "";
+  [["all","bn_all"],["03","bn_a03"],["35","bn_a35"],["sch","bn_asch"],["18","bn_a18"]].forEach(function(a){
+    var b = document.createElement("button"); b.type = "button"; b.textContent = t(a[1]); b.setAttribute("aria-pressed", String(bnAge === a[0]));
+    b.addEventListener("click", function(){ bnAge = a[0]; renderBenefits(); }); ages.appendChild(b);
+  });
+  var hasState = BN.some(function(p){ return p.st === bnState; });
+  var list = BN.filter(function(p){ return (p.st === bnState || p.st === "*") && (bnAge === "all" || p.ages.indexOf(bnAge) >= 0); });
+  document.getElementById("bn-h").textContent = bnState + " · " + list.length + " " + t(list.length === 1 ? "bn_one" : "bn_many");
+  document.getElementById("bn-date").textContent = t("bn_date") + (hasState ? "" : t("bn_natdate"));
+  var note = document.getElementById("bn-notice"); note.hidden = hasState; note.textContent = "";
+  if (!hasState){
+    var tx = document.createElement("span"); tx.textContent = t("bn_partial").split("{st}").join(bnState) + " ";
+    var nb = document.createElement("a"); nb.href = "#support"; nb.textContent = t("bn_notify");
+    nb.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); var f = document.querySelector(".news-signup"); if (f) f.scrollIntoView({behavior:"smooth"}); });
+    note.appendChild(tx); note.appendChild(nb);
+  }
+  var tmap = {"03":"bn_t03","35":"bn_t35","sch":"bn_tsch","18":"bn_t18"};
+  var grid = document.getElementById("bn-grid"); grid.textContent = "";
+  list.forEach(function(p){
+    var c = document.createElement("article"); c.className = "bn-card";
+    var cat = document.createElement("span"); cat.className = "tag"; cat.textContent = p[L][0];
+    var h = document.createElement("h3"); h.textContent = p[L][1];
+    var d = document.createElement("p"); d.textContent = p[L][2];
+    var f = document.createElement("div"); f.className = "bn-foot";
+    var ag = document.createElement("span"); ag.className = "bn-age"; ag.textContent = p.ages.length === 4 ? t("bn_all") : p.ages.map(function(a){ return t(tmap[a]); }).join(" · ");
+    var a = document.createElement("a"); a.href = p.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("bn_official");
+    f.appendChild(ag); f.appendChild(a); c.appendChild(cat); c.appendChild(h); c.appendChild(d); c.appendChild(f); grid.appendChild(c);
+  });
+  document.getElementById("bn-empty").hidden = list.length > 0;
+}
+
 function applyLang(l){
   lang = T[l] ? l : "en";
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
@@ -1029,6 +1123,7 @@ function applyLang(l){
   document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
   renderShelf();
   renderPolicy();
+  renderBenefits();
   if (window.renderFaq) renderFaq();
   document.querySelectorAll("form .error, form .notice").forEach(function(n){ n.hidden = true; });
   try{ localStorage.setItem("ak-lang", lang); }catch(e){}
@@ -1955,7 +2050,7 @@ function drawAdmin(d, live){
     mrows.map(function(r){ return '<tr><th scope="row">' + r[0] + '</th>' + mon.map(function(m){ return '<td>' + num(mval(m, r[1])) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
 
   // pages + languages
-  var pages = ["home","about","course","resources","faq","contact","donate","learn","privacy"].map(function(p){ return [T.en["nav_" + p] || p, A["pv_" + p] || 0]; }).sort(function(a, b){ return b[1] - a[1]; });
+  var pages = ["home","about","course","resources","faq","contact","donate","support","learn","privacy"].map(function(p){ return [T.en["nav_" + p] || p, A["pv_" + p] || 0]; }).sort(function(a, b){ return b[1] - a[1]; });
   var pmax = Math.max(1, pages[0][1]);
   var pageList = pages.map(function(p){ return '<li class="frow"><span class="fl">' + esc(p[0]) + '</span><span class="fb" aria-hidden="true"><span style="width:' + Math.round(p[1] / pmax * 100) + '%"></span></span><span class="fn">' + num(p[1]) + '</span></li>'; }).join("");
   var langs = {en:0, es:0, zh:0}; users.forEach(function(p){ if (p && langs[p.lang] !== undefined) langs[p.lang]++; });
