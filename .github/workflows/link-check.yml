@@ -1,0 +1,35 @@
+name: Weekly link check
+# Every Monday, checks the outside links on the site (state programs, agencies).
+# If any are dead, it opens (or updates) one issue called "Dead links on the site". When all are fine again, it closes it.
+on:
+  schedule:
+    - cron: "0 15 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check links
+        id: check
+        run: node scripts/check-links.mjs --md report.md
+        continue-on-error: true
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Dead links on the site
+          FAILED: ${{ steps.check.outcome == 'failure' }}
+        run: |
+          num=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ "$FAILED" = "true" ]; then
+            if [ -n "$num" ]; then gh issue comment "$num" --body-file report.md
+            else gh issue create --title "$TITLE" --body-file report.md; fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "All links work again. $(head -1 report.md)"
+          fi

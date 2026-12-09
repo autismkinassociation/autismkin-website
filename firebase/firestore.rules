@@ -37,6 +37,7 @@ service cloud.firestore {
       allow create: if request.resource.data.keys().hasOnly(['q','email','lang','status','createdAt'])
         && request.resource.data.q is string && request.resource.data.q.size() > 0 && request.resource.data.q.size() <= 1000
         && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && (request.resource.data.email == '' || request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$'))
         && request.resource.data.lang in ['en','es','zh']
         && request.resource.data.status == 'new'
         && request.resource.data.createdAt == request.time;

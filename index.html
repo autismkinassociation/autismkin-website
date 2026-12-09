@@ -9,16 +9,26 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!--ak:head (written by scripts/build-pages.mjs from T: edit the words there, not here) -->
+<title>Autism Kin: Empowering every voice</title>
+<meta name="description" content="Free courses, short videos and take-home guides that help parents understand their child's autism services and carry progress into everyday life, in English, Spanish and Mandarin.">
 <link rel="canonical" href="https://autismkin.com/">
+<link rel="alternate" hreflang="en" href="https://autismkin.com/">
+<link rel="alternate" hreflang="es" href="https://autismkin.com/es/">
+<link rel="alternate" hreflang="zh-Hans" href="https://autismkin.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://autismkin.com/">
+<meta property="og:title" content="Autism Kin: Empowering every voice">
+<meta property="og:description" content="Free courses, short videos and take-home guides that help parents understand their child's autism services and carry progress into everyday life, in English, Spanish and Mandarin.">
+<meta property="og:url" content="https://autismkin.com/">
+<meta property="og:locale" content="en_US">
+<!--/ak:head-->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Autism Kin">
-<meta property="og:title" content="Autism Kin: Empowering every voice">
-<meta property="og:description" content="Free courses and guides in English, Spanish and Mandarin for families of children with autism. Empowering every voice.">
-<meta property="og:url" content="https://autismkin.com/">
 <meta property="og:image" content="https://autismkin.com/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>Autism Kin</title>
-<meta name="description" content="Autism Kin Association builds free courses, videos and guides in English, Spanish and Mandarin for families affected by autism in Los Angeles.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NGO","name":"Autism Kin Association","alternateName":"Autism Kin","url":"https://autismkin.com/","logo":"https://autismkin.com/img/icon-512.png","email":"info@autismkin.com","description":"Free courses and guides in English, Spanish and Mandarin for families of children with autism.","areaServed":{"@type":"City","name":"Los Angeles"},"knowsLanguage":["en","es","zh-Hans"],"sameAs":["https://www.instagram.com/joinautismkin/","https://www.facebook.com/joinautismkin"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
@@ -416,6 +426,7 @@ button.doc-icon{border:0; padding:0; background:none; cursor:zoom-in; display:bl
 @media (max-width:760px){.pk-body{grid-template-columns:1fr; padding:1rem} .pk-pages{grid-template-columns:1fr 1fr; gap:.6rem} .pk-head{padding:1rem} .pk-head h2{font-size:1.25rem} .pk-head .desc{display:none}}
 .gs-box input:focus,.gs-box input:focus-visible{outline:none; box-shadow:none}
 .gs-box input::-webkit-search-cancel-button{-webkit-appearance:none; display:none}
+.hp{position:absolute!important; left:-9999px; width:1px; height:1px; overflow:hidden}
 .visually-hidden{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 .doc{display:grid; grid-template-columns:4.5rem minmax(0,1fr) auto; gap:1.5rem; align-items:center; padding-block:1.6rem; border-bottom:1px solid var(--rule)}
 .doc-icon{width:4.5rem; aspect-ratio:8.5/11; border-radius:6px; background:var(--surface); border:1px solid var(--rule); position:relative; overflow:hidden; display:flex; align-items:flex-end; justify-content:center; padding-bottom:.55rem}
@@ -477,7 +488,7 @@ input:focus, select:focus, textarea:focus{outline:none; border-color:var(--accen
   .pillar::before{top:1.1rem; left:calc(-1.4rem - 6px)}
 }
 .lang button{min-height:2.5rem; min-width:2.75rem; padding:.3rem .7rem}
-.menu-btn{min-height:2.75rem}
+.menu-btn{min-height:2.75rem; white-space:nowrap; flex:none}
 .dl a{min-height:2.75rem; align-items:center}
 .foot-links a{padding-block:.35rem}
 [tabindex="-1"]:focus{outline:none}
@@ -494,6 +505,17 @@ input:focus, select:focus, textarea:focus{outline:none; border-color:var(--accen
   .lang button{min-width:2.5rem; padding:.3rem .5rem; font-size:.8rem}
   .page{padding-block:2rem 3rem; gap:3rem}
   .hero .actions .btn{flex:1 1 100%}
+  /* phone homepage: smaller mark and headline so the main button shows on the first screen */
+  .hero{gap:1rem; padding-top:0}
+  .hero-mark{max-width:5.5rem}
+  .hero-copy{gap:1rem}
+  .hero h1{font-size:clamp(2.6rem, 12.5vw, 3.4rem)}
+  .hero .lede{font-size:1.08rem; line-height:1.55}
+  /* Ask Kin: a round icon button, so it covers less of the page */
+  #ask-fab:not(.dragging){padding:0; width:3.25rem; height:3.25rem; justify-content:center; right:.9rem; bottom:.9rem}
+  #ask-fab span{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  #ask-fab svg{width:24px; height:24px}
+  main{padding-bottom:4.5rem}
   .band{padding:1.4rem; border-radius:14px}
   .band .btn, .callout .btn, form .btn{width:100%}
   .founder{padding:1.25rem; gap:1.25rem}
@@ -770,7 +792,7 @@ body.has-back .page{padding-top:1.75rem}
     <section aria-labelledby="f-title">
       <h2 class="section-title" id="f-title" data-t="f_heading">A note from our founder</h2>
       <div class="founder">
-      <img src="img/peter-rodriguez.jpg" alt="Peter Rodriguez, founder of Autism Kin" width="800" height="1000">
+      <img src="/img/peter-rodriguez.jpg" alt="Peter Rodriguez, founder of Autism Kin" width="800" height="1000">
       <div>
         <blockquote data-t="f_quote"></blockquote>
         <div class="who"><b>Peter Rodriguez, M.S., RBT</b><span data-t="f_role"></span></div>
@@ -795,7 +817,7 @@ body.has-back .page{padding-top:1.75rem}
     <div class="page-head"><h1 data-t="a_title" tabindex="-1"></h1></div>
     <section class="story">
       <div class="story-text"><p data-t="a_p1"></p><p data-t="a_p2"></p><p data-t="a_p3"></p></div>
-      <figure><img src="img/peter-rodriguez.jpg" alt="Peter Rodriguez" width="800" height="1000"><figcaption><b>Peter Rodriguez, M.S., RBT</b><span data-t="a_role"></span></figcaption></figure>
+      <figure><img src="/img/peter-rodriguez.jpg" alt="Peter Rodriguez" width="800" height="1000"><figcaption><b>Peter Rodriguez, M.S., RBT</b><span data-t="a_role"></span></figcaption></figure>
     </section>
     <section aria-labelledby="m-title">
       <h2 class="section-title" id="m-title" data-t="m_title"></h2>
@@ -913,6 +935,7 @@ body.has-back .page{padding-top:1.75rem}
           <div class="field"><label for="ct-email" data-t="f_email"></label><input id="ct-email" name="email" type="email" autocomplete="email" required></div>
         </div>
         <div class="field"><label for="ct-msg" data-t="f_msg"></label><textarea id="ct-msg" name="message" required></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="ct-hp">Leave this empty</label><input id="ct-hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <p class="error" role="alert" hidden></p>
         <div><button class="btn" type="submit" data-t="f_send"></button></div>
         <p class="notice" aria-live="polite" hidden></p>
@@ -1016,7 +1039,7 @@ en:{
  b_title:"What we're building", b_lede:"Everything is free for families during our first year.",
  p1_tag:"Available now", p1_t:"Caregiver Course", p1_d:"Three self-paced pillars, from the first weeks after a diagnosis to building skills at home.",
  p2_tag:"In production", p2_t:"Video guide library", p2_d:"Short animated videos on the questions families ask most, ready whenever you need a refresher.",
- p3_tag:"Available now", p3_t:"Guide library", p3_d:"Printable guides in English, Spanish and Mandarin. Seven guides are ready to download today.",
+ p3_tag:"Available now", p3_t:"Guide library", p3_d:"Printable guides in English, Spanish and Mandarin. Ten guides are ready to download today.",
  pil_title:"The Caregiver Course, in three pillars",
  pI_n:"Getting started", pI_d:"For new parents in the first months after a diagnosis.",
  pII_n:"Partnering in services", pII_d:"For parents whose child is receiving ABA or other services.",
@@ -1068,7 +1091,7 @@ en:{
  skip:"Skip to content", dl_preparing:"Preparing…", dl_saved:"Saved",
  nav_learn:"My learning", nav_signin:"Sign in", cta_course:"Start the free course", cta_account:"Create a free account",
  nav_privacy:"Privacy policy", nav_admin:"Admin",
- nav_faq:"FAQ",
+ nav_faq:"FAQ", meta_about:"Why Autism Kin exists, our mission and how we work: free, neutral, culturally responsive education for families of children with autism in Los Angeles.", meta_faq:"Short answers to the questions parents ask most about Autism Kin's free caregiver course, guides, languages, privacy and care packages.", meta_privacy:"What Autism Kin Association collects through autismkin.com, how we use it, and the choices you have.",
  p4_tag:"In production", p4_t:"Family care packages", p4_d:"Families who finish the course will receive a free care package with printed guides, visual tools and a few things just for them.",
  cp_title:"A care package for every family who finishes", cp_lede:"We're putting together a free care package for families who complete all three pillars. It's in production now, and families who finish the course can ask to be notified when it's ready.",
  cp_inside:"What we're planning to include", cp_1:"Printed guides in your family's language and a folder to keep your documents", cp_2:"A first-then board, picture cards and a visual timer", cp_3:"Comfort and sensory items suited to your child's age", cp_4:"A certificate, a thank-you note and something just for you",
@@ -1094,7 +1117,7 @@ es:{
  b_title:"Lo que estamos construyendo", b_lede:"Todo es gratuito para las familias durante nuestro primer año.",
  p1_tag:"Disponible ahora", p1_t:"Curso para Cuidadores", p1_d:"Tres pilares a su propio ritmo, desde las primeras semanas después del diagnóstico hasta desarrollar habilidades en casa.",
  p2_tag:"En producción", p2_t:"Biblioteca de videos", p2_d:"Videos animados cortos sobre las preguntas más frecuentes de las familias, listos cuando necesite repasar.",
- p3_tag:"Disponible ahora", p3_t:"Biblioteca de guías", p3_d:"Guías para imprimir en inglés, español y mandarín. Ya hay siete guías listas para descargar.",
+ p3_tag:"Disponible ahora", p3_t:"Biblioteca de guías", p3_d:"Guías para imprimir en inglés, español y mandarín. Ya hay diez guías listas para descargar.",
  pil_title:"El Curso para Cuidadores, en tres pilares",
  pI_n:"Primeros pasos", pI_d:"Para padres en los primeros meses después de un diagnóstico.",
  pII_n:"Colaborar en los servicios", pII_d:"Para padres cuyo hijo recibe ABA u otros servicios.",
@@ -1146,7 +1169,7 @@ es:{
  skip:"Ir al contenido", dl_preparing:"Preparando…", dl_saved:"Guardado",
  nav_learn:"Mi aprendizaje", nav_signin:"Iniciar sesión", cta_course:"Empezar el curso gratuito", cta_account:"Crear una cuenta gratuita",
  nav_privacy:"Política de privacidad", nav_admin:"Admin",
- nav_faq:"Preguntas frecuentes",
+ nav_faq:"Preguntas frecuentes", meta_about:"Por qué existe Autism Kin, nuestra misión y cómo trabajamos: educación gratuita, neutral y culturalmente sensible para familias de niños con autismo en Los Ángeles.", meta_faq:"Respuestas breves a las preguntas más frecuentes de los padres sobre el curso gratuito para cuidadores, las guías, los idiomas, la privacidad y los paquetes de Autism Kin.", meta_privacy:"Qué información recopila Autism Kin Association a través de autismkin.com, cómo la usamos y qué opciones tiene usted.",
  p4_tag:"En producción", p4_t:"Paquetes para familias", p4_d:"Las familias que terminen el curso recibirán un paquete gratuito con guías impresas, herramientas visuales y algunos detalles para ellas.",
  cp_title:"Un paquete para cada familia que termine el curso", cp_lede:"Estamos preparando un paquete gratuito para las familias que completen los tres pilares. Está en producción, y las familias que terminen el curso pueden pedir que les avisemos cuando esté listo.",
  cp_inside:"Lo que planeamos incluir", cp_1:"Guías impresas en el idioma de su familia y una carpeta para guardar sus documentos", cp_2:"Un tablero de primero y luego, tarjetas con imágenes y un temporizador visual", cp_3:"Artículos sensoriales y de consuelo adecuados para la edad de su hijo", cp_4:"Un certificado, una nota de agradecimiento y algo solo para usted",
@@ -1172,7 +1195,7 @@ zh:{
  b_title:"我们正在打造的内容", b_lede:"在我们的第一年，所有内容对家庭完全免费。",
  p1_tag:"现已推出", p1_t:"家长课程", p1_d:"三大支柱课程，按自己的节奏学习，从确诊后的最初几周，到在家培养技能。",
  p2_tag:"制作中", p2_t:"视频指南库", p2_d:"简短的动画视频，解答家庭最常问的问题，随时可以回看复习。",
- p3_tag:"现已推出", p3_t:"指南库", p3_d:"提供英文、西班牙文和中文的可打印指南。七份指南现在即可下载。",
+ p3_tag:"现已推出", p3_t:"指南库", p3_d:"提供英文、西班牙文和中文的可打印指南。十份指南现在即可下载。",
  pil_title:"家长课程的三大支柱",
  pI_n:"起步", pI_d:"适合孩子刚确诊、处于最初几个月的家长。",
  pII_n:"参与服务", pII_d:"适合孩子正在接受ABA或其他服务的家长。",
@@ -1224,7 +1247,7 @@ zh:{
  skip:"跳到主要内容", dl_preparing:"准备中…", dl_saved:"已保存",
  nav_learn:"我的学习", nav_signin:"登录", cta_course:"开始免费课程", cta_account:"创建免费账户",
  nav_privacy:"隐私政策", nav_admin:"Admin",
- nav_faq:"常见问题",
+ nav_faq:"常见问题", meta_about:"Autism Kin 为什么存在、我们的使命和工作方式：为洛杉矶自闭症儿童家庭提供免费、中立、尊重文化差异的教育。", meta_faq:"关于 Autism Kin 免费家长课程、指南、语言、隐私和关怀礼包，家长最常问的问题的简短解答。", meta_privacy:"Autism Kin Association 通过 autismkin.com 收集哪些信息、我们如何使用这些信息，以及您有哪些选择。",
  p4_tag:"筹备中", p4_t:"家庭关爱礼包", p4_d:"完成课程的家庭将免费收到一份关爱礼包，内含打印版指南、视觉工具，以及一些专门送给家庭的小礼物。",
  cp_title:"每个完成课程的家庭，都有一份关爱礼包", cp_lede:"我们正在为完成全部三大支柱的家庭准备一份免费的关爱礼包。礼包目前正在筹备中，完成课程的家庭可以申请在礼包准备好时收到通知。",
  cp_inside:"我们计划放入的内容", cp_1:"您家庭所用语言的打印版指南，以及一个存放文件的资料夹", cp_2:"“先……再……”板、图片卡和视觉计时器", cp_3:"适合孩子年龄的安抚和感官用品", cp_4:"结业证书、一封感谢信，以及一份专门送给您的小礼物",
@@ -1322,10 +1345,10 @@ function renderShelf(){
     var key = "d_" + d.slug.replace(/-/g,"_");
     var row = document.createElement("article"); row.className = "doc";
     var tl = d.pages[lang] ? lang : "en";
-    var icon = '<div class="doc-icon" aria-hidden="true"><img src="img/thumbs/autismkin-' + d.slug + '-' + tl + '.jpg" alt="" loading="lazy" width="340" height="440"></div>';
+    var icon = '<div class="doc-icon" aria-hidden="true"><img src="/img/thumbs/autismkin-' + d.slug + '-' + tl + '.jpg" alt="" loading="lazy" width="340" height="440"></div>';
     var links = ["en","es","zh"].filter(function(l){ return d.pages[l]; }).map(function(l){
       var n = d.pages[l], p = n === 1 ? t("pages_1") : t("pages_n").replace("{n}", n);
-      return '<a href="pdfs/autismkin-' + d.slug + '-' + l + '.pdf" download data-file="autismkin-' + d.slug + '-' + l + '.pdf" lang="' + l + '"><span>' + names[l] + '</span><small>' + p + '</small></a>';
+      return '<a href="/pdfs/autismkin-' + d.slug + '-' + l + '.pdf" download data-file="autismkin-' + d.slug + '-' + l + '.pdf" lang="' + l + '"><span>' + names[l] + '</span><small>' + p + '</small></a>';
     }).join("");
     icon = '<button type="button" class="doc-icon peek-open" data-slug="' + d.slug + '" aria-label="' + t("pk_open") + '">' + icon.replace('<div class="doc-icon" aria-hidden="true">','').replace('</div>','') + '</button>';
     row.innerHTML = icon + '<div><p class="meta"></p><h2></h2><p class="desc"></p><button type="button" class="peek-btn peek-open" data-slug="' + d.slug + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' + t("pk_open") + '</button> <button type="button" class="peek-btn ls-open" data-slug="' + d.slug + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>' + t("ls_listen") + '</button></div><div class="dl"><span>' + t("dl_label") + '</span>' + links + '</div>';
@@ -1471,7 +1494,7 @@ var GS_TAGS = {
 };
 var gsIdx = null, gsTopic = "all", gsLoading = false;
 function gsLoad(cb){ if (gsIdx) return cb(); if (gsLoading) return; gsLoading = true;
-  fetch("search-index.json").then(function(r){ return r.json(); }).then(function(j){ gsIdx = j; gsLoading = false; cb(); }).catch(function(){ gsLoading = false; }); }
+  fetch("/search-index.json").then(function(r){ return r.json(); }).then(function(j){ gsIdx = j; gsLoading = false; cb(); }).catch(function(){ gsLoading = false; }); }
 function gsNorm(t){ return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
 function gsEsc(t){ return t.replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
 function gsTerms(q){ var n = gsNorm(q).trim(); if (!n) return [];
@@ -1523,7 +1546,7 @@ function renderGuideSearch(){
         var shown = 0;
         hits.forEach(function(r, i){ var d = null; DOCS.forEach(function(x){ if (x.slug === r[0]) d = x; });
           var fl = d.pages[L] ? L : "en", key = "d_" + r[0].replace(/-/g, "_");
-          var a = document.createElement("a"); a.className = "gs-hit"; a.href = "pdfs/autismkin-" + r[0] + "-" + fl + ".pdf#page=" + r[1]; a.target = "_blank"; a.rel = "noopener";
+          var a = document.createElement("a"); a.className = "gs-hit"; a.href = "/pdfs/autismkin-" + r[0] + "-" + fl + ".pdf#page=" + r[1]; a.target = "_blank"; a.rel = "noopener";
           a.innerHTML = '<span class="gs-t">' + gsEsc(t(key + "_t")) + '</span><span class="gs-pg">' + gsEsc(t("gs_page").replace("{n}", r[1])) + '</span><span class="gs-snip">' + gsSnippet(r[2], terms) + '</span>';
           if (i >= 6) a.hidden = true; box.appendChild(a); });
         if (hits.length > 6){ var more = document.createElement("button"); more.type = "button"; more.className = "gs-more"; more.textContent = t("gs_more").replace("{n}", hits.length - 6);
@@ -1553,7 +1576,7 @@ function openPeek(slug){
   var pages = document.getElementById("pk-pages"); pages.textContent = "";
   [[3, t("pk_quick")], [pk.h, t("pk_sample")]].forEach(function(pg){
     var f = document.createElement("figure"), im = document.createElement("img");
-    im.src = "img/peek/" + slug + "-" + L + "-p" + pg[0] + ".jpg"; im.width = 935; im.height = 1210; im.alt = pg[1] + ", " + t("gs_page").replace("{n}", pg[0]);
+    im.src = "/img/peek/" + slug + "-" + L + "-p" + pg[0] + ".jpg"; im.width = 935; im.height = 1210; im.alt = pg[1] + ", " + t("gs_page").replace("{n}", pg[0]);
     var c = document.createElement("figcaption"); c.textContent = pg[1] + " · " + t("gs_page").replace("{n}", pg[0]);
     f.tabIndex = 0; f.setAttribute("role", "button"); f.title = t("pk_zoom");
     f.addEventListener("click", function(){ f.classList.toggle("big"); });
@@ -1565,7 +1588,7 @@ function openPeek(slug){
   document.getElementById("pk-n").textContent = t("pk_count").replace("{n}", d.pages[L]);
   var dl = document.getElementById("pk-dl"); dl.textContent = "";
   [L].concat(["en","es","zh"].filter(function(l){ return l !== L && d.pages[l]; })).forEach(function(l, i){
-    var a = document.createElement("a"); a.href = "pdfs/autismkin-" + slug + "-" + l + ".pdf"; a.setAttribute("download", ""); a.setAttribute("data-file", "autismkin-" + slug + "-" + l + ".pdf"); a.lang = l;
+    var a = document.createElement("a"); a.href = "/pdfs/autismkin-" + slug + "-" + l + ".pdf"; a.setAttribute("download", ""); a.setAttribute("data-file", "autismkin-" + slug + "-" + l + ".pdf"); a.lang = l;
     if (i === 0) a.className = "pri";
     a.innerHTML = "<span></span><small></small>"; a.firstChild.textContent = (i === 0 ? t("pk_get") + " · " : "") + names[l]; a.lastChild.textContent = t("pages_n").replace("{n}", d.pages[l]);
     dl.appendChild(a); });
@@ -1581,7 +1604,7 @@ document.addEventListener("click", function(e){
 var ASK_SERVER = "https://ask-autismkin.peter-rodriguez.workers.dev";  // e.g. "https://ask-autismkin.<account>.workers.dev" once set up. Empty: match in the browser.
 var askBank = null, askLoading = null;
 var ASK_CRISIS = /suicid|kill (my|him|her|them)self|hurt (my|him|her|them)self|self[- ]harm|end (my|his|her) life|abus|not breathing|overdos|emergenc|seizure|missing child|run away|ran away|wandered|suicidio|matarme|hacerme daño|abuso|emergencia|no respira|convuls|desaparec|自杀|自残|伤害自己|虐待|紧急|不呼吸|抽搐|走失|失踪/i;
-function askLoad(){ if (askBank) return Promise.resolve(askBank); if (!askLoading) askLoading = fetch("ask-bank.json").then(function(r){ return r.json(); }).then(function(j){ askBank = j; return j; }); return askLoading; }
+function askLoad(){ if (askBank) return Promise.resolve(askBank); if (!askLoading) askLoading = fetch("/ask-bank.json").then(function(r){ return r.json(); }).then(function(j){ askBank = j; return j; }); return askLoading; }
 function askL(){ return lang === "es" || lang === "zh" ? lang : "en"; }
 function askTxt(o){ return o[askL()] || o.en; }
 var ASK_STOP = "the and for you your can what how does with that this are my our who why when where should will about have need get child kid son daughter que como para con una los las del por mi hijo hija".split(" ");
@@ -1634,7 +1657,7 @@ function askAnswer(x, also){
   var p = document.createElement("p"); p.textContent = askTxt(x.a); w.appendChild(p);
   var src = document.createElement("div"); src.className = "ask-src";
   x.s.forEach(function(s){ var d = DOCS[s[0] - 1], fl = d.pages[L] ? L : "en", a = document.createElement("a");
-    a.href = "pdfs/autismkin-" + d.slug + "-" + fl + ".pdf#page=" + s[1]; a.target = "_blank"; a.rel = "noopener";
+    a.href = "/pdfs/autismkin-" + d.slug + "-" + fl + ".pdf#page=" + s[1]; a.target = "_blank"; a.rel = "noopener";
     a.textContent = t("ask_src").replace("{g}", String(s[0]).padStart(2, "0")).replace("{p}", s[1]); src.appendChild(a); });
   w.appendChild(src);
   var help = document.createElement("div"); help.className = "ask-help"; help.innerHTML = "<span></span>";
@@ -1656,8 +1679,8 @@ function askRelated(ids){
   w.appendChild(r); askAdd("ask-bot", w);
 }
 function askTeamForm(q){
-  var w = document.createElement("form"); w.className = "ask-team";
-  w.innerHTML = '<p></p><label for="askt-q"></label><textarea id="askt-q" rows="3" maxlength="1000"></textarea><label for="askt-e"></label><input id="askt-e" type="email" maxlength="200" autocomplete="email"><label class="chk"><input type="checkbox" required> <span></span></label><button type="submit" class="ask-btn"></button>';
+  var w = document.createElement("form"); w.className = "ask-team"; w.dataset.t0 = Date.now();
+  w.innerHTML = '<p></p><label for="askt-q"></label><textarea id="askt-q" rows="3" maxlength="1000"></textarea><label for="askt-e"></label><input id="askt-e" type="email" maxlength="200" autocomplete="email"><label class="chk"><input type="checkbox" required> <span></span></label><div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div><button type="submit" class="ask-btn"></button>';
   w.querySelector("p").textContent = t("ask_team_lede"); w.querySelector('label[for="askt-q"]').textContent = t("ask_team_q");
   w.querySelector("textarea").value = q || ""; w.querySelector('label[for="askt-e"]').textContent = t("ask_team_e");
   w.querySelector(".chk span").textContent = t("ask_team_ok"); w.querySelector("button").textContent = t("ask_team_send");
@@ -1665,6 +1688,7 @@ function askTeamForm(q){
     var doc = {q:w.querySelector("textarea").value.trim().slice(0, 1000), email:w.querySelector("input[type=email]").value.trim().slice(0, 200), lang:askL(), status:"new"};
     if (!doc.q) return;
     var done = function(ok){ w.textContent = ok ? t("ask_team_done") : t("ask_team_fail"); };
+    if (looksLikeBot(w)) return done(true);
     if (window.FIREBASE_CONFIG && window.akDb){ doc.createdAt = firebase.firestore.FieldValue.serverTimestamp();
       window.akDb.collection("questions").add(doc).then(function(){ Track.hit("ask_sent"); done(true); }).catch(function(){ done(false); }); }
     else { done(true); }
@@ -1821,7 +1845,7 @@ function lsMsg(m){ var e = document.getElementById("ls-msg"); e.textContent = m 
 function lsShow(){ var key = "d_" + LS.slug.replace(/-/g, "_"), pg = LS.pages[LS.p];
   document.getElementById("ls-title").textContent = t(key + "_t");
   document.getElementById("ls-where").textContent = pg ? t("gs_page").replace("{n}", pg[0]) + (pg[1] ? " · " + pg[1] : "") : "";
-  var a = document.getElementById("ls-pdf"); a.href = "pdfs/autismkin-" + LS.slug + "-" + LS.L + ".pdf" + (pg ? "#page=" + pg[0] : ""); a.textContent = t("ls_pdf");
+  var a = document.getElementById("ls-pdf"); a.href = "/pdfs/autismkin-" + LS.slug + "-" + LS.L + ".pdf" + (pg ? "#page=" + pg[0] : ""); a.textContent = t("ls_pdf");
   document.getElementById("ls").classList.toggle("playing", LS.playing);
   [["ls-prev","ls_prev"],["ls-play", LS.playing ? "ls_pause" : "ls_play"],["ls-next","ls_next"],["ls-x","ls_close"],["ls-speed","ls_speed"]].forEach(function(k){ var el = document.getElementById(k[0]); el.setAttribute("aria-label", t(k[1])); el.title = t(k[1]); }); }
 function lsStop(){ LS.token++; if (window.speechSynthesis) speechSynthesis.cancel(); }
@@ -1843,7 +1867,7 @@ function lsOpen(slug){
   var key = slug + "-" + L, go = function(pages){ LS.pages = pages; lsShow(); lsPlay(); };
   Track.hit("listen_" + slug.replace(/-/g, "_") + "_" + L);
   if (LS.cache[key]) return go(LS.cache[key]);
-  fetch("listen/" + key + ".json").then(function(r){ return r.json(); }).then(function(pg){ LS.cache[key] = pg; go(pg); }, function(){ lsMsg(t("ls_fail")); });
+  fetch("/listen/" + key + ".json").then(function(r){ return r.json(); }).then(function(pg){ LS.cache[key] = pg; go(pg); }, function(){ lsMsg(t("ls_fail")); });
 }
 function lsSay(text, L){ if (!window.speechSynthesis) return; lsStop(); LS.playing = false; var u = new SpeechSynthesisUtterance(text), v = lsVoice(L); u.lang = v ? v.lang : LS_BCP[L][0]; if (v) u.voice = v; u.rate = LS.rate; speechSynthesis.speak(u); if (LS.slug && !document.getElementById("ls").hidden) lsShow(); }
 if (window.speechSynthesis) speechSynthesis.getVoices();
@@ -1876,6 +1900,7 @@ function applyLang(l){
   if (window.renderFaq) renderFaq();
   document.querySelectorAll("form .error, form .notice").forEach(function(n){ n.hidden = true; });
   try{ localStorage.setItem("ak-lang", lang); }catch(e){}
+  if (!firstRoute){ syncUrl(false); fixLinks(); }
   if (window.updateAccountLink) updateAccountLink();
   if (currentPage === "learn" && window.renderLearn) renderLearn();
   document.title = currentPage === "home" ? "Autism Kin" : t("nav_" + currentPage) + " | Autism Kin";
@@ -1902,24 +1927,50 @@ function showPage(id, anchor){
   if (!firstRoute && id !== "learn"){ var h = document.querySelector('[data-page="' + id + '"] h1'); if (h) h.focus({preventScroll:true}); }
   firstRoute = false;
 }
+// Real addresses: each main page has its own path (/support/, /es/guides/ ...), made by scripts/build-pages.mjs.
+// Account pages (#learn, #lesson-..., #quiz, #admin) stay on a hash. Old links like /#support still work.
+var PATHS = {home:"", resources:"guides/", support:"support/", course:"course/", faq:"faq/", about:"about/", contact:"contact/", donate:"donate/", builder:"schedule-maker/", privacy:"privacy/"};
+function langPrefix(l){ return l === "en" ? "/" : "/" + l + "/"; }
+function urlFor(id){ return PATHS.hasOwnProperty(id) ? langPrefix(lang) + PATHS[id] : langPrefix(lang) + "#" + id; }
+function pathInfo(){
+  var m = location.pathname.match(/^\/(es|zh)(\/|$)/), rest = location.pathname.replace(/^\/(es|zh)(\/|$)/, "/").replace(/index\.html$/, "").replace(/^\//, ""), page = "home";
+  if (rest && rest.slice(-1) !== "/") rest += "/";
+  for (var k in PATHS) if (PATHS[k] && PATHS[k] === rest) page = k;
+  return {lang: m ? m[1] : null, page: page};
+}
+function syncUrl(push){
+  var h = location.hash.slice(1), u = h && !PATHS.hasOwnProperty(h) ? langPrefix(lang) + "#" + h : urlFor(currentPage);
+  if (u === location.pathname + location.hash) return;
+  try{ history[push ? "pushState" : "replaceState"](null, "", u + location.search); }catch(e){}
+}
+function fixLinks(){
+  document.querySelectorAll("a[data-go], a[href^='#']").forEach(function(a){
+    var id = a.dataset.go || a.getAttribute("href").slice(1);
+    if (PATHS.hasOwnProperty(id)){ a.dataset.go = id; a.setAttribute("href", urlFor(id)); }
+  });
+}
 function route(){
-  var h = (location.hash || "#home").slice(1);
-  if (h === "home-waitlist") showPage("home", "home-waitlist");
+  var h = location.hash.slice(1);
+  if (!h) showPage(pathInfo().page);
+  else if (PATHS.hasOwnProperty(h)) showPage(h);
+  else if (h === "home-waitlist") showPage("home", "home-waitlist");
   else if (h === "learn" || h === "quiz" || h.indexOf("lesson-") === 0){ showPage("learn"); if (window.renderLearn) renderLearn(h, true); }
   else if (h === "admin"){ showPage("admin"); if (window.renderAdmin) renderAdmin(); }
   else showPage(h);
+  syncUrl(false); fixLinks();
 }
 window.addEventListener("hashchange", function(){ hasNavigated = true; route(); updateBack(); });
 document.addEventListener("click", function(e){
-  var a = e.target.closest("a[href^='#']"); if (!a) return;
-  var target = a.getAttribute("href").slice(1);
+  var a = e.target.closest("a[data-go], a[href^='#']"); if (!a) return;
+  if (a.dataset.go && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button)) return;
+  var target = a.dataset.go || a.getAttribute("href").slice(1);
   if (target === "home-waitlist"){ e.preventDefault(); showPage("home", "home-waitlist"); return; }
-  if (PAGES.indexOf(target) > -1){ e.preventDefault(); if (location.hash !== "#" + target){ history.pushState(null, "", "#" + target); hasNavigated = true; } showPage(target); if (target === "learn" && window.renderLearn) renderLearn("learn", true); }
+  if (PAGES.indexOf(target) > -1){ e.preventDefault(); var u = urlFor(target); if (location.pathname + location.hash !== u){ history.pushState(null, "", u); hasNavigated = true; } showPage(target); if (target === "learn" && window.renderLearn) renderLearn("learn", true); }
 });
 window.addEventListener("popstate", route);
 document.getElementById("back-btn").addEventListener("click", function(){
   if (hasNavigated && history.length > 1) history.back();
-  else { history.pushState(null, "", "#home"); showPage("home"); }
+  else { history.pushState(null, "", urlFor("home")); showPage("home"); }
 });
 
 document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ applyLang(b.dataset.lang); }); });
@@ -1969,6 +2020,14 @@ document.addEventListener("click", function(e){
     .catch(function(err){ a.classList.remove("busy"); small.textContent = orig; if (err && (err.code === "declined" || err.code === "rate_limited")) return; var st = document.getElementById("dl-status"); st.textContent = t("dl_fail"); st.hidden = false; });
 });
 
+// Spam guard: a hidden field people never see (bots fill it) and a minimum time on the form.
+// A bot gets a normal "thanks" so it doesn't learn to adapt; nothing is sent.
+function looksLikeBot(form){
+  var hp = form.querySelector(".hp input"), t0 = +(form.dataset.t0 || 0);
+  return (hp && hp.value) || (t0 && Date.now() - t0 < 2500);
+}
+document.addEventListener("focusin", function(e){ var f = e.target.form; if (f && !f.dataset.t0) f.dataset.t0 = Date.now(); });
+
 // Forms
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 document.querySelectorAll("form[data-form]").forEach(function(form){
@@ -1981,6 +2040,7 @@ document.querySelectorAll("form[data-form]").forEach(function(form){
     var problem = !email.value.trim() ? "err_email" : !EMAIL_RE.test(email.value.trim()) ? "err_format" : (msg && !msg.value.trim()) ? "err_msg" : "";
     if (problem){ err.textContent = t(problem); err.hidden = false; var bad = problem === "err_msg" ? msg : email; bad.setAttribute("aria-invalid","true"); bad.focus(); return; }
     var kind = form.dataset.form;
+    if (looksLikeBot(form)){ note.textContent = t(kind === "waitlist" ? "note_ok_wait" : "note_ok_msg"); note.hidden = false; form.reset(); return; }
     if (!FORM_ENDPOINT){ note.textContent = t("note_preview"); note.hidden = false; return; }
     var data = new FormData(form); data.append("form", kind); data.append("site_language", lang); data.append("_subject", "New message from autismkin.com");
     fetch(FORM_ENDPOINT, {method:"POST", body:data, headers:{Accept:"application/json"}})
@@ -2001,7 +2061,7 @@ function onScroll(){ head.classList.toggle("scrolled", window.scrollY > 8); }
 window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
 var saved = null; try{ saved = localStorage.getItem("ak-lang"); }catch(e){}
 var nav0 = (navigator.language || "en").slice(0,2);
-applyLang(saved || (nav0 === "es" || nav0 === "zh" ? nav0 : "en"));
+applyLang(pathInfo().lang || saved || (nav0 === "es" || nav0 === "zh" ? nav0 : "en"));
 </script>
 <script>
 // Course content: 3 pillars x 3 lessons, plus a final 3-question quiz. EN / ES / ZH (Simplified).
@@ -2207,6 +2267,9 @@ var COURSE = {
 // ===== Accounts, progress and quiz =====
 // When the site goes live, paste the Firebase web config here. While it is null the page runs in preview mode:
 // accounts and progress are saved only in this browser.
+// Firebase App Check (spam guard for the database). Paste the reCAPTCHA v3 site key here to switch it on,
+// then turn on enforcement for Firestore in the Firebase console. Empty: off.
+var APPCHECK_SITE_KEY = "";
 var FIREBASE_CONFIG = {"apiKey": "AIzaSyAbsWktrZnpspnXXjblgQ1rVIWY0CuJKxo", "authDomain": "autismkinassociation.firebaseapp.com", "projectId": "autismkinassociation", "storageBucket": "autismkinassociation.firebasestorage.app", "messagingSenderId": "465613010185", "appId": "1:465613010185:web:03d4706d20b6425e514fd8"};
 
 var LT = {
@@ -2329,8 +2392,10 @@ var Store = (function(){
     return err("generic"); }
   var firebaseAdapter = {
     init:function(){ var v = "10.14.1", base = "https://cdn.jsdelivr.net/npm/firebase@" + v + "/";
-      loadScript(base + "firebase-app-compat.js").then(function(){ return Promise.all([loadScript(base + "firebase-auth-compat.js"), loadScript(base + "firebase-firestore-compat.js")]); })
-      .then(function(){ firebase.initializeApp(FIREBASE_CONFIG); fb = {auth:firebase.auth(), db:firebase.firestore()}; Track.ready(fb.db);
+      loadScript(base + "firebase-app-compat.js").then(function(){ return Promise.all([loadScript(base + "firebase-auth-compat.js"), loadScript(base + "firebase-firestore-compat.js")].concat(APPCHECK_SITE_KEY ? [loadScript(base + "firebase-app-check-compat.js")] : [])); })
+      .then(function(){ firebase.initializeApp(FIREBASE_CONFIG);
+        if (APPCHECK_SITE_KEY){ try{ firebase.appCheck().activate(new firebase.appCheck.ReCaptchaV3Provider(APPCHECK_SITE_KEY), true); }catch(e){} }
+        fb = {auth:firebase.auth(), db:firebase.firestore()}; Track.ready(fb.db);
         fb.auth.onAuthStateChanged(function(u){
           if (signingUp) return;
           if (!u){ user = null; profile = null; emit(); return; }
@@ -2413,7 +2478,7 @@ function viewLesson(id){
   var les = COURSE.lessons[id]; if (!les){ location.hash = "#learn"; return; }
   var c = L(id), p = Store.profile(), pl = COURSE.pillars[+id[0] - 1], idx = pl.lessons.indexOf(id);
   var gi = ALL_LESSONS.indexOf(id), nextId = ALL_LESSONS[gi + 1], done = !!p.done[id];
-  var pdf = les.pdf ? '<p class="related"><b>' + esc(lt("related")) + ':</b> <a href="pdfs/autismkin-' + les.pdf + '-' + lang + '.pdf" download data-file="autismkin-' + les.pdf + '-' + lang + '.pdf" class="text-link">' + esc(t("d_" + les.pdf.replace(/-/g,"_") + "_t")) + '</a> <span class="muted">(PDF)</span></p>' : "";
+  var pdf = les.pdf ? '<p class="related"><b>' + esc(lt("related")) + ':</b> <a href="/pdfs/autismkin-' + les.pdf + '-' + lang + '.pdf" download data-file="autismkin-' + les.pdf + '-' + lang + '.pdf" class="text-link">' + esc(t("d_" + les.pdf.replace(/-/g,"_") + "_t")) + '</a> <span class="muted">(PDF)</span></p>' : "";
   var actions = done
     ? '<p class="pill ok">' + esc(lt("is_done")) + '</p>' + (nextId ? '<a class="btn" href="#lesson-' + nextId + '">' + esc(lt("done_next")) + '</a>' : '<a class="btn" href="#quiz">' + esc(lt("quiz_take")) + '</a>')
     : '<button class="btn" type="button" id="mark-done" data-id="' + id + '">' + esc(nextId ? lt("mark") : lt("mark_last")) + '</button>';
