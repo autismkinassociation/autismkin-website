@@ -426,6 +426,7 @@ button.doc-icon{border:0; padding:0; background:none; cursor:zoom-in; display:bl
 @media (max-width:760px){.pk-body{grid-template-columns:1fr; padding:1rem} .pk-pages{grid-template-columns:1fr 1fr; gap:.6rem} .pk-head{padding:1rem} .pk-head h2{font-size:1.25rem} .pk-head .desc{display:none}}
 .gs-box input:focus,.gs-box input:focus-visible{outline:none; box-shadow:none}
 .gs-box input::-webkit-search-cancel-button{-webkit-appearance:none; display:none}
+.hp{position:absolute!important; left:-9999px; width:1px; height:1px; overflow:hidden}
 .visually-hidden{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 .doc{display:grid; grid-template-columns:4.5rem minmax(0,1fr) auto; gap:1.5rem; align-items:center; padding-block:1.6rem; border-bottom:1px solid var(--rule)}
 .doc-icon{width:4.5rem; aspect-ratio:8.5/11; border-radius:6px; background:var(--surface); border:1px solid var(--rule); position:relative; overflow:hidden; display:flex; align-items:flex-end; justify-content:center; padding-bottom:.55rem}
@@ -923,6 +924,7 @@ body.has-back .page{padding-top:1.75rem}
           <div class="field"><label for="ct-email" data-t="f_email"></label><input id="ct-email" name="email" type="email" autocomplete="email" required></div>
         </div>
         <div class="field"><label for="ct-msg" data-t="f_msg"></label><textarea id="ct-msg" name="message" required></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="ct-hp">Leave this empty</label><input id="ct-hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <p class="error" role="alert" hidden></p>
         <div><button class="btn" type="submit" data-t="f_send"></button></div>
         <p class="notice" aria-live="polite" hidden></p>
@@ -1666,8 +1668,8 @@ function askRelated(ids){
   w.appendChild(r); askAdd("ask-bot", w);
 }
 function askTeamForm(q){
-  var w = document.createElement("form"); w.className = "ask-team";
-  w.innerHTML = '<p></p><label for="askt-q"></label><textarea id="askt-q" rows="3" maxlength="1000"></textarea><label for="askt-e"></label><input id="askt-e" type="email" maxlength="200" autocomplete="email"><label class="chk"><input type="checkbox" required> <span></span></label><button type="submit" class="ask-btn"></button>';
+  var w = document.createElement("form"); w.className = "ask-team"; w.dataset.t0 = Date.now();
+  w.innerHTML = '<p></p><label for="askt-q"></label><textarea id="askt-q" rows="3" maxlength="1000"></textarea><label for="askt-e"></label><input id="askt-e" type="email" maxlength="200" autocomplete="email"><label class="chk"><input type="checkbox" required> <span></span></label><div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div><button type="submit" class="ask-btn"></button>';
   w.querySelector("p").textContent = t("ask_team_lede"); w.querySelector('label[for="askt-q"]').textContent = t("ask_team_q");
   w.querySelector("textarea").value = q || ""; w.querySelector('label[for="askt-e"]').textContent = t("ask_team_e");
   w.querySelector(".chk span").textContent = t("ask_team_ok"); w.querySelector("button").textContent = t("ask_team_send");
@@ -1675,6 +1677,7 @@ function askTeamForm(q){
     var doc = {q:w.querySelector("textarea").value.trim().slice(0, 1000), email:w.querySelector("input[type=email]").value.trim().slice(0, 200), lang:askL(), status:"new"};
     if (!doc.q) return;
     var done = function(ok){ w.textContent = ok ? t("ask_team_done") : t("ask_team_fail"); };
+    if (looksLikeBot(w)) return done(true);
     if (window.FIREBASE_CONFIG && window.akDb){ doc.createdAt = firebase.firestore.FieldValue.serverTimestamp();
       window.akDb.collection("questions").add(doc).then(function(){ Track.hit("ask_sent"); done(true); }).catch(function(){ done(false); }); }
     else { done(true); }
@@ -2006,6 +2009,14 @@ document.addEventListener("click", function(e){
     .catch(function(err){ a.classList.remove("busy"); small.textContent = orig; if (err && (err.code === "declined" || err.code === "rate_limited")) return; var st = document.getElementById("dl-status"); st.textContent = t("dl_fail"); st.hidden = false; });
 });
 
+// Spam guard: a hidden field people never see (bots fill it) and a minimum time on the form.
+// A bot gets a normal "thanks" so it doesn't learn to adapt; nothing is sent.
+function looksLikeBot(form){
+  var hp = form.querySelector(".hp input"), t0 = +(form.dataset.t0 || 0);
+  return (hp && hp.value) || (t0 && Date.now() - t0 < 2500);
+}
+document.addEventListener("focusin", function(e){ var f = e.target.form; if (f && !f.dataset.t0) f.dataset.t0 = Date.now(); });
+
 // Forms
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 document.querySelectorAll("form[data-form]").forEach(function(form){
@@ -2018,6 +2029,7 @@ document.querySelectorAll("form[data-form]").forEach(function(form){
     var problem = !email.value.trim() ? "err_email" : !EMAIL_RE.test(email.value.trim()) ? "err_format" : (msg && !msg.value.trim()) ? "err_msg" : "";
     if (problem){ err.textContent = t(problem); err.hidden = false; var bad = problem === "err_msg" ? msg : email; bad.setAttribute("aria-invalid","true"); bad.focus(); return; }
     var kind = form.dataset.form;
+    if (looksLikeBot(form)){ note.textContent = t(kind === "waitlist" ? "note_ok_wait" : "note_ok_msg"); note.hidden = false; form.reset(); return; }
     if (!FORM_ENDPOINT){ note.textContent = t("note_preview"); note.hidden = false; return; }
     var data = new FormData(form); data.append("form", kind); data.append("site_language", lang); data.append("_subject", "New message from autismkin.com");
     fetch(FORM_ENDPOINT, {method:"POST", body:data, headers:{Accept:"application/json"}})
@@ -2244,6 +2256,9 @@ var COURSE = {
 // ===== Accounts, progress and quiz =====
 // When the site goes live, paste the Firebase web config here. While it is null the page runs in preview mode:
 // accounts and progress are saved only in this browser.
+// Firebase App Check (spam guard for the database). Paste the reCAPTCHA v3 site key here to switch it on,
+// then turn on enforcement for Firestore in the Firebase console. Empty: off.
+var APPCHECK_SITE_KEY = "";
 var FIREBASE_CONFIG = {"apiKey": "AIzaSyAbsWktrZnpspnXXjblgQ1rVIWY0CuJKxo", "authDomain": "autismkinassociation.firebaseapp.com", "projectId": "autismkinassociation", "storageBucket": "autismkinassociation.firebasestorage.app", "messagingSenderId": "465613010185", "appId": "1:465613010185:web:03d4706d20b6425e514fd8"};
 
 var LT = {
@@ -2366,8 +2381,10 @@ var Store = (function(){
     return err("generic"); }
   var firebaseAdapter = {
     init:function(){ var v = "10.14.1", base = "https://cdn.jsdelivr.net/npm/firebase@" + v + "/";
-      loadScript(base + "firebase-app-compat.js").then(function(){ return Promise.all([loadScript(base + "firebase-auth-compat.js"), loadScript(base + "firebase-firestore-compat.js")]); })
-      .then(function(){ firebase.initializeApp(FIREBASE_CONFIG); fb = {auth:firebase.auth(), db:firebase.firestore()}; Track.ready(fb.db);
+      loadScript(base + "firebase-app-compat.js").then(function(){ return Promise.all([loadScript(base + "firebase-auth-compat.js"), loadScript(base + "firebase-firestore-compat.js")].concat(APPCHECK_SITE_KEY ? [loadScript(base + "firebase-app-check-compat.js")] : [])); })
+      .then(function(){ firebase.initializeApp(FIREBASE_CONFIG);
+        if (APPCHECK_SITE_KEY){ try{ firebase.appCheck().activate(new firebase.appCheck.ReCaptchaV3Provider(APPCHECK_SITE_KEY), true); }catch(e){} }
+        fb = {auth:firebase.auth(), db:firebase.firestore()}; Track.ready(fb.db);
         fb.auth.onAuthStateChanged(function(u){
           if (signingUp) return;
           if (!u){ user = null; profile = null; emit(); return; }
