@@ -253,6 +253,27 @@ textarea{min-height:9rem; resize:vertical}
 .gs-snip mark{background:color-mix(in srgb, var(--accent) 35%, transparent); color:inherit; border-radius:3px; padding:0 .1em}
 .gs-more{font:inherit; border:0; background:transparent; color:var(--accent-text); text-decoration:underline; cursor:pointer; padding:.4rem 0}
 .doc.gs-hide{display:none}
+button.doc-icon{border:0; padding:0; background:none; cursor:zoom-in; display:block}
+
+.peek-btn{display:inline-flex; align-items:center; gap:.45rem; margin-top:.7rem; font:inherit; font-size:.95rem; font-weight:700; color:var(--fg); background:color-mix(in srgb, var(--accent) 22%, transparent); border:1.5px solid var(--accent); border-radius:999px; padding:.4rem 1rem; min-height:40px; cursor:pointer}
+.peek-btn:hover{background:var(--accent)}
+.peek-btn svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2}
+#peek{width:min(1100px,94vw); max-height:92vh; border:0; border-radius:18px; padding:0; background:var(--bg); color:var(--fg); box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#peek::backdrop{background:rgba(20,28,50,.6)}
+.pk-head{display:flex; justify-content:space-between; gap:1rem; padding:1.4rem 1.6rem 1rem; border-bottom:1px solid var(--rule); position:sticky; top:0; background:var(--bg); z-index:1}
+.pk-head h2{margin:.1rem 0 .3rem; font-size:1.6rem} .pk-head .desc{margin:0; color:var(--muted)}
+.pk-x{font-size:2rem; line-height:1; border:1.5px solid var(--rule); background:transparent; color:var(--fg); border-radius:999px; width:44px; height:44px; flex:none; cursor:pointer}
+.pk-body{display:grid; grid-template-columns:minmax(0,1fr) 17rem; gap:1.6rem; padding:1.4rem 1.6rem 1.6rem}
+.pk-pages{display:grid; grid-template-columns:1fr 1fr; gap:1rem}
+.pk-pages figure{margin:0; cursor:zoom-in} .pk-pages figure.big{grid-column:1 / -1; cursor:zoom-out} .pk-pages img{width:100%; height:auto; display:block; border-radius:6px; box-shadow:0 6px 24px rgba(0,0,0,.14); background:#fff}
+.pk-pages figcaption{font-size:.85rem; color:var(--muted); margin-top:.45rem; text-align:center}
+.pk-side h3{font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); font-family:var(--body); margin:0 0 .6rem}
+.pk-side ol{margin:0; padding-left:1.3rem; line-height:1.45} .pk-side li{margin:.3rem 0}
+.pk-n{color:var(--muted); font-size:.92rem; margin:1rem 0 .6rem}
+.pk-dl{display:grid; gap:.5rem}
+.pk-dl a{display:flex; justify-content:space-between; align-items:center; text-decoration:none; color:var(--fg); border:1.5px solid var(--rule); border-radius:999px; padding:.55rem 1rem; font-weight:700}
+.pk-dl a.pri{background:var(--fg); color:var(--bg); border-color:var(--fg)}
+@media (max-width:760px){.pk-body{grid-template-columns:1fr; padding:1rem} .pk-pages{grid-template-columns:1fr 1fr; gap:.6rem} .pk-head{padding:1rem} .pk-head h2{font-size:1.25rem} .pk-head .desc{display:none}}
 .gs-box input:focus,.gs-box input:focus-visible{outline:none; box-shadow:none}
 .gs-box input::-webkit-search-cancel-button{-webkit-appearance:none; display:none}
 .visually-hidden{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
@@ -714,6 +735,13 @@ body.has-back .page{padding-top:1.75rem}
     <section class="shelf" id="shelf" aria-label="Downloads"></section>
     <p class="small-note" id="g-none" hidden></p>
     <div id="g-pages"></div>
+    <dialog id="peek" aria-labelledby="pk-t">
+      <div class="pk-head"><div><p class="meta" id="pk-m"></p><h2 id="pk-t"></h2><p class="desc" id="pk-d"></p></div><button type="button" class="pk-x" id="pk-x" data-t-aria="pk_close">&times;</button></div>
+      <div class="pk-body">
+        <div class="pk-pages" id="pk-pages"></div>
+        <div class="pk-side"><h3 data-t="pk_inside"></h3><ol id="pk-c"></ol><p class="pk-n" id="pk-n"></p><div class="pk-dl" id="pk-dl"></div></div>
+      </div>
+    </dialog>
     <p class="notice" id="dl-status" role="status" hidden></p>
     <section aria-labelledby="v-title" class="callout" style="display:block">
       <h2 id="v-title" style="font-size:1.4rem; margin-bottom:.4rem" data-t="v_title"></h2>
@@ -869,6 +897,7 @@ en:{
  back:"Back",
  nav_support:"Find support", bn_title:"Find support in your state", bn_lede:"Free programs and rights for families of children with autism, with a link to each official agency. Pick your state and your child's age.", bn_state:"Your state", bn_age:"Your child's age", bn_all:"All ages", bn_a03:"0 to 3", bn_a35:"3 to 5", bn_asch:"School age", bn_a18:"18 and up", bn_t03:"Ages 0 to 3", bn_t35:"Ages 3 to 5", bn_tsch:"School age", bn_t18:"18 and up", bn_checked:"Last checked", bn_date:"Dec 8, 2026", bn_natdate:" (national programs)", bn_report:"Report an outdated link", bn_official:"Official site →", bn_one:"program", bn_many:"programs", bn_partial:"We've added {st}'s early intervention program and are adding more state programs. The national programs below apply in every state.", bn_notify:"Get an email when it's ready", bn_empty:"No programs listed for this age yet. Try \"All ages.\"", bn_note:"General information, not legal advice. Each agency decides who qualifies. Program details change, so confirm with the agency before you apply.", bn_home:"Find free programs and rights in your state, from early intervention to SSI.", bn_home_btn:"Find support in your state",
  gs_label:"Search the guides", gs_ph:"Search guides, like \"AAC device\" or \"IEP\"", gs_clear:"Clear", gs_def:"Quick definition", gs_inside:"Inside the guides", gs_page:"page {n}", gs_more:"Show {n} more", gs_none:"No guides match \"{q}\" yet. Try a simpler word like \"school\" or \"speech\", or email info@autismkin.com and tell us what you're looking for.",
+ pk_open:"Look inside", pk_zoom:"Tap to enlarge", pk_close:"Close", pk_inside:"What's inside", pk_quick:"Quick start", pk_sample:"Sample page", pk_count:"{n} pages, free to download and print.", pk_get:"Download",
  nav_donate:"Donate", dn_title:"Help a family take the next step.", dn_lede:"Your gift helps families of children with autism get free caregiver training and guides in English, Spanish and Mandarin, from diagnosis through the years after services end.", dn_btn:"Donate", dn_monthly:"Give once or monthly. It takes about a minute.", dn_where:"Where your gift goes", dn_a1:"Prints a set of guides for a family", dn_a2:"Helps a parent join a free workshop", dn_a3:"Adds a visual timer and first-then board to a care package", dn_a4:"Sends a full care package to a family", dn_note:"Donations are processed by Zeffy, a free platform for nonprofits, so all of your gift reaches Autism Kin. At checkout, Zeffy may suggest an optional tip to support its platform; you can change it to $0. Autism Kin Association is a California nonprofit, and our 501(c)(3) application is pending with the IRS. Questions? Email info@autismkin.com.",
  legal:"Autism Kin Association is a California nonprofit public benefit corporation based in Los Angeles. We have not yet received federal tax-exempt status."
 },
@@ -942,6 +971,7 @@ es:{
  back:"Atrás",
  nav_support:"Encontrar apoyo", bn_title:"Encuentre apoyo en su estado", bn_lede:"Programas y derechos gratuitos para familias de niños con autismo, con un enlace a cada agencia oficial. Elija su estado y la edad de su hijo o hija.", bn_state:"Su estado", bn_age:"Edad de su hijo o hija", bn_all:"Todas las edades", bn_a03:"0 a 3", bn_a35:"3 a 5", bn_asch:"Edad escolar", bn_a18:"18 o más", bn_t03:"De 0 a 3 años", bn_t35:"De 3 a 5 años", bn_tsch:"Edad escolar", bn_t18:"18 años o más", bn_checked:"Última revisión:", bn_date:"8 de diciembre de 2026", bn_natdate:" (programas nacionales)", bn_report:"Reportar un enlace desactualizado", bn_official:"Sitio oficial →", bn_one:"programa", bn_many:"programas", bn_partial:"Agregamos el programa de intervención temprana de {st} y estamos agregando más programas estatales. Los programas nacionales a continuación aplican en todos los estados.", bn_notify:"Reciba un correo cuando esté listo", bn_empty:"Aún no hay programas para esta edad. Pruebe \"Todas las edades\".", bn_note:"Información general, no es asesoría legal. Cada agencia decide quién califica. Los detalles de los programas cambian, así que confírmelos con la agencia antes de solicitar.", bn_home:"Encuentre programas y derechos gratuitos en su estado, desde la intervención temprana hasta el SSI.", bn_home_btn:"Encuentre apoyo en su estado",
  gs_label:"Buscar en las guías", gs_ph:"Busque en las guías, como \"dispositivo\" o \"IEP\"", gs_clear:"Borrar", gs_def:"Definición rápida", gs_inside:"Dentro de las guías", gs_page:"página {n}", gs_more:"Mostrar {n} más", gs_none:"Todavía no hay guías que coincidan con \"{q}\". Pruebe una palabra más sencilla, como \"escuela\" o \"habla\", o escriba a info@autismkin.com para decirnos qué busca.",
+ pk_open:"Ver por dentro", pk_zoom:"Toque para ampliar", pk_close:"Cerrar", pk_inside:"Qué incluye", pk_quick:"Inicio rápido", pk_sample:"Página de muestra", pk_count:"{n} páginas, gratis para descargar e imprimir.", pk_get:"Descargar",
  nav_donate:"Donar", dn_title:"Ayude a una familia a dar el siguiente paso.", dn_lede:"Su donación ayuda a familias de niños con autismo a recibir capacitación gratuita para cuidadores y guías en inglés, español y mandarín, desde el diagnóstico hasta los años después de que terminan los servicios.", dn_btn:"Donar", dn_monthly:"Done una vez o cada mes. Toma alrededor de un minuto.", dn_where:"A dónde va su donación", dn_a1:"Imprime un juego de guías para una familia", dn_a2:"Ayuda a un padre o madre a asistir a un taller gratuito", dn_a3:"Agrega un temporizador visual y un tablero primero-después a un paquete", dn_a4:"Envía un paquete completo a una familia", dn_note:"Las donaciones se procesan a través de Zeffy, una plataforma gratuita para organizaciones sin fines de lucro, así que toda su donación llega a Autism Kin. Al pagar, Zeffy puede sugerir una propina opcional para su plataforma; puede cambiarla a $0. Autism Kin Association es una organización sin fines de lucro de California, y nuestra solicitud 501(c)(3) está pendiente ante el IRS. ¿Preguntas? Escriba a info@autismkin.com.",
  legal:"Autism Kin Association es una corporación sin fines de lucro de beneficio público de California con sede en Los Ángeles. Aún no hemos recibido la exención de impuestos federales."
 },
@@ -1015,6 +1045,7 @@ zh:{
  back:"返回",
  nav_support:"查找支持", bn_title:"查找您所在州的支持", bn_lede:"为自闭症儿童家庭提供的免费项目和权利，附各官方机构的链接。请选择您所在的州和孩子的年龄。", bn_state:"您所在的州", bn_age:"孩子的年龄", bn_all:"所有年龄", bn_a03:"0 至 3 岁", bn_a35:"3 至 5 岁", bn_asch:"学龄", bn_a18:"18 岁及以上", bn_t03:"0 至 3 岁", bn_t35:"3 至 5 岁", bn_tsch:"学龄", bn_t18:"18 岁及以上", bn_checked:"最近核查：", bn_date:"2026 年 12 月 8 日", bn_natdate:"（全国项目）", bn_report:"报告失效链接", bn_official:"官方网站 →", bn_one:"个项目", bn_many:"个项目", bn_partial:"我们已加入 {st} 的早期干预项目，并正在加入更多州级项目。以下全国项目适用于所有州。", bn_notify:"准备好后通过电子邮件通知我", bn_empty:"此年龄段暂未列出项目。请尝试“所有年龄”。", bn_note:"本页仅提供一般信息，不构成法律建议。各机构自行决定资格。项目内容可能变化，申请前请向机构确认。（项目说明目前为英文。）", bn_home:"查找您所在州的免费项目和权利，从早期干预到 SSI。", bn_home_btn:"查找您所在州的支持",
  gs_label:"搜索指南", gs_ph:"搜索指南，例如“沟通板”或“IEP”", gs_clear:"清除", gs_def:"快速释义", gs_inside:"指南内容", gs_page:"第 {n} 页", gs_more:"再显示 {n} 条", gs_none:"暂时没有与“{q}”相符的指南。请试试更简单的词，比如“学校”或“说话”，或发邮件至 info@autismkin.com 告诉我们您在找什么。",
+ pk_open:"翻看内容", pk_zoom:"点击放大", pk_close:"关闭", pk_inside:"内容包括", pk_quick:"快速入门", pk_sample:"示例页面", pk_count:"共 {n} 页，可免费下载和打印。", pk_get:"下载",
  nav_donate:"捐款", dn_title:"帮助一个家庭迈出下一步。", dn_lede:"您的捐款帮助自闭症儿童的家庭获得免费的家长培训和英文、西班牙文、中文指南，从确诊开始，一直陪伴到服务结束之后。", dn_btn:"捐款", dn_monthly:"可以一次性捐款，也可以每月捐款，大约只需一分钟。", dn_where:"您的捐款用在哪里", dn_a1:"为一个家庭印制一套指南", dn_a2:"帮助一位家长参加免费讲座", dn_a3:"为关爱礼包添加视觉计时器和“先-后”板", dn_a4:"为一个家庭送出一份完整的关爱礼包", dn_note:"捐款由非营利组织免费平台 Zeffy 处理，您的捐款将全部用于 Autism Kin。结账时，Zeffy 可能会建议您向其平台支付一笔自愿小费，您可以将其改为 $0。Autism Kin Association 是一家加州非营利组织，我们的 501(c)(3) 申请正在美国国税局审核中。如有疑问，请发邮件至 info@autismkin.com。",
  legal:"Autism Kin Association 是一家总部位于洛杉矶的加州公益非营利法人。我们尚未获得联邦免税资格。"
 }};
@@ -1100,7 +1131,8 @@ function renderShelf(){
       var n = d.pages[l], p = n === 1 ? t("pages_1") : t("pages_n").replace("{n}", n);
       return '<a href="pdfs/autismkin-' + d.slug + '-' + l + '.pdf" download data-file="autismkin-' + d.slug + '-' + l + '.pdf" lang="' + l + '"><span>' + names[l] + '</span><small>' + p + '</small></a>';
     }).join("");
-    row.innerHTML = icon + '<div><p class="meta"></p><h2></h2><p class="desc"></p></div><div class="dl"><span>' + t("dl_label") + '</span>' + links + '</div>';
+    icon = '<button type="button" class="doc-icon peek-open" data-slug="' + d.slug + '" aria-label="' + t("pk_open") + '">' + icon.replace('<div class="doc-icon" aria-hidden="true">','').replace('</div>','') + '</button>';
+    row.innerHTML = icon + '<div><p class="meta"></p><h2></h2><p class="desc"></p><button type="button" class="peek-btn peek-open" data-slug="' + d.slug + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' + t("pk_open") + '</button></div><div class="dl"><span>' + t("dl_label") + '</span>' + links + '</div>';
     row.querySelector(".meta").textContent = t(key + "_m");
     row.querySelector("h2").textContent = t(key + "_t");
     row.querySelector(".desc").textContent = t(key + "_d");
@@ -1314,6 +1346,39 @@ document.addEventListener("input", function(e){ if (e.target.id === "g-q"){ gsLo
 document.addEventListener("focusin", function(e){ if (e.target.id === "g-q") gsLoad(renderGuideSearch); });
 document.addEventListener("click", function(e){ if (e.target.id === "g-clear"){ var i = document.getElementById("g-q"); i.value = ""; renderGuideSearch(); i.focus(); } });
 
+/* Guide "look inside" preview */
+var PEEK = {"few-or-no-words":{"h":6,"c":{"en":["Five things to know first","Understanding how your child communicates","Six everyday ways to help","Turning routines into practice","When behavior is the message","Tools beyond speech, and common myths","Getting the right help","Families with more than one language","California resources"],"es":["Cinco cosas que debe saber primero","Cómo se comunica su hijo o hija","Seis maneras diarias de ayudar","Convertir las rutinas en práctica","Cuando la conducta es el mensaje","Herramientas más allá del habla y mitos comunes","Cómo obtener la ayuda adecuada","Familias que hablan más de un idioma","Recursos de California"],"zh":["首先要知道的五件事","了解孩子如何沟通","六个日常帮助方法","把日常活动变成练习","当行为本身就是信息","说话以外的工具，以及常见误区","获得合适的帮助","使用多种语言的家庭","加州资源"]}},"aac-starter-guide":{"h":10,"c":{"en":["Five things to know first","What AAC is, and what it isn't","Choosing a system that fits your child","Getting started at home","A day with AAC","Your starter word board","Getting a device and paying for it","AAC in your family's language","California resources"],"es":["Cinco cosas que debe saber primero","Qué es la CAA y qué no es","Cómo elegir un sistema adecuado para su hijo o hija","Cómo empezar en casa","Un día con CAA","Su tablero de palabras inicial","Cómo conseguir un dispositivo y pagarlo","La CAA en el idioma de su familia","Recursos de California"],"zh":["首先要知道的五件事","什么是 AAC，什么不是","选择适合孩子的系统","在家开始","AAC 的一天","入门沟通板","获得设备及支付费用","用您家的语言使用 AAC","加州资源"]}},"noticing-the-signs":{"h":5,"c":{"en":["Five things to know first","What autism is, and why acting early helps","Signs to watch for","Screening and evaluation","What to do now","While you wait","Talking with family, and getting help in your language","California resources"],"es":["Cinco cosas que debe saber primero","Qué es el autismo y por qué ayuda actuar temprano","Señales a observar","Detección y evaluación","Qué hacer ahora","Mientras espera","Hablar con la familia y recibir ayuda en su idioma","Recursos de California"],"zh":["首先要知道的五件事","什么是自闭症，以及为什么早行动有帮助","需要留意的迹象","筛查与评估","现在可以做什么","等待期间","与家人沟通，以及用您的语言获得帮助","加州资源"]}},"first-steps":{"h":5,"c":{"en":["Your first six steps","Taking it in","Your first 30 days","Who's who on your team","Understanding your options","Caring for your family","California resources"],"es":["Sus primeros seis pasos","Asimilar la noticia","Sus primeros 30 días","Quién es quién en su equipo","Entender sus opciones","Cuidar a su familia","Recursos de California"],"zh":["最初的六个步骤","接受这个消息","最初的 30 天","团队中的各个角色","了解您的选择","照顾您的家庭","加州资源"]}},"regional-center-call-script":{"h":6,"c":{"en":["Before, during and after the call","What regional centers do","Before you call","The call, step by step","What happens next","If things stall, or you disagree","California resources"],"es":["Antes, durante y después de la llamada","Qué hacen los centros regionales","Antes de llamar","La llamada, paso a paso","Qué pasa después","Si las cosas se atrasan o no está de acuerdo","Recursos de California"],"zh":["通话前、通话中和通话后","区域中心做什么","打电话之前","通话步骤","接下来会发生什么","事情停滞或您不同意时","加州资源"]}},"family-glossary":{"h":4,"c":{"en":["Ten words you'll hear first","Diagnosis and evaluation","Regional centers and Early Start","ABA and behavior","School and the IEP","Therapies, communication and health coverage","California resources"],"es":["Diez palabras que escuchará primero","Diagnóstico y evaluación","Centros regionales y Early Start","ABA y conducta","La escuela y el IEP","Terapias, comunicación y cobertura médica","Recursos de California"],"zh":["首先会听到的十个词","诊断与评估","区域中心与 Early Start","ABA 与行为","学校与 IEP","治疗、沟通与医疗保险","加州资源"]}},"questions-for-your-aba-team":{"h":6,"c":{"en":["Five things to know first","How ABA services work","Starting services","Questions to ask your team","Making parent training count","A strong partnership","California resources"],"es":["Cinco cosas que debe saber primero","Cómo funcionan los servicios de ABA","Cómo empezar los servicios","Preguntas para su equipo","Aprovechar la capacitación para padres","Una colaboración sólida","Recursos de California"],"zh":["首先要知道的五件事","ABA 服务如何运作","开始服务","可以问团队的问题","让家长培训发挥作用","良好的合作关系","加州资源"]}},"iep-meeting-prep":{"h":5,"c":{"en":["Five things to know first","IEP basics","Your rights and California timelines","Before the meeting","During the meeting","After the meeting","California resources"],"es":["Cinco cosas que debe saber primero","Lo básico del IEP","Sus derechos y los plazos de California","Antes de la reunión","Durante la reunión","Después de la reunión","Recursos de California"],"zh":["首先要知道的五件事","IEP 基本知识","您的权利与加州时限","会议之前","会议期间","会议之后","加州资源"]}},"carrying-progress-home":{"h":5,"c":{"en":["Five things to try first","Why home practice matters","Seven everyday strategies","Strategies in daily routines","Handling hard moments","Caring for the whole family","California resources"],"es":["Cinco cosas para probar primero","Por qué importa practicar en casa","Siete estrategias diarias","Estrategias en las rutinas diarias","Cómo manejar los momentos difíciles","Cuidar a toda la familia","Recursos de California"],"zh":["首先可以尝试的五件事","为什么在家练习很重要","七个日常策略","日常活动中的策略","应对困难时刻","照顾全家","加州资源"]}},"visual-schedule-kit":{"h":10,"c":{"en":["Five steps to your first schedule","Why visual supports help","Five types to know","Making your own in five steps","Using it day to day","First-then board","Routine strip","Common picture cards","More picture cards","California resources"],"es":["Cinco pasos para su primer horario","Por qué ayudan los apoyos visuales","Cinco tipos que conviene conocer","Cómo hacer el suyo en cinco pasos","Cómo usarlo cada día","Tablero de primero-después","Tira de rutina","Tarjetas con imágenes comunes","Más tarjetas con imágenes","Recursos de California"],"zh":["制作第一份时间表的五个步骤","视觉支持为什么有帮助","需要了解的五种类型","五步自己制作","日常使用","“先……再……”板","日常步骤条","常用图片卡","更多图片卡","加州资源"]}}};
+function openPeek(slug){
+  var d = null; DOCS.forEach(function(x){ if (x.slug === slug) d = x; }); if (!d) return;
+  var L = d.pages[lang] ? lang : "en", key = "d_" + slug.replace(/-/g, "_"), pk = PEEK[slug], names = {en:"English", es:"Español", zh:"中文"};
+  document.getElementById("pk-m").textContent = t(key + "_m");
+  document.getElementById("pk-t").textContent = t(key + "_t");
+  document.getElementById("pk-d").textContent = t(key + "_d");
+  var pages = document.getElementById("pk-pages"); pages.textContent = "";
+  [[3, t("pk_quick")], [pk.h, t("pk_sample")]].forEach(function(pg){
+    var f = document.createElement("figure"), im = document.createElement("img");
+    im.src = "img/peek/" + slug + "-" + L + "-p" + pg[0] + ".jpg"; im.width = 935; im.height = 1210; im.alt = pg[1] + ", " + t("gs_page").replace("{n}", pg[0]);
+    var c = document.createElement("figcaption"); c.textContent = pg[1] + " · " + t("gs_page").replace("{n}", pg[0]) + " · " + t("pk_zoom");
+    f.tabIndex = 0; f.setAttribute("role", "button"); f.title = t("pk_zoom");
+    f.addEventListener("click", function(){ f.classList.toggle("big"); });
+    f.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); f.classList.toggle("big"); } });
+    f.appendChild(im); f.appendChild(c); pages.appendChild(f); });
+  var ol = document.getElementById("pk-c"); ol.textContent = "";
+  (pk.c[L] || pk.c.en).forEach(function(x){ var li = document.createElement("li"); li.textContent = x; ol.appendChild(li); });
+  document.getElementById("pk-n").textContent = t("pk_count").replace("{n}", d.pages[L]);
+  var dl = document.getElementById("pk-dl"); dl.textContent = "";
+  [L].concat(["en","es","zh"].filter(function(l){ return l !== L && d.pages[l]; })).forEach(function(l, i){
+    var a = document.createElement("a"); a.href = "pdfs/autismkin-" + slug + "-" + l + ".pdf"; a.setAttribute("download", ""); a.setAttribute("data-file", "autismkin-" + slug + "-" + l + ".pdf"); a.lang = l;
+    if (i === 0) a.className = "pri";
+    a.innerHTML = "<span></span><small></small>"; a.firstChild.textContent = (i === 0 ? t("pk_get") + " · " : "") + names[l]; a.lastChild.textContent = t("pages_n").replace("{n}", d.pages[l]);
+    dl.appendChild(a); });
+  var dlg = document.getElementById("peek"); dlg.dataset.slug = slug; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+}
+document.addEventListener("click", function(e){
+  var o = e.target.closest && e.target.closest(".peek-open"); if (o){ openPeek(o.dataset.slug); return; }
+  if (e.target.id === "pk-x" || e.target.id === "peek"){ document.getElementById("peek").close(); }
+});
+
 function applyLang(l){
   lang = T[l] ? l : "en";
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
@@ -1323,6 +1388,8 @@ function applyLang(l){
   renderPolicy();
   renderBenefits();
   renderGuideSearch();
+  var pkd = document.getElementById("peek"); if (pkd && pkd.open) openPeek(pkd.dataset.slug);
+  document.getElementById("pk-x").setAttribute("aria-label", t("pk_close"));
   if (window.renderFaq) renderFaq();
   document.querySelectorAll("form .error, form .notice").forEach(function(n){ n.hidden = true; });
   try{ localStorage.setItem("ak-lang", lang); }catch(e){}
