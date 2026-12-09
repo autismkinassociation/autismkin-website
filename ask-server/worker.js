@@ -1,4 +1,4 @@
-// Ask Autism Kin: matching server (Cloudflare Worker).
+// Kin (Autism Kin AI assistant): matching server (Cloudflare Worker).
 // It never writes answers. It only picks which pre-approved answer (by id) fits a family's question.
 // Secrets (set in the Cloudflare dashboard, never in code): ANTHROPIC_API_KEY
 // Vars: BANK_URL (https://autismkin.com/ask-bank.json), ALLOWED_ORIGIN (https://autismkin.com)
