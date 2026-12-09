@@ -18,3 +18,9 @@ After any change to `index.html` (or adding a PDF), run this and commit what it 
 
 Never edit the copies or `sitemap.xml` by hand. GitHub checks every push and shows a red X if the copies are out of date.
 Old links such as `autismkin.com/#support` still work and move to the new address.
+
+## Weekly link check
+
+Every Monday GitHub checks the outside links (state programs, agencies) with `scripts/check-links.mjs`.
+If any are dead it opens an issue called "Dead links on the site" with the list, and closes it once they work again.
+You can also run it any time from the repository's Actions tab ("Weekly link check" → "Run workflow").
