@@ -807,7 +807,11 @@ html.is-dark .hero-mark .glint{stroke:#E2B45A} html.is-dark .hero-mark .glint.g2
 
 .home{gap:5rem}
 
-/* home: Caregiver Course first, as a path of three pillars */
+/* home: Caregiver Course first, as a path of three pillars, in its own panel so it reads apart from the hero */
+.hc{background:var(--surface); border:1px solid var(--rule); border-radius:32px; padding:clamp(1.5rem, 4vw, 3rem); box-shadow:0 30px 60px -48px rgba(16,24,40,.45)}
+.hc .hc-detail{background:var(--bg)}
+.hc .hc-path .num{background:var(--surface)}
+.home .hero{padding-bottom:1rem}
 .hc-head, .hg-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.25rem 2rem; margin-bottom:2rem}
 .hc-head .section-title{font-size:clamp(2.1rem, 4vw, 3.1rem)}
 .hc-head > div:first-child, .hg-head > div:first-child{flex:1 1 32rem}
