@@ -265,6 +265,91 @@ textarea{min-height:9rem; resize:vertical}
 .gs-snip mark{background:color-mix(in srgb, var(--accent) 35%, transparent); color:inherit; border-radius:3px; padding:0 .1em}
 .gs-more{font:inherit; border:0; background:transparent; color:var(--accent-text); text-decoration:underline; cursor:pointer; padding:.4rem 0}
 .doc.gs-hide{display:none}
+.peek-btn.ls-open{margin-left:.4rem}
+.ls-pk{width:100%; margin-bottom:1.2rem; justify-content:center}
+.ls{position:fixed; left:50%; transform:translateX(-50%); bottom:1rem; z-index:55; width:min(760px, calc(100vw - 2rem)); background:var(--fg); color:var(--bg); border-radius:18px; padding:.75rem 1rem; box-shadow:0 14px 40px rgba(20,28,50,.35); display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1rem}
+.ls[hidden]{display:none}
+.ls-info{flex:1 1 14rem; min-width:0; display:flex; flex-direction:column}
+.ls-info b{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ls-info span{font-size:.85rem; opacity:.8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ls-ctrl{display:flex; align-items:center; gap:.4rem}
+.ls-ctrl button{width:42px; height:42px; border-radius:999px; border:1.5px solid rgba(255,255,255,.35); background:transparent; color:inherit; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:1.5rem; line-height:1; padding:0}
+.ls-ctrl svg{width:18px; height:18px; fill:currentColor}
+.ls-ctrl svg path{stroke:currentColor; stroke-width:2; stroke-linejoin:round}
+.ls-ctrl .ls-main{width:50px; height:50px; background:var(--accent); color:#101828; border-color:var(--accent)}
+.ls .i-pause{display:none} .ls.playing .i-pause{display:block} .ls.playing .i-play{display:none}
+.ls-ctrl select{width:auto; min-height:42px; padding:.3rem .5rem; border-radius:999px; background:transparent; color:inherit; border:1.5px solid rgba(255,255,255,.35); font-size:.9rem}
+.ls-ctrl select option{color:#101828}
+.ls-ctrl a{color:inherit; font-size:.85rem; text-decoration:underline; padding:0 .3rem}
+.ls-msg{flex-basis:100%; margin:0; font-size:.85rem; background:rgba(255,255,255,.12); border-radius:10px; padding:.45rem .7rem}
+body.ls-on #ask-fab{bottom:7rem}
+.ask-say{font:inherit; font-size:.85rem; border:1px solid var(--rule); background:transparent; border-radius:999px; padding:.2rem .7rem; cursor:pointer; color:var(--fg); margin-left:auto}
+@media (max-width:640px){.ls{bottom:0; border-radius:16px 16px 0 0; width:100vw} .ls-ctrl{width:100%; justify-content:space-between} body.ls-on #ask-fab{bottom:8.5rem}}
+.pb-promo{display:flex; align-items:center; gap:1rem; text-decoration:none; color:var(--fg); background:var(--panel); border-radius:16px; padding:1rem 1.2rem; margin:0 0 1.6rem; border:1.5px solid transparent}
+.pb-promo:hover{border-color:var(--accent)}
+.pb-promo b{display:block; font-size:1.1rem} .pb-promo span span{color:var(--muted)}
+.pb-promo-ic{flex:none; width:48px; height:48px; border-radius:12px; background:var(--accent); display:flex; align-items:center; justify-content:center}
+.pb-promo-ic svg{width:28px; height:28px; fill:none; stroke:#101828; stroke-width:1.8; stroke-linecap:round}
+.pb-promo-go{margin-left:auto; font-size:1.4rem}
+.pb{display:grid; gap:1.6rem}
+.pb-step h2{font-size:1.15rem; margin:0 0 .8rem}
+.pb-layouts{display:grid; grid-template-columns:repeat(auto-fit,minmax(12rem,1fr)); gap:.7rem}
+.pb-layouts button{font:inherit; text-align:left; border:1.5px solid var(--rule); background:var(--surface); color:var(--fg); border-radius:14px; padding:.8rem 1rem; cursor:pointer}
+.pb-layouts button b{display:block} .pb-layouts button span{font-size:.9rem; color:var(--muted)}
+.pb-layouts button[aria-checked="true"]{border-color:var(--fg); box-shadow:inset 0 0 0 1.5px var(--fg)}
+.pb-opts{display:flex; flex-wrap:wrap; gap:.8rem 1.2rem; margin-top:1rem; align-items:flex-end}
+.pb-opts label{display:flex; flex-direction:column; gap:.25rem; font-size:.9rem; color:var(--muted)}
+.pb-opts input[type=text], .pb-opts select{width:auto; min-width:12rem; padding:.5rem .7rem}
+.pb-opts .pb-check{flex-direction:row; align-items:center; gap:.5rem; color:var(--fg)}
+.pb-opts .pb-check input{width:auto}
+.pb-bar{display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap}
+.pb-actions{display:flex; gap:.6rem}
+.pb-board{background:#fff; color:#1B2A4A; border-radius:14px; border:1.5px solid var(--rule); padding:1.2rem; min-height:12rem; margin-top:.8rem; overflow-x:auto}
+.pb-board h3{font-size:1.3rem; margin:0 0 .8rem; color:#1B2A4A; text-align:center}
+.pb-row{display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center}
+.pb-col{display:flex; flex-direction:column; align-items:center; gap:.4rem}
+.pb-head{font-weight:700; font-size:1.15rem; letter-spacing:.02em}
+.pb-ft{display:flex; gap:1.4rem; justify-content:center; align-items:flex-start}
+.pb-ft .pb-arrow{align-self:center; font-size:2rem; color:#8a93a6; padding-top:1.6rem}
+.pb-donebar{margin-top:1rem; border:2px dashed #B9AE95; border-radius:12px; padding:.6rem; text-align:center; font-weight:700; min-height:4rem}
+.pbc{position:relative; width:var(--pbs); height:var(--pbs); border:2px solid #1B2A4A; border-radius:12px; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:6% 4% 7%; box-sizing:border-box; text-align:center; font-weight:700; line-height:1.1; font-size:calc(var(--pbs) * .11); color:#1B2A4A}
+.pbc svg{width:52%; height:52%; margin:auto; fill:none; stroke:#1B2A4A; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.pbc img{width:78%; height:60%; object-fit:cover; border-radius:6px; margin:auto}
+.pbc small{display:block; font-weight:400; font-size:.82em; color:#46506a}
+.pbc .pbn{position:absolute; top:4px; left:7px; font-size:.75em; color:#6b7387}
+.pb-slot{width:var(--pbs); height:var(--pbs); border:2px dashed #C9C2B1; border-radius:12px; display:flex; align-items:center; justify-content:center; color:#8a93a6; font-size:.85rem; text-align:center; padding:.4rem; box-sizing:border-box}
+.pb-sheet{display:grid; border-top:1.4px dashed #B9AE95; border-left:1.4px dashed #B9AE95; justify-content:center; width:max-content; margin:0 auto}
+.pb-sheet > div{border-right:1.4px dashed #B9AE95; border-bottom:1.4px dashed #B9AE95; padding:.15in}
+.pb-tools{display:flex; gap:.2rem; justify-content:center; margin-top:.25rem}
+.pb-tools button{font:inherit; font-size:.8rem; min-width:32px; min-height:32px; border:1px solid var(--rule); background:var(--surface); color:var(--fg); border-radius:8px; cursor:pointer}
+.pb-board .pb-tools button{background:#fff; color:#1B2A4A; border-color:#ddd}
+.pb-empty{color:#6b7387; text-align:center; margin:2.5rem 0}
+.pb-cats{display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:.9rem}
+.pb-cats button{font:inherit; font-size:.92rem; min-height:38px; padding:.3rem .9rem; border-radius:999px; border:1.5px solid var(--rule); background:transparent; color:var(--fg); cursor:pointer}
+.pb-cats button[aria-pressed="true"]{background:var(--fg); color:var(--bg); border-color:var(--fg)}
+.pb-lib{display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:.6rem}
+.pb-lib button{padding:0; border:0; background:none; cursor:pointer; border-radius:12px}
+.pb-lib .pbc{--pbs:100%; width:100%; height:auto; aspect-ratio:1; font-size:.82rem}
+.pb-lib button:hover .pbc, .pb-lib button:focus-visible .pbc{outline:3px solid var(--accent); outline-offset:2px}
+.pb-own{flex-direction:row; justify-content:flex-start; text-align:left; margin-top:1.2rem; padding:1rem 1.2rem; border-radius:14px; background:var(--panel); display:flex; flex-wrap:wrap; gap:.8rem 1rem; align-items:flex-end}
+.pb-own h3{flex-basis:100%; margin:0; font-size:1rem}
+.pb-own label{display:flex; flex-direction:column; gap:.25rem; font-size:.9rem; color:var(--muted)}
+.pb-own input[type=text]{width:14rem; padding:.5rem .7rem}
+.pb-file{position:relative; overflow:hidden; cursor:pointer}
+.pb-file input{position:absolute; inset:0; opacity:0; cursor:pointer}
+.pb-own .small-note{flex-basis:100%; margin:0}
+.pb-note{color:#b3261e; text-align:center; font-size:.9rem; margin:.6rem 0 0}
+@media print{
+  body.pb-printing #ask-fab, body.pb-printing #ask, body.pb-printing header, body.pb-printing footer, body.pb-printing .backbar, body.pb-printing .news-signup, body.pb-printing main:not(#page-builder), body.pb-printing #page-builder .page-head, body.pb-printing .pb-step:not(.pb-preview), body.pb-printing .pb-bar, body.pb-printing .pb-preview .small-note{display:none !important}
+  body.pb-printing{padding:0 !important; margin:0 !important; background:#fff !important}
+  body.pb-printing #page-builder{display:block !important; padding:0 !important; margin:0 !important}
+  body.pb-printing #pb-board{border:0; padding:0; margin:0; overflow:visible; min-height:0}
+  body.pb-printing .pb-tools, body.pb-printing .pb-note{display:none !important}
+  body.pb-printing #ask-fab{display:none !important}
+  .pbc, .pb-sheet > div{break-inside:avoid}
+  .pbc{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+@page{margin:.5in}
 #ask-fab{position:fixed; right:1.2rem; bottom:1.2rem; z-index:50; display:flex; align-items:center; gap:.5rem; font:inherit; font-weight:700; font-size:1rem; background:var(--fg); color:var(--bg); border:0; border-radius:999px; padding:.8rem 1.2rem; min-height:48px; box-shadow:0 10px 30px rgba(20,28,50,.3); cursor:pointer}
 #ask-fab svg{width:20px; height:20px; fill:var(--accent)}
 #ask{position:fixed; right:1.2rem; bottom:1.2rem; z-index:60; width:min(420px,calc(100vw - 2rem)); height:min(640px,calc(100vh - 2.4rem)); display:flex; flex-direction:column; background:var(--bg); color:var(--fg); border-radius:18px; box-shadow:0 30px 80px rgba(20,28,50,.35); overflow:hidden; border:1px solid var(--rule)}
@@ -789,6 +874,7 @@ body.has-back .page{padding-top:1.75rem}
   <!-- RESOURCES -->
   <main class="page" id="page-resources" data-page="resources" hidden>
     <div class="page-head"><h1 data-t="r_title" tabindex="-1"></h1><p data-t="r_lede"></p></div>
+    <a class="pb-promo" href="#builder"><span class="pb-promo-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 17.5h5M17.5 15v5"/></svg></span><span><b data-t="pb_promo_t"></b><span data-t="pb_promo_d"></span></span><span class="pb-promo-go" aria-hidden="true">→</span></a>
     <div class="gsearch">
       <label for="g-q" class="visually-hidden" data-t="gs_label"></label>
       <div class="gs-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
@@ -803,7 +889,7 @@ body.has-back .page{padding-top:1.75rem}
       <div class="pk-head"><div><p class="meta" id="pk-m"></p><h2 id="pk-t"></h2><p class="desc" id="pk-d"></p></div><button type="button" class="pk-x" id="pk-x" data-t-aria="pk_close">&times;</button></div>
       <div class="pk-body">
         <div class="pk-pages" id="pk-pages"></div>
-        <div class="pk-side"><h3 data-t="pk_inside"></h3><ol id="pk-c"></ol><p class="pk-n" id="pk-n"></p><div class="pk-dl" id="pk-dl"></div></div>
+        <div class="pk-side"><button type="button" class="btn ls-open ls-pk" id="pk-listen"><span data-t="ls_listen_guide"></span></button><h3 data-t="pk_inside"></h3><ol id="pk-c"></ol><p class="pk-n" id="pk-n"></p><div class="pk-dl" id="pk-dl"></div></div>
       </div>
     </dialog>
     <p class="notice" id="dl-status" role="status" hidden></p>
@@ -846,6 +932,34 @@ body.has-back .page{padding-top:1.75rem}
   </main>
 
   <!-- ADMIN (not linked from the menu) -->
+  <main class="page" id="page-builder" data-page="builder" hidden>
+    <div class="page-head"><h1 data-t="pb_title" tabindex="-1"></h1><p data-t="pb_lede"></p></div>
+    <div class="pb">
+      <section class="pb-step" aria-labelledby="pb-s1"><h2 id="pb-s1" data-t="pb_s1"></h2>
+        <div class="pb-layouts" id="pb-layouts" role="radiogroup"></div>
+        <div class="pb-opts">
+          <label><span data-t="pb_name"></span><input id="pb-name" type="text" maxlength="40" data-tph="pb_name_ph"></label>
+          <label><span data-t="pb_labels"></span><select id="pb-lang"></select></label>
+          <label id="pb-size-wrap"><span data-t="pb_size"></span><select id="pb-size"></select></label>
+          <label class="pb-check"><input id="pb-color" type="checkbox" checked> <span data-t="pb_color"></span></label>
+        </div>
+      </section>
+      <section class="pb-step pb-preview" aria-labelledby="pb-s3">
+        <div class="pb-bar"><h2 id="pb-s3" data-t="pb_s3"></h2><div class="pb-actions"><button type="button" class="btn line" id="pb-clear" data-t="pb_clear"></button><button type="button" class="btn" id="pb-print" data-t="pb_print"></button></div></div>
+        <div id="pb-board" class="pb-board" aria-live="polite"></div>
+        <p class="small-note" data-t="pb_tip"></p>
+      </section>
+      <section class="pb-step" aria-labelledby="pb-s2"><h2 id="pb-s2" data-t="pb_s2"></h2>
+        <div class="pb-cats" id="pb-cats" role="group"></div>
+        <div class="pb-lib" id="pb-lib"></div>
+        <form class="pb-own" id="pb-own"><h3 data-t="pb_add_photo"></h3>
+          <label><span data-t="pb_word"></span><input id="pb-word" type="text" maxlength="24" data-tph="pb_word_ph"></label>
+          <label class="btn line pb-file"><input id="pb-file" type="file" accept="image/*"><span data-t="pb_choose"></span></label>
+          <p class="small-note" data-t="pb_photo_note"></p></form>
+      </section>
+    </div>
+  </main>
+
   <main class="page" id="page-admin" data-page="admin" hidden>
     <div id="admin-root" class="admin"></div>
   </main>
@@ -964,6 +1078,8 @@ en:{
  pk_open:"Look inside", pk_zoom:"Tap to enlarge", pk_close:"Close", pk_inside:"What's inside", pk_quick:"Quick start", pk_sample:"Sample page", pk_count:"{n} pages, free to download and print.", pk_get:"Download",
  ask_fab:"Ask Kin", ask_title:"Kin", ask_ai:"Kin is an AI assistant. Every answer comes from guides our team reviewed.", ask_ph:"Type your question", ask_send:"Ask", ask_badge:"AI assistant", ask_foot:"Not medical or legal advice. In an emergency, call 911. In a mental health crisis, call or text 988. Please don't include names or other private details.", ask_hello:"Hi, I'm Kin, Autism Kin's AI assistant. Ask me anything about communication, early signs, regional centers, ABA, school and IEPs, or routines at home. I'll find the answer from our guides.", ask_s1:"My child doesn't talk yet. Where do I start?", ask_s2:"How do I get an AAC device?", ask_s3:"What are my rights at an IEP meeting?", ask_wait:"Looking through our guides…", ask_src:"Guide {g}, page {p}", ask_related:"Related questions", ask_helpful:"Did this help?", ask_yes:"Yes", ask_no:"No", ask_thanks:"Thank you for telling us.", ask_none:"I couldn't find a reviewed answer for that in our guides yet.", ask_team_lede:"Send your question to our team. A person will review it, and we may add the answer for every family.", ask_team_q:"Your question (no names or private details, please)", ask_team_e:"Email, if you'd like a reply (optional)", ask_team_ok:"I understand Autism Kin will store my question, and my email if I gave one, to answer it. We don't sell or share it.", ask_team_send:"Send to our team", ask_team_done:"Thank you. Your question was sent to our team.", ask_team_fail:"Sorry, that didn't send. Please email info@autismkin.com.", ask_crisis:"If someone is in danger right now, call <a href=\"tel:911\">911</a>. For a mental health crisis, call or text <a href=\"tel:988\">988</a> (Suicide and Crisis Lifeline), 24/7.", ask_prev:"Preview: answer awaiting approval",
  theme_to_dark:"Switch to dark mode", theme_to_light:"Switch to light mode",
+ nav_builder:"Picture builder", pb_title:"Make a picture schedule", pb_lede:"Pick a layout, tap pictures to add them, then print. Use the same pictures as your child's team when you can. Free, and nothing you add leaves this device.", pb_promo_t:"New: make your own picture schedule", pb_promo_d:"First–then boards, routine strips, choice boards and PECS-style cards, ready to print in English, Spanish or Mandarin.", pb_s1:"1. Choose a layout", pb_s2:"2. Tap pictures to add them", pb_s3:"3. Check it and print", pb_l_firstthen:"First–then board", pb_l_firstthen_d:"Two steps: what happens first, and what comes next.", pb_l_routine:"Routine strip", pb_l_routine_d:"Up to 6 steps of one routine, with a Done strip.", pb_l_choice:"Choice board", pb_l_choice_d:"Up to 6 things to choose from.", pb_l_sheet:"Card sheet (PECS-style)", pb_l_sheet_d:"Up to 24 cut-out cards for a book or picture exchange.", pb_name:"Title (optional)", pb_name_ph:"Morning routine", pb_labels:"Words on the cards", pb_lang_site:"Same as the site", pb_size:"Card size", pb_size_s:"Small (1.5 in)", pb_size_m:"Medium (2 in)", pb_size_l:"Large (2.8 in)", pb_color:"Color by category", pb_print:"Print", pb_clear:"Start over", pb_slot:"Tap a picture below", pb_empty:"Tap pictures below to add them to your card sheet.", pb_first:"First", pb_then:"Then", pb_done:"Done", pb_want:"I want…", pb_c_all:"All", pb_c_r:"Daily routines", pb_c_p:"Places", pb_c_a:"Activities", pb_c_n:"Needs", pb_c_f:"Feelings", pb_c_own:"My photos", pb_addall:"Add this whole group", pb_add:"Add {w}", pb_add_photo:"Add your own photo", pb_word:"Word for your photo", pb_word_ph:"Grandma", pb_choose:"Choose a photo", pb_photo_note:"Photos of your child's real things often work best. Your photos stay on this device and are never uploaded.", pb_own_none:"No photos yet. Add one below.", pb_remove:"Remove", pb_left:"Move earlier", pb_right:"Move later", pb_full:"This layout is full. Remove a picture to add another.", pb_tip:"Tip: laminate the cards or slide them into sheet protectors, and add hook-and-loop dots so cards can move to Done. Guide 10 explains how to teach with them.",
+ ls_listen:"Listen", ls_listen_guide:"Listen to this guide", ls_play:"Play", ls_pause:"Pause", ls_prev:"Previous page", ls_next:"Next page", ls_close:"Stop and close", ls_speed:"Reading speed", ls_pdf:"Open page", ls_novoice:"This device has no {lang} voice, so it may sound wrong. You can add one in your phone or computer's speech settings.", ls_unsupported:"This browser can't read aloud. Try Chrome, Edge or Safari.", ls_fail:"Couldn't load this guide's audio. Check your connection.",
  nav_donate:"Donate", dn_title:"Help a family take the next step.", dn_lede:"Your gift helps families of children with autism get free caregiver training and guides in English, Spanish and Mandarin, from diagnosis through the years after services end.", dn_btn:"Donate", dn_monthly:"Give once or monthly. It takes about a minute.", dn_where:"Where your gift goes", dn_a1:"Prints a set of guides for a family", dn_a2:"Helps a parent join a free workshop", dn_a3:"Adds a visual timer and first-then board to a care package", dn_a4:"Sends a full care package to a family", dn_note:"Donations are processed by Zeffy, a free platform for nonprofits, so all of your gift reaches Autism Kin. At checkout, Zeffy may suggest an optional tip to support its platform; you can change it to $0. Autism Kin Association is a California nonprofit, and our 501(c)(3) application is pending with the IRS. Questions? Email info@autismkin.com.",
  legal:"Autism Kin Association is a California nonprofit public benefit corporation based in Los Angeles. We have not yet received federal tax-exempt status."
 },
@@ -1040,6 +1156,8 @@ es:{
  pk_open:"Ver por dentro", pk_zoom:"Toque para ampliar", pk_close:"Cerrar", pk_inside:"Qué incluye", pk_quick:"Inicio rápido", pk_sample:"Página de muestra", pk_count:"{n} páginas, gratis para descargar e imprimir.", pk_get:"Descargar",
  ask_fab:"Pregunte a Kin", ask_title:"Kin", ask_ai:"Kin es un asistente de IA. Cada respuesta viene de guías que nuestro equipo revisó.", ask_ph:"Escriba su pregunta", ask_send:"Preguntar", ask_badge:"Asistente de IA", ask_foot:"No es consejo médico ni legal. En una emergencia, llame al 911. En una crisis de salud mental, llame o envíe un mensaje de texto al 988. No incluya nombres ni otros datos privados.", ask_hello:"¡Hola! Soy Kin, el asistente de IA de Autism Kin. Pregúnteme sobre comunicación, primeras señales, centros regionales, ABA, escuela e IEP, o rutinas en casa. Buscaré la respuesta en nuestras guías.", ask_s1:"Mi hijo todavía no habla. ¿Por dónde empiezo?", ask_s2:"¿Cómo consigo un dispositivo de CAA?", ask_s3:"¿Cuáles son mis derechos en una reunión del IEP?", ask_wait:"Buscando en nuestras guías…", ask_src:"Guía {g}, página {p}", ask_related:"Preguntas relacionadas", ask_helpful:"¿Le ayudó?", ask_yes:"Sí", ask_no:"No", ask_thanks:"Gracias por decírnoslo.", ask_none:"Todavía no encontré una respuesta revisada para eso en nuestras guías.", ask_team_lede:"Envíe su pregunta a nuestro equipo. Una persona la revisará, y es posible que agreguemos la respuesta para todas las familias.", ask_team_q:"Su pregunta (sin nombres ni datos privados, por favor)", ask_team_e:"Correo electrónico, si desea respuesta (opcional)", ask_team_ok:"Entiendo que Autism Kin guardará mi pregunta, y mi correo si lo di, para responderla. No la vendemos ni la compartimos.", ask_team_send:"Enviar a nuestro equipo", ask_team_done:"Gracias. Su pregunta se envió a nuestro equipo.", ask_team_fail:"Lo sentimos, no se envió. Escriba a info@autismkin.com.", ask_crisis:"Si alguien está en peligro ahora, llame al <a href=\"tel:911\">911</a>. Para una crisis de salud mental, llame o envíe un mensaje de texto al <a href=\"tel:988\">988</a> (Línea de Prevención del Suicidio y Crisis), las 24 horas; hay atención en español.", ask_prev:"Vista previa: respuesta pendiente de aprobación",
  theme_to_dark:"Cambiar a modo oscuro", theme_to_light:"Cambiar a modo claro",
+ nav_builder:"Creador de imágenes", pb_title:"Haga un horario con imágenes", pb_lede:"Elija un formato, toque las imágenes para agregarlas y luego imprima. Cuando pueda, use las mismas imágenes que el equipo de su hijo. Es gratis, y nada de lo que agregue sale de este dispositivo.", pb_promo_t:"Nuevo: haga su propio horario con imágenes", pb_promo_d:"Tableros de primero-después, tiras de rutina, tableros de opciones y tarjetas estilo PECS, listos para imprimir en inglés, español o mandarín.", pb_s1:"1. Elija un formato", pb_s2:"2. Toque las imágenes para agregarlas", pb_s3:"3. Revíselo e imprima", pb_l_firstthen:"Tablero primero-después", pb_l_firstthen_d:"Dos pasos: lo que pasa primero y lo que viene después.", pb_l_routine:"Tira de rutina", pb_l_routine_d:"Hasta 6 pasos de una rutina, con una franja de Terminado.", pb_l_choice:"Tablero de opciones", pb_l_choice_d:"Hasta 6 cosas para elegir.", pb_l_sheet:"Hoja de tarjetas (estilo PECS)", pb_l_sheet_d:"Hasta 24 tarjetas recortables para un libro o intercambio de imágenes.", pb_name:"Título (opcional)", pb_name_ph:"Rutina de la mañana", pb_labels:"Palabras en las tarjetas", pb_lang_site:"Igual que el sitio", pb_size:"Tamaño de tarjeta", pb_size_s:"Pequeña (1.5 pulg.)", pb_size_m:"Mediana (2 pulg.)", pb_size_l:"Grande (2.8 pulg.)", pb_color:"Color por categoría", pb_print:"Imprimir", pb_clear:"Empezar de nuevo", pb_slot:"Toque una imagen abajo", pb_empty:"Toque las imágenes de abajo para agregarlas a su hoja de tarjetas.", pb_first:"Primero", pb_then:"Después", pb_done:"Terminado", pb_want:"Quiero…", pb_c_all:"Todas", pb_c_r:"Rutinas diarias", pb_c_p:"Lugares", pb_c_a:"Actividades", pb_c_n:"Necesidades", pb_c_f:"Sentimientos", pb_c_own:"Mis fotos", pb_addall:"Agregar todo este grupo", pb_add:"Agregar {w}", pb_add_photo:"Agregue su propia foto", pb_word:"Palabra para su foto", pb_word_ph:"Abuela", pb_choose:"Elegir una foto", pb_photo_note:"Las fotos de las cosas reales de su hijo suelen funcionar mejor. Sus fotos se quedan en este dispositivo y nunca se suben.", pb_own_none:"Aún no hay fotos. Agregue una abajo.", pb_remove:"Quitar", pb_left:"Mover antes", pb_right:"Mover después", pb_full:"Este formato está lleno. Quite una imagen para agregar otra.", pb_tip:"Consejo: plastifique las tarjetas o métalas en protectores de hojas, y agregue puntos de velcro para que se puedan mover a Terminado. La Guía 10 explica cómo enseñar con ellas.",
+ ls_listen:"Escuchar", ls_listen_guide:"Escuchar esta guía", ls_play:"Reproducir", ls_pause:"Pausa", ls_prev:"Página anterior", ls_next:"Página siguiente", ls_close:"Detener y cerrar", ls_speed:"Velocidad de lectura", ls_pdf:"Abrir página", ls_novoice:"Este dispositivo no tiene una voz en {lang}, así que puede sonar mal. Puede agregar una en la configuración de voz de su teléfono o computadora.", ls_unsupported:"Este navegador no puede leer en voz alta. Pruebe Chrome, Edge o Safari.", ls_fail:"No se pudo cargar el audio de esta guía. Revise su conexión.",
  nav_donate:"Donar", dn_title:"Ayude a una familia a dar el siguiente paso.", dn_lede:"Su donación ayuda a familias de niños con autismo a recibir capacitación gratuita para cuidadores y guías en inglés, español y mandarín, desde el diagnóstico hasta los años después de que terminan los servicios.", dn_btn:"Donar", dn_monthly:"Done una vez o cada mes. Toma alrededor de un minuto.", dn_where:"A dónde va su donación", dn_a1:"Imprime un juego de guías para una familia", dn_a2:"Ayuda a un padre o madre a asistir a un taller gratuito", dn_a3:"Agrega un temporizador visual y un tablero primero-después a un paquete", dn_a4:"Envía un paquete completo a una familia", dn_note:"Las donaciones se procesan a través de Zeffy, una plataforma gratuita para organizaciones sin fines de lucro, así que toda su donación llega a Autism Kin. Al pagar, Zeffy puede sugerir una propina opcional para su plataforma; puede cambiarla a $0. Autism Kin Association es una organización sin fines de lucro de California, y nuestra solicitud 501(c)(3) está pendiente ante el IRS. ¿Preguntas? Escriba a info@autismkin.com.",
  legal:"Autism Kin Association es una corporación sin fines de lucro de beneficio público de California con sede en Los Ángeles. Aún no hemos recibido la exención de impuestos federales."
 },
@@ -1116,11 +1234,13 @@ zh:{
  pk_open:"翻看内容", pk_zoom:"点击放大", pk_close:"关闭", pk_inside:"内容包括", pk_quick:"快速入门", pk_sample:"示例页面", pk_count:"共 {n} 页，可免费下载和打印。", pk_get:"下载",
  ask_fab:"问问 Kin", ask_title:"Kin", ask_ai:"Kin 是 AI 助手。每个答案都来自我们团队审核过的指南。", ask_ph:"输入您的问题", ask_send:"提问", ask_badge:"AI 助手", ask_foot:"不是医疗或法律建议。紧急情况请拨打 911。心理健康危机请拨打或发短信至 988。请不要填写姓名或其他私人信息。", ask_hello:"您好！我是 Kin，Autism Kin 的 AI 助手。您可以问我关于沟通、早期迹象、区域中心、ABA、学校与 IEP 或居家日常的问题。我会从我们的指南中找答案。", ask_s1:"孩子还不会说话，我该从哪里开始？", ask_s2:"如何获得 AAC 设备？", ask_s3:"我在 IEP 会议上有哪些权利？", ask_wait:"正在查找我们的指南…", ask_src:"指南 {g}，第 {p} 页", ask_related:"相关问题", ask_helpful:"这对您有帮助吗？", ask_yes:"有", ask_no:"没有", ask_thanks:"谢谢您的反馈。", ask_none:"我们的指南中暂时没有找到这个问题的审核答案。", ask_team_lede:"把您的问题发给我们的团队。会有专人审核，我们也可能把答案加入给所有家庭。", ask_team_q:"您的问题（请勿填写姓名或私人信息）", ask_team_e:"电子邮箱，如希望回复（选填）", ask_team_ok:"我明白 Autism Kin 会保存我的问题（以及我留下的邮箱）以便回复。我们不会出售或分享。", ask_team_send:"发送给我们的团队", ask_team_done:"谢谢。您的问题已发送给我们的团队。", ask_team_fail:"抱歉，发送失败。请发邮件至 info@autismkin.com。", ask_crisis:"如果有人现在有危险，请拨打 <a href=\"tel:911\">911</a>。心理健康危机请拨打或发短信至 <a href=\"tel:988\">988</a>（自杀与危机生命热线），全天 24 小时，可提供中文翻译服务。", ask_prev:"预览：答案待批准",
  theme_to_dark:"切换到深色模式", theme_to_light:"切换到浅色模式",
+ nav_builder:"图片卡制作", pb_title:"制作视觉时间表", pb_lede:"选择一种版式，点按图片加入，然后打印。如果可以，请使用和孩子的团队一样的图片。完全免费，您添加的任何内容都不会离开这台设备。", pb_promo_t:"新功能：制作您自己的视觉时间表", pb_promo_d:"“先—再”板、步骤条、选择板和 PECS 式图片卡，可用英文、西班牙文或中文打印。", pb_s1:"1. 选择版式", pb_s2:"2. 点按图片加入", pb_s3:"3. 检查后打印", pb_l_firstthen:"“先—再”板", pb_l_firstthen_d:"两步：先做什么，接着做什么。", pb_l_routine:"步骤条", pb_l_routine_d:"一个日常活动最多 6 步，附“完成”区。", pb_l_choice:"选择板", pb_l_choice_d:"最多 6 个选项。", pb_l_sheet:"图片卡页（PECS 式）", pb_l_sheet_d:"最多 24 张可剪下的卡片，用于沟通本或图片交换。", pb_name:"标题（选填）", pb_name_ph:"早晨日常", pb_labels:"卡片上的文字", pb_lang_site:"与网站相同", pb_size:"卡片大小", pb_size_s:"小（1.5 英寸）", pb_size_m:"中（2 英寸）", pb_size_l:"大（2.8 英寸）", pb_color:"按类别上色", pb_print:"打印", pb_clear:"重新开始", pb_slot:"点按下方图片", pb_empty:"点按下方图片，加入您的图片卡页。", pb_first:"先", pb_then:"再", pb_done:"完成", pb_want:"我想要……", pb_c_all:"全部", pb_c_r:"日常活动", pb_c_p:"地点", pb_c_a:"活动", pb_c_n:"需求", pb_c_f:"感受", pb_c_own:"我的照片", pb_addall:"加入这一整组", pb_add:"加入{w}", pb_add_photo:"加入您自己的照片", pb_word:"照片的文字", pb_word_ph:"奶奶", pb_choose:"选择照片", pb_photo_note:"孩子自己物品的照片通常效果最好。您的照片只留在这台设备上，绝不会上传。", pb_own_none:"还没有照片。请在下方添加。", pb_remove:"移除", pb_left:"往前移", pb_right:"往后移", pb_full:"这个版式已满。请先移除一张图片再添加。", pb_tip:"提示：把卡片护贝或放进透明文件套，再贴上魔术贴，卡片就能移到“完成”区。指南 10 说明了如何使用。",
+ ls_listen:"收听", ls_listen_guide:"收听这本指南", ls_play:"播放", ls_pause:"暂停", ls_prev:"上一页", ls_next:"下一页", ls_close:"停止并关闭", ls_speed:"朗读速度", ls_pdf:"打开此页", ls_novoice:"这台设备没有{lang}语音，朗读可能不准确。您可以在手机或电脑的语音设置中添加。", ls_unsupported:"此浏览器无法朗读。请试试 Chrome、Edge 或 Safari。", ls_fail:"无法加载这本指南的朗读内容。请检查网络连接。",
  nav_donate:"捐款", dn_title:"帮助一个家庭迈出下一步。", dn_lede:"您的捐款帮助自闭症儿童的家庭获得免费的家长培训和英文、西班牙文、中文指南，从确诊开始，一直陪伴到服务结束之后。", dn_btn:"捐款", dn_monthly:"可以一次性捐款，也可以每月捐款，大约只需一分钟。", dn_where:"您的捐款用在哪里", dn_a1:"为一个家庭印制一套指南", dn_a2:"帮助一位家长参加免费讲座", dn_a3:"为关爱礼包添加视觉计时器和“先-后”板", dn_a4:"为一个家庭送出一份完整的关爱礼包", dn_note:"捐款由非营利组织免费平台 Zeffy 处理，您的捐款将全部用于 Autism Kin。结账时，Zeffy 可能会建议您向其平台支付一笔自愿小费，您可以将其改为 $0。Autism Kin Association 是一家加州非营利组织，我们的 501(c)(3) 申请正在美国国税局审核中。如有疑问，请发邮件至 info@autismkin.com。",
  legal:"Autism Kin Association 是一家总部位于洛杉矶的加州公益非营利法人。我们尚未获得联邦免税资格。"
 }};
 
-var currentPage = "home", lang = "en", PAGES = ["home","about","course","resources","faq","contact","donate","support","learn","privacy","admin"];
+var currentPage = "home", lang = "en", PAGES = ["home","about","course","resources","faq","contact","donate","support","learn","privacy","admin","builder"];
 function t(k){ return (T[lang] && T[lang][k]) || T.en[k] || ""; }
 
 var PRIVACY = {
@@ -1205,7 +1325,7 @@ function renderShelf(){
       return '<a href="pdfs/autismkin-' + d.slug + '-' + l + '.pdf" download data-file="autismkin-' + d.slug + '-' + l + '.pdf" lang="' + l + '"><span>' + names[l] + '</span><small>' + p + '</small></a>';
     }).join("");
     icon = '<button type="button" class="doc-icon peek-open" data-slug="' + d.slug + '" aria-label="' + t("pk_open") + '">' + icon.replace('<div class="doc-icon" aria-hidden="true">','').replace('</div>','') + '</button>';
-    row.innerHTML = icon + '<div><p class="meta"></p><h2></h2><p class="desc"></p><button type="button" class="peek-btn peek-open" data-slug="' + d.slug + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' + t("pk_open") + '</button></div><div class="dl"><span>' + t("dl_label") + '</span>' + links + '</div>';
+    row.innerHTML = icon + '<div><p class="meta"></p><h2></h2><p class="desc"></p><button type="button" class="peek-btn peek-open" data-slug="' + d.slug + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' + t("pk_open") + '</button> <button type="button" class="peek-btn ls-open" data-slug="' + d.slug + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>' + t("ls_listen") + '</button></div><div class="dl"><span>' + t("dl_label") + '</span>' + links + '</div>';
     row.querySelector(".meta").textContent = t(key + "_m");
     row.querySelector("h2").textContent = t(key + "_t");
     row.querySelector(".desc").textContent = t(key + "_d");
@@ -1446,6 +1566,7 @@ function openPeek(slug){
     if (i === 0) a.className = "pri";
     a.innerHTML = "<span></span><small></small>"; a.firstChild.textContent = (i === 0 ? t("pk_get") + " · " : "") + names[l]; a.lastChild.textContent = t("pages_n").replace("{n}", d.pages[l]);
     dl.appendChild(a); });
+  document.getElementById("pk-listen").dataset.slug = slug; document.getElementById("pk-listen").firstChild.textContent = t("ls_listen_guide");
   var dlg = document.getElementById("peek"); dlg.dataset.slug = slug; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
 }
 document.addEventListener("click", function(e){
@@ -1517,6 +1638,8 @@ function askAnswer(x, also){
   help.firstChild.textContent = t("ask_helpful");
   [["ask_yes", "ask_good_"], ["ask_no", "ask_bad_"]].forEach(function(b){ var bt = document.createElement("button"); bt.type = "button"; bt.textContent = t(b[0]);
     bt.addEventListener("click", function(){ Track.hit(b[1] + x.id); help.textContent = t("ask_thanks"); if (b[0] === "ask_no") askTeamForm(); }); help.appendChild(bt); });
+  if (window.speechSynthesis){ var say = document.createElement("button"); say.type = "button"; say.className = "ask-say"; say.textContent = "🔊 " + t("ls_listen");
+    say.addEventListener("click", function(){ lsSay(askTxt(x.q) + " " + askTxt(x.a), askL()); Track.hit("ask_listen"); }); help.appendChild(say); }
   w.appendChild(help);
   askAdd("ask-bot", w);
   askRelated(also);
@@ -1589,6 +1712,148 @@ document.addEventListener("click", function(e){ if (e.target.closest && e.target
   var next = themeIsDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next);
   try{ localStorage.setItem("ak-theme", next); }catch(err){} themeSync(); if (window.Track) Track.hit("theme_" + next); } });
 if (themeMQ && themeMQ.addEventListener) themeMQ.addEventListener("change", themeSync);
+var PB_ICONS={"wake":"<path d=\"M3 18h18\"/><path d=\"M7 18a5 5 0 0 1 10 0\"/><path d=\"M12 7v2M5.6 10.6l1.4 1.4M18.4 10.6 17 12M3 15h1.5M19.5 15H21\"/>","toilet":"<path d=\"M7 3h6v7H7z\"/><path d=\"M5 10h12a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z\"/><path d=\"M9 15l-1 6h7l-1-6\"/>","wash":"<path d=\"M8 13V7.5a1.5 1.5 0 0 1 3 0V12\"/><path d=\"M11 11V6a1.5 1.5 0 0 1 3 0v5\"/><path d=\"M14 11V7.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6 5 5 0 0 1-4.3-2.4L4.5 15a1.5 1.5 0 0 1 2.4-1.8L8 14.5\"/><path d=\"M19.5 3.5c.8 1.1 1.2 1.9 1.2 2.5a1.2 1.2 0 0 1-2.4 0c0-.6.4-1.4 1.2-2.5z\"/>","teeth":"<path d=\"M4 20 15 9\"/><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"5\" rx=\"1\" transform=\"rotate(45 17 6)\"/><path d=\"M15.5 4.5l1-1M17.5 6.5l1-1M19.5 8.5l1-1\"/>","dress":"<path d=\"M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3a4 4 0 0 1-8 0z\"/>","shoes":"<path d=\"M3 16V9h5l2 3 4 1h4a3 3 0 0 1 3 3v1H3z\"/><path d=\"M3 19h18\"/><path d=\"M9 12l-1 2M12 12.5l-1 2\"/>","eat":"<path d=\"M6 3v7a2 2 0 0 0 4 0V3M8 10v11\"/><path d=\"M17 3c-2 2-2.5 4.5-2.5 7H18V21\"/>","drink":"<path d=\"M6 4h12l-1.5 16h-9z\"/><path d=\"M6.5 9h11\"/>","snack":"<path d=\"M12 7c-2-2-7-1.5-7 4 0 5 3.5 9 5.5 9 1 0 1-.6 1.5-.6s.5.6 1.5.6c2 0 5.5-4 5.5-9 0-5.5-5-6-7-4z\"/><path d=\"M12 7c0-2 1-3.5 3-4\"/>","bath":"<path d=\"M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z\"/><path d=\"M6 12V5a2 2 0 0 1 3.5-1.3\"/><path d=\"M7 19l-1 2M17 19l1 2\"/><circle cx=\"12\" cy=\"8.5\" r=\"1\"/><circle cx=\"15.5\" cy=\"7\" r=\"1.3\"/>","bed":"<path d=\"M3 18V6M3 13h18v5M21 18v-5a3 3 0 0 0-3-3h-7v3\"/><circle cx=\"7\" cy=\"10\" r=\"1.8\"/>","medicine":"<rect x=\"3.5\" y=\"9\" width=\"17\" height=\"6\" rx=\"3\" transform=\"rotate(-45 12 12)\"/><path d=\"M9.9 9.9l4.2 4.2\"/>","school":"<path d=\"M3 21h18M5 21V10l7-4 7 4v11\"/><path d=\"M12 6V2.5l3 1.2-3 1.3\"/><path d=\"M10 21v-5h4v5\"/><path d=\"M8 12h1.5M14.5 12H16\"/>","car":"<path d=\"M4 16v-4l2-5h12l2 5v4z\"/><path d=\"M4 12h16\"/><circle cx=\"7.5\" cy=\"16.5\" r=\"1.8\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"1.8\"/>","bus":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"15\" rx=\"2\"/><path d=\"M5 11h14M5 7h14\"/><circle cx=\"8.5\" cy=\"14.5\" r=\"1\"/><circle cx=\"15.5\" cy=\"14.5\" r=\"1\"/><path d=\"M7 18v2M17 18v2\"/>","home":"<path d=\"M3 11 12 4l9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-6h4v6\"/>","park":"<path d=\"M12 21v-6\"/><path d=\"M12 15c-4 0-6-2.5-6-5.5S8.7 3 12 3s6 3.5 6 6.5S16 15 12 15z\"/><path d=\"M4 21h16\"/>","store":"<path d=\"M3 4h2.5l2.2 10h10.3l2-7H7\"/><circle cx=\"9\" cy=\"18.5\" r=\"1.5\"/><circle cx=\"16.5\" cy=\"18.5\" r=\"1.5\"/>","doctor":"<path d=\"M6 3v5a4 4 0 0 0 8 0V3\"/><path d=\"M10 12v3a4 4 0 0 0 8 0v-2\"/><circle cx=\"18\" cy=\"11\" r=\"2\"/>","play":"<rect x=\"3\" y=\"12\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"8.5\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/>","book":"<path d=\"M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6v14.5\"/>","music":"<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"16\" r=\"2.5\"/>","tablet":"<rect x=\"5\" y=\"2.5\" width=\"14\" height=\"19\" rx=\"2\"/><path d=\"M11 18.5h2\"/>","outside":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/>","art":"<path d=\"M4 20l1-4L16 5l3 3L8 19z\"/><path d=\"M14 7l3 3\"/>","friends":"<circle cx=\"8\" cy=\"8\" r=\"3\"/><circle cx=\"16.5\" cy=\"8.5\" r=\"2.5\"/><path d=\"M2.5 20a5.5 5.5 0 0 1 11 0\"/><path d=\"M14 14.5a5 5 0 0 1 7.5 4.5\"/>","swim":"<path d=\"M2 15c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5\"/><path d=\"M2 19c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><path d=\"M6 12l4-4 3 2 3-1\"/>","help":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6\"/><path d=\"M12 17h.01\"/>","break":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M10 8.5v7M14 8.5v7\"/>","alldone":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.7 2.7L16 9.5\"/>","wait":"<path d=\"M7 3h10M7 21h10\"/><path d=\"M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9\"/>","stop":"<path d=\"M8 3h8l5 5v8l-5 5H8l-5-5V8z\"/><path d=\"M8.5 12h7\"/>","quiet":"<path d=\"M4 9h4l5-4v14l-5-4H4z\"/><path d=\"M16 9l5 6M21 9l-5 6\"/>","happy":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 14a4.5 4.5 0 0 0 8 0\"/><path d=\"M9 9.5h.01M15 9.5h.01\"/>","sad":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 16.5a4.5 4.5 0 0 1 8 0\"/><path d=\"M9 9.5h.01M15 9.5h.01\"/>","hurt":"<rect x=\"3\" y=\"8.5\" width=\"18\" height=\"7\" rx=\"3.5\" transform=\"rotate(-45 12 12)\"/><path d=\"M10.5 10.5h.01M13.5 13.5h.01M13.5 10.5h.01M10.5 13.5h.01\"/>"};
+var PB_CARDS=[["wake","r","Wake up","Despertar","起床"],["toilet","r","Toilet","Baño (inodoro)","上厕所"],["wash","r","Wash hands","Lavar manos","洗手"],["teeth","r","Brush teeth","Cepillar dientes","刷牙"],["dress","r","Get dressed","Vestirse","穿衣服"],["shoes","r","Shoes","Zapatos","鞋子"],["eat","r","Eat","Comer","吃"],["drink","r","Drink","Beber","喝"],["snack","r","Snack","Merienda","点心"],["bath","r","Bath","Bañarse","洗澡"],["bed","r","Bed","Cama","睡觉"],["medicine","r","Medicine","Medicina","吃药"],["school","p","School","Escuela","学校"],["car","p","Car","Carro","汽车"],["bus","p","Bus","Autobús","公交车"],["home","p","Home","Casa","家"],["park","p","Park","Parque","公园"],["store","p","Store","Tienda","商店"],["doctor","p","Doctor","Doctor","医生"],["swim","a","Swim","Nadar","游泳"],["play","a","Play","Jugar","玩"],["book","a","Book","Libro","书"],["music","a","Music","Música","音乐"],["tablet","a","Tablet","Tableta","平板"],["outside","a","Outside","Afuera","外面"],["art","a","Art","Arte","画画"],["friends","a","Friends","Amigos","朋友"],["help","n","Help","Ayuda","帮忙"],["break","n","Break","Descanso","休息"],["alldone","n","All done","Terminé","好了"],["wait","n","Wait","Esperar","等待"],["stop","n","Stop","Alto","停"],["quiet","n","Quiet","Silencio","安静"],["happy","f","Happy","Feliz","开心"],["sad","f","Sad","Triste","难过"],["hurt","f","Hurt","Me duele","受伤"]];
+var PB_CAT={"r": "#DCEFE2", "p": "#DCE6F5", "a": "#FBE3CC", "n": "#F6DCDF", "f": "#FBEFC9"};
+
+/* Picture schedule / PECS builder. Everything stays in this browser; photos are never uploaded. */
+var PB = {layout:"firstthen", slots:[], own:[], cat:"all", lang:"site", size:"", color:true, seq:0, note:""};
+var PB_LAYOUTS = {firstthen:{max:2, size:"l"}, routine:{max:6, size:"m"}, choice:{max:6, size:"m"}, sheet:{max:24, size:"m"}};
+var PB_SIZES = {s:"1.5in", m:"2in", l:"2.8in"};
+var PB_CATS = [["all","pb_c_all"],["r","pb_c_r"],["p","pb_c_p"],["a","pb_c_a"],["n","pb_c_n"],["f","pb_c_f"],["own","pb_c_own"]];
+function pbLangs(){ var L = lang === "es" || lang === "zh" ? lang : "en"; var v = PB.lang === "site" ? L : PB.lang; return v.split("+"); }
+function pbCardHTML(c, n){
+  var ls = pbLangs(), idx = {en:2, es:3, zh:4}, words = c.own ? [c.word] : ls.map(function(l){ return c[idx[l]]; });
+  var bg = PB.color && !c.own ? PB_CAT[c[1]] : "#fff";
+  var art = c.own ? '<img alt="" src="' + c.src + '">' : '<svg viewBox="0 0 24 24" aria-hidden="true">' + PB_ICONS[c[0]] + '</svg>';
+  return '<div class="pbc" style="background:' + bg + '">' + (n ? '<span class="pbn">' + n + '</span>' : "") + art + '<span>' + gsEsc(words[0] || "") + (words[1] ? '<small>' + gsEsc(words[1]) + '</small>' : "") + '</span></div>';
+}
+function pbFind(id){ if (id.indexOf("own") === 0){ var f = null; PB.own.forEach(function(o){ if (o.id === id) f = o; }); return f; } var g = null; PB_CARDS.forEach(function(c){ if (c[0] === id) g = c; }); return g; }
+function pbSlotHTML(i, n){
+  var id = PB.slots[i]; if (!id) return "";
+  return '<div class="pb-col">' + pbCardHTML(pbFind(id), n) + '<div class="pb-tools"><button type="button" data-pb="left" data-i="' + i + '" aria-label="' + gsEsc(t("pb_left")) + '">←</button><button type="button" data-pb="del" data-i="' + i + '" aria-label="' + gsEsc(t("pb_remove")) + '">×</button><button type="button" data-pb="right" data-i="' + i + '" aria-label="' + gsEsc(t("pb_right")) + '">→</button></div></div>';
+}
+function pbEmptySlot(){ return '<div class="pb-col"><div class="pb-slot">' + gsEsc(t("pb_slot")) + '</div></div>'; }
+function renderBuilder(){
+  if (!document.getElementById("pb-board")) return;
+  var lay = document.getElementById("pb-layouts"); lay.textContent = "";
+  ["firstthen","routine","choice","sheet"].forEach(function(k){ var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(PB.layout === k)); b.dataset.layout = k;
+    b.innerHTML = "<b></b><span></span>"; b.firstChild.textContent = t("pb_l_" + k); b.lastChild.textContent = t("pb_l_" + k + "_d"); lay.appendChild(b); });
+  var sel = document.getElementById("pb-lang"), cur = PB.lang; sel.textContent = "";
+  [["site", t("pb_lang_site")], ["en", "English"], ["es", "Español"], ["zh", "中文"], ["en+es", "English + Español"], ["en+zh", "English + 中文"], ["es+en", "Español + English"], ["zh+en", "中文 + English"]].forEach(function(o){ var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); }); sel.value = cur;
+  var sz = document.getElementById("pb-size"), size = PB.size || PB_LAYOUTS[PB.layout].size; sz.textContent = "";
+  [["s","pb_size_s"],["m","pb_size_m"],["l","pb_size_l"]].forEach(function(o){ var op = document.createElement("option"); op.value = o[0]; op.textContent = t(o[1]); sz.appendChild(op); }); sz.value = size;
+  document.getElementById("pb-color").checked = PB.color;
+  document.getElementById("pb-name").placeholder = t("pb_name_ph"); document.getElementById("pb-word").placeholder = t("pb_word_ph");
+  // board
+  var board = document.getElementById("pb-board"), name = document.getElementById("pb-name").value.trim(), max = PB_LAYOUTS[PB.layout].max, h = "";
+  board.style.setProperty("--pbs", PB_SIZES[size]);
+  if (name) h += '<h3>' + gsEsc(name) + '</h3>';
+  if (PB.layout === "firstthen"){
+    h += '<div class="pb-ft"><div class="pb-col"><div class="pb-head">' + gsEsc(t("pb_first")) + '</div>' + (PB.slots[0] ? pbSlotHTML(0) : pbEmptySlot()) + '</div><div class="pb-arrow" aria-hidden="true">→</div><div class="pb-col"><div class="pb-head">' + gsEsc(t("pb_then")) + '</div>' + (PB.slots[1] ? pbSlotHTML(1) : pbEmptySlot()) + '</div></div>';
+  } else if (PB.layout === "routine"){
+    h += '<div class="pb-row">'; for (var i = 0; i < Math.max(PB.slots.length, 3); i++) h += PB.slots[i] ? pbSlotHTML(i, i + 1) : pbEmptySlot(); h += '</div><div class="pb-donebar">' + gsEsc(t("pb_done")) + '</div>';
+  } else if (PB.layout === "choice"){
+    h += '<div class="pb-head" style="text-align:center;margin-bottom:.7rem">' + gsEsc(t("pb_want")) + '</div><div class="pb-row">'; for (var j = 0; j < Math.max(PB.slots.length, 2); j++) h += PB.slots[j] ? pbSlotHTML(j) : pbEmptySlot(); h += '</div>';
+  } else {
+    if (!PB.slots.length) h += '<p class="pb-empty">' + gsEsc(t("pb_empty")) + '</p>';
+    else { h += '<div class="pb-sheet" style="grid-template-columns:repeat(' + ({s:4, m:3, l:2})[size] + ', auto)">'; PB.slots.forEach(function(id, k){ h += '<div>' + pbSlotHTML(k) + '</div>'; }); h += '</div>'; }
+  }
+  if (PB.note) h += '<p class="pb-note" role="status">' + gsEsc(PB.note) + '</p>';
+  board.innerHTML = h;
+  // library
+  var cats = document.getElementById("pb-cats"); cats.textContent = "";
+  PB_CATS.forEach(function(c){ var b = document.createElement("button"); b.type = "button"; b.dataset.cat = c[0]; b.textContent = t(c[1]); b.setAttribute("aria-pressed", String(PB.cat === c[0])); cats.appendChild(b); });
+  if (PB.layout === "sheet" && PB.cat !== "all"){ var all = document.createElement("button"); all.type = "button"; all.dataset.pb = "addall"; all.textContent = t("pb_addall"); cats.appendChild(all); }
+  var lib = document.getElementById("pb-lib"), list = PB.cat === "own" ? PB.own : PB.cat === "all" ? PB_CARDS.concat(PB.own) : PB_CARDS.filter(function(c){ return c[1] === PB.cat; }), lh = "";
+  list.forEach(function(c){ var id = c.own ? c.id : c[0], ls = pbLangs(), word = c.own ? c.word : c[{en:2, es:3, zh:4}[ls[0]]];
+    lh += '<button type="button" data-add="' + gsEsc(id) + '" aria-label="' + gsEsc(t("pb_add").replace("{w}", word)) + '">' + pbCardHTML(c) + '</button>'; });
+  if (!list.length) lh = '<p class="muted">' + gsEsc(t("pb_own_none")) + '</p>';
+  lib.innerHTML = lh;
+}
+function pbAdd(id){ var max = PB_LAYOUTS[PB.layout].max;
+  if (PB.slots.length >= max){ PB.note = t("pb_full"); renderBuilder(); return false; }
+  PB.slots.push(id); PB.note = ""; return true; }
+document.addEventListener("click", function(e){
+  var el = e.target.closest && e.target.closest("[data-layout],[data-add],[data-pb],[data-cat]"); if (!el || !el.closest("#page-builder")) return;
+  if (el.dataset.layout){ PB.layout = el.dataset.layout; PB.size = ""; var max = PB_LAYOUTS[PB.layout].max; if (PB.slots.length > max) PB.slots = PB.slots.slice(0, max); PB.note = ""; Track.hit("pb_layout_" + PB.layout); }
+  else if (el.dataset.add){ pbAdd(el.dataset.add); }
+  else if (el.dataset.cat){ PB.cat = el.dataset.cat; }
+  else if (el.dataset.pb === "addall"){ PB_CARDS.filter(function(c){ return c[1] === PB.cat; }).forEach(function(c){ if (PB.slots.length < 24) PB.slots.push(c[0]); }); }
+  else if (el.dataset.pb){ var i = +el.dataset.i, s = PB.slots;
+    if (el.dataset.pb === "del") s.splice(i, 1);
+    if (el.dataset.pb === "left" && i > 0){ var a = s[i - 1]; s[i - 1] = s[i]; s[i] = a; }
+    if (el.dataset.pb === "right" && i < s.length - 1){ var b2 = s[i + 1]; s[i + 1] = s[i]; s[i] = b2; }
+    PB.note = ""; }
+  renderBuilder(); // after any builder click
+});
+document.addEventListener("change", function(e){
+  if (e.target.id === "pb-lang"){ PB.lang = e.target.value; renderBuilder(); }
+  if (e.target.id === "pb-size"){ PB.size = e.target.value; renderBuilder(); }
+  if (e.target.id === "pb-color"){ PB.color = e.target.checked; renderBuilder(); }
+  if (e.target.id === "pb-file" && e.target.files && e.target.files[0]){
+    var f = e.target.files[0], word = document.getElementById("pb-word").value.trim(), rd = new FileReader();
+    rd.onload = function(){ var img = new Image(); img.onload = function(){ var c = document.createElement("canvas"), k = Math.min(1, 480 / Math.max(img.width, img.height)); c.width = img.width * k; c.height = img.height * k; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      var card = {own:true, id:"own" + (++PB.seq), word:word, src:c.toDataURL("image/jpeg", .85)}; PB.own.push(card); PB.cat = "own"; pbAdd(card.id); document.getElementById("pb-word").value = ""; e.target.value = ""; Track.hit("pb_photo"); renderBuilder(); }; img.src = rd.result; };
+    rd.readAsDataURL(f); }
+});
+document.addEventListener("input", function(e){ if (e.target.id === "pb-name") renderBuilder(); });
+document.addEventListener("submit", function(e){ if (e.target.id === "pb-own") e.preventDefault(); });
+document.addEventListener("click", function(e){
+  if (e.target.id === "pb-print"){ PB.note = ""; renderBuilder(); document.body.classList.add("pb-printing"); Track.hit("pb_print_" + PB.layout); window.print(); setTimeout(function(){ document.body.classList.remove("pb-printing"); }, 500); }
+  if (e.target.id === "pb-clear"){ PB.slots = []; PB.note = ""; document.getElementById("pb-name").value = ""; renderBuilder(); }
+});
+window.addEventListener("afterprint", function(){ document.body.classList.remove("pb-printing"); });
+
+/* Listen: reads a guide aloud page by page with the device's own voice (Web Speech API). Nothing is sent anywhere. */
+var LS = {slug:null, L:"en", pages:[], p:0, chunks:[], c:0, playing:false, rate:1, cache:{}, token:0};
+var LS_BCP = {en:["en-US","en-GB","en"], es:["es-US","es-MX","es-ES","es"], zh:["zh-CN","cmn-Hans-CN","zh-TW","zh"]};
+function lsVoice(L){ if (!window.speechSynthesis) return null; var vs = speechSynthesis.getVoices(), pick = null, good = /google|natural|premium|enhanced|siri/i;
+  LS_BCP[L].some(function(code){ pick = vs.filter(function(v){ return v.lang.replace("_", "-").toLowerCase().indexOf(code.toLowerCase()) === 0; }).sort(function(a, b){ return (good.test(b.name) ? 1 : 0) - (good.test(a.name) ? 1 : 0); })[0]; return !!pick; });
+  return pick || null; }
+function lsSplit(text, L){ var re = L === "zh" ? /[^。！？；]+[。！？；]?/g : /[^.!?;]+[.!?;]+["”’)]*\s*|[^.!?;]+$/g, out = [];
+  (text.match(re) || [text]).forEach(function(s){ s = s.trim(); if (!s) return; while (s.length > 220){ var cut = s.lastIndexOf(L === "zh" ? "，" : ",", 220); if (cut < 60) cut = 220; out.push(s.slice(0, cut + 1)); s = s.slice(cut + 1).trim(); } if (s) out.push(s); });
+  return out; }
+function lsMsg(m){ var e = document.getElementById("ls-msg"); e.textContent = m || ""; e.hidden = !m; }
+function lsShow(){ var key = "d_" + LS.slug.replace(/-/g, "_"), pg = LS.pages[LS.p];
+  document.getElementById("ls-title").textContent = t(key + "_t");
+  document.getElementById("ls-where").textContent = pg ? t("gs_page").replace("{n}", pg[0]) + (pg[1] ? " · " + pg[1] : "") : "";
+  var a = document.getElementById("ls-pdf"); a.href = "pdfs/autismkin-" + LS.slug + "-" + LS.L + ".pdf" + (pg ? "#page=" + pg[0] : ""); a.textContent = t("ls_pdf");
+  document.getElementById("ls").classList.toggle("playing", LS.playing);
+  [["ls-prev","ls_prev"],["ls-play", LS.playing ? "ls_pause" : "ls_play"],["ls-next","ls_next"],["ls-x","ls_close"],["ls-speed","ls_speed"]].forEach(function(k){ var el = document.getElementById(k[0]); el.setAttribute("aria-label", t(k[1])); el.title = t(k[1]); }); }
+function lsStop(){ LS.token++; if (window.speechSynthesis) speechSynthesis.cancel(); }
+function lsSpeak(){ if (!LS.playing) return; var pg = LS.pages[LS.p]; if (!pg){ LS.playing = false; lsShow(); return; }
+  if (!LS.chunks.length) LS.chunks = lsSplit(pg[2], LS.L);
+  if (LS.c >= LS.chunks.length){ if (LS.p >= LS.pages.length - 1){ LS.playing = false; LS.c = 0; LS.chunks = []; lsShow(); return; } LS.p++; LS.c = 0; LS.chunks = []; lsShow(); return lsSpeak(); }
+  var u = new SpeechSynthesisUtterance(LS.chunks[LS.c]), v = lsVoice(LS.L), mine = ++LS.token; u.lang = v ? v.lang : LS_BCP[LS.L][0]; if (v) u.voice = v; u.rate = LS.rate;
+  u.onend = function(){ if (mine !== LS.token || !LS.playing) return; LS.c++; lsSpeak(); };
+  u.onerror = function(e){ if (mine !== LS.token || e.error === "interrupted" || e.error === "canceled") return; LS.playing = false; lsShow(); };
+  speechSynthesis.speak(u); }
+function lsPlay(){ if (!window.speechSynthesis){ lsMsg(t("ls_unsupported")); return; }
+  if (!lsVoice(LS.L) && speechSynthesis.getVoices().length) lsMsg(t("ls_novoice").replace("{lang}", {en:"English", es:"Español", zh:"中文"}[LS.L])); else lsMsg("");
+  lsStop(); LS.playing = true; lsShow(); lsSpeak(); }
+function lsOpen(slug){
+  var d = null; DOCS.forEach(function(x){ if (x.slug === slug) d = x; }); if (!d) return;
+  var L = lang === "es" || lang === "zh" ? lang : "en"; if (!d.pages[L]) L = "en";
+  lsStop(); LS.slug = slug; LS.L = L; LS.p = 0; LS.c = 0; LS.chunks = []; LS.playing = false; LS.pages = [];
+  document.getElementById("ls").hidden = false; document.body.classList.add("ls-on"); lsMsg(""); lsShow();
+  var key = slug + "-" + L, go = function(pages){ LS.pages = pages; lsShow(); lsPlay(); };
+  Track.hit("listen_" + slug.replace(/-/g, "_") + "_" + L);
+  if (LS.cache[key]) return go(LS.cache[key]);
+  fetch("listen/" + key + ".json").then(function(r){ return r.json(); }).then(function(pg){ LS.cache[key] = pg; go(pg); }, function(){ lsMsg(t("ls_fail")); });
+}
+function lsSay(text, L){ if (!window.speechSynthesis) return; lsStop(); LS.playing = false; var u = new SpeechSynthesisUtterance(text), v = lsVoice(L); u.lang = v ? v.lang : LS_BCP[L][0]; if (v) u.voice = v; u.rate = LS.rate; speechSynthesis.speak(u); if (LS.slug && !document.getElementById("ls").hidden) lsShow(); }
+if (window.speechSynthesis) speechSynthesis.getVoices();
+document.addEventListener("click", function(e){
+  var o = e.target.closest && e.target.closest(".ls-open"); if (o){ var pk = document.getElementById("peek"); if (pk && pk.open && o.id === "pk-listen") pk.close(); lsOpen(o.dataset.slug); return; }
+  var btn = e.target.closest && e.target.closest("#ls button"); if (!btn) return; var id = btn.id;
+  if (id === "ls-play"){ if (LS.playing){ LS.playing = false; lsStop(); lsShow(); } else lsPlay(); }
+  if (id === "ls-next" && LS.p < LS.pages.length - 1){ LS.p++; LS.c = 0; LS.chunks = []; lsShow(); if (LS.playing){ lsStop(); LS.playing = true; lsSpeak(); } }
+  if (id === "ls-prev"){ if (LS.c === 0 && LS.p > 0) LS.p--; LS.c = 0; LS.chunks = []; lsShow(); if (LS.playing){ lsStop(); LS.playing = true; lsSpeak(); } }
+  if (id === "ls-x"){ LS.playing = false; lsStop(); document.getElementById("ls").hidden = true; document.body.classList.remove("ls-on"); }
+});
+document.addEventListener("change", function(e){ if (e.target.id === "ls-speed"){ LS.rate = +e.target.value; if (LS.playing){ lsStop(); LS.playing = true; lsSpeak(); } } });
+window.addEventListener("pagehide", lsStop);
 
 function applyLang(l){
   lang = T[l] ? l : "en";
@@ -1600,6 +1865,8 @@ function applyLang(l){
   renderBenefits();
   renderGuideSearch();
   themeSync();
+  renderBuilder();
+  if (LS.slug && !document.getElementById("ls").hidden) lsShow();
   var pkd = document.getElementById("peek"); if (pkd && pkd.open) openPeek(pkd.dataset.slug);
   document.getElementById("pk-x").setAttribute("aria-label", t("pk_close"));
   var ax = document.getElementById("ask-x"); if (ax){ ax.setAttribute("aria-label", t("pk_close")); document.getElementById("ask-q").placeholder = t("ask_ph"); }
@@ -2538,7 +2805,7 @@ function drawAdmin(d, live){
     mrows.map(function(r){ return '<tr><th scope="row">' + r[0] + '</th>' + mon.map(function(m){ return '<td>' + num(mval(m, r[1])) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
 
   // pages + languages
-  var pages = ["home","about","course","resources","faq","contact","donate","support","learn","privacy"].map(function(p){ return [T.en["nav_" + p] || p, A["pv_" + p] || 0]; }).sort(function(a, b){ return b[1] - a[1]; });
+  var pages = ["home","about","course","resources","faq","contact","donate","support","learn","privacy","builder"].map(function(p){ return [T.en["nav_" + p] || p, A["pv_" + p] || 0]; }).sort(function(a, b){ return b[1] - a[1]; });
   var pmax = Math.max(1, pages[0][1]);
   var pageList = pages.map(function(p){ return '<li class="frow"><span class="fl">' + esc(p[0]) + '</span><span class="fb" aria-hidden="true"><span style="width:' + Math.round(p[1] / pmax * 100) + '%"></span></span><span class="fn">' + num(p[1]) + '</span></li>'; }).join("");
   var langs = {en:0, es:0, zh:0}; users.forEach(function(p){ if (p && langs[p.lang] !== undefined) langs[p.lang]++; });
@@ -2620,6 +2887,18 @@ route();
 </script>
 
 
+<section id="ls" class="ls" aria-label="Listen" hidden>
+  <div class="ls-info"><b id="ls-title"></b><span id="ls-where"></span></div>
+  <div class="ls-ctrl">
+    <button type="button" id="ls-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z"/></svg></button>
+    <button type="button" id="ls-play" class="ls-main"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h4v16H7zM14 4h4v16h-4z"/></svg></button>
+    <button type="button" id="ls-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+    <select id="ls-speed"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.4">1.4×</option></select>
+    <a id="ls-pdf" target="_blank" rel="noopener"></a>
+    <button type="button" id="ls-x">&times;</button>
+  </div>
+  <p class="ls-msg" id="ls-msg" hidden></p>
+</section>
 <button type="button" id="ask-fab" aria-haspopup="dialog" aria-controls="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-t="ask_fab"></span></button>
 <section id="ask" role="dialog" aria-modal="false" aria-labelledby="ask-h" hidden>
   <header><div><h2 id="ask-h"><span data-t="ask_title"></span> <span class="ask-badge" data-t="ask_badge"></span></h2><p class="ask-ai" id="ask-ai" data-t="ask_ai"></p></div><button type="button" id="ask-x" data-t-aria="pk_close">&times;</button></header>
