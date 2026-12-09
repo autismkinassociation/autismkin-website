@@ -189,9 +189,9 @@ function paras(text, heading, lang) {
   return out;
 }
 const GUIDE_CSS = `:root{--bg:#F9F7F1;--panel:#EFE9D8;--fg:#1B2A4A;--muted:#4E5A72;--accent:#D9A441;--accent-text:#7C5A14;--rule:#DDD5C2;--btn-bg:#1B2A4A;--btn-fg:#F9F7F1;--mark-a:#1B2A4A;--mark-b:#D9A441;
---display:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif}
+--display:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--body:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#101828;--panel:#1B2740;--fg:#F2EEE3;--muted:#B6BECD;--accent:#E2B45A;--accent-text:#E9C783;--rule:#2A3756;--btn-bg:#E2B45A;--btn-fg:#101828;--mark-a:#F2EEE3;--mark-b:#E2B45A;color-scheme:dark}}
-:lang(zh){--display:"Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;--body:"Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif}
+:lang(zh){--display:system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;--body:system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:.2em}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
@@ -241,8 +241,6 @@ ${ld({ "@context": "https://schema.org", "@type": ["Article", "LearningResource"
   author: ORG, publisher: { ...ORG, logo: { "@type": "ImageObject", url: SITE + "/img/icon-512.png" } },
   encoding: { "@type": "MediaObject", contentUrl: SITE + pdf(lang), encodingFormat: "application/pdf" } })}
 ${ld(crumbs(lang, [[word(lang, "nav_home"), url(lang, "")], [g.lib, url(lang, "guides/")], [title, self]]))}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700${lang === "zh" ? "&family=Noto+Sans+SC:wght@400;700" : ""}&display=swap">
 <style>${GUIDE_CSS}</style>
 </head>
 <body>
