@@ -58,7 +58,9 @@ p{margin:0}
 .measure{max-width:38rem}
 
 /* header */
-.site-head{position:sticky; top:env(safe-area-inset-top, 0px); z-index:10; background:var(--bg); border-bottom:1px solid var(--rule); margin-inline:-1.25rem; padding-inline:1.25rem}
+.site-head{position:sticky; top:env(safe-area-inset-top, 0px); z-index:10; margin-inline:-1.25rem; padding-inline:1.25rem}
+.site-head::before{content:""; position:absolute; top:0; bottom:0; left:50%; width:100vw; transform:translateX(-50%); background:var(--bg); border-bottom:1px solid var(--rule); z-index:-1; transition:box-shadow .25s ease}
+body{overflow-x:clip}
 .head-row{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-block:.9rem}
 .brand{display:flex; align-items:center; gap:.65rem; text-decoration:none; flex:none}
 .brand svg{width:2.6rem; height:auto}
@@ -282,9 +284,11 @@ textarea{min-height:9rem; resize:vertical}
 .ls-ctrl select option{color:#101828}
 .ls-ctrl a{color:inherit; font-size:.85rem; text-decoration:underline; padding:0 .3rem}
 .ls-msg{flex-basis:100%; margin:0; font-size:.85rem; background:rgba(255,255,255,.12); border-radius:10px; padding:.45rem .7rem}
-body.ls-on #ask-fab{bottom:7rem}
+body.ls-on #ask-fab:not(.moved){bottom:7rem}
+#ask-fab.dragging{cursor:grabbing; transition:none; box-shadow:0 18px 40px rgba(20,28,50,.4)}
+#ask-fab.moved{transition:left .2s ease, top .2s ease}
 .ask-say{font:inherit; font-size:.85rem; border:1px solid var(--rule); background:transparent; border-radius:999px; padding:.2rem .7rem; cursor:pointer; color:var(--fg); margin-left:auto}
-@media (max-width:640px){.ls{bottom:0; border-radius:16px 16px 0 0; width:100vw} .ls-ctrl{width:100%; justify-content:space-between} body.ls-on #ask-fab{bottom:8.5rem}}
+@media (max-width:640px){.ls{bottom:0; border-radius:16px 16px 0 0; width:100vw} .ls-ctrl{width:100%; justify-content:space-between} body.ls-on #ask-fab:not(.moved){bottom:8.5rem}}
 .pb-promo{display:flex; align-items:center; gap:1rem; text-decoration:none; color:var(--fg); background:var(--panel); border-radius:16px; padding:1rem 1.2rem; margin:0 0 1.6rem; border:1.5px solid transparent}
 .pb-promo:hover{border-color:var(--accent)}
 .pb-promo b{display:block; font-size:1.1rem} .pb-promo span span{color:var(--muted)}
@@ -350,7 +354,7 @@ body.ls-on #ask-fab{bottom:7rem}
   .pbc{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
 @page{margin:.5in}
-#ask-fab{position:fixed; right:1.2rem; bottom:1.2rem; z-index:50; display:flex; align-items:center; gap:.5rem; font:inherit; font-weight:700; font-size:1rem; background:var(--fg); color:var(--bg); border:0; border-radius:999px; padding:.8rem 1.2rem; min-height:48px; box-shadow:0 10px 30px rgba(20,28,50,.3); cursor:pointer}
+#ask-fab{touch-action:none; user-select:none; -webkit-user-select:none; position:fixed; right:1.2rem; bottom:1.2rem; z-index:50; display:flex; align-items:center; gap:.5rem; font:inherit; font-weight:700; font-size:1rem; background:var(--fg); color:var(--bg); border:0; border-radius:999px; padding:.8rem 1.2rem; min-height:48px; box-shadow:0 10px 30px rgba(20,28,50,.3); cursor:pointer}
 #ask-fab svg{width:20px; height:20px; fill:var(--accent)}
 #ask{position:fixed; right:1.2rem; bottom:1.2rem; z-index:60; width:min(420px,calc(100vw - 2rem)); height:min(640px,calc(100vh - 2.4rem)); display:flex; flex-direction:column; background:var(--bg); color:var(--fg); border-radius:18px; box-shadow:0 30px 80px rgba(20,28,50,.35); overflow:hidden; border:1px solid var(--rule)}
 #ask[hidden]{display:none}
@@ -441,8 +445,7 @@ button.doc-icon{border:0; padding:0; background:none; cursor:zoom-in; display:bl
 /* polish: skip link, scrolled header, page entrance, button feel, link underline, pillar timeline, previews, field states */
 .skip{position:absolute; left:-999px; top:.5rem; z-index:20; background:var(--fg); color:var(--bg); padding:.5rem .9rem; border-radius:8px; text-decoration:none; font-weight:700}
 .skip:focus{left:1rem}
-.site-head{transition:box-shadow .25s ease}
-.site-head.scrolled{box-shadow:0 1px 0 var(--rule), 0 10px 30px -18px rgba(27,42,74,.35)}
+.site-head.scrolled::before{box-shadow:0 10px 30px -18px rgba(27,42,74,.35)}
 .page:not([hidden]){animation:pagein .4s ease both}
 @keyframes pagein{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
 .btn{transition:transform .15s ease, background-color .2s ease, border-color .2s ease, color .2s ease}
@@ -1252,7 +1255,7 @@ en:{title:"Privacy policy", updated:"Last updated December 9, 2026",
    "When you send a message: your name, email address and what you write.",
    "If you sign up for our newsletter: your first name and email address, plus whether you open our emails and click their links, so we know what is helpful. You confirm your sign-up by email before you receive anything.",
    "If you request a care package: your mailing address and your child's age range, so we can send age-appropriate items. We delete your address after the package is delivered.",
-   "When you visit: like most websites, our hosting provider records basic technical information such as your IP address, browser type and the pages you request, to keep the site secure and working. We also save your language choice, light or dark display choice, and sign-in session on your device so the site remembers them. We also keep simple running totals, such as how many times each page is viewed and each guide is downloaded, that do not identify you."]],
+   "When you visit: like most websites, our hosting provider records basic technical information such as your IP address, browser type and the pages you request, to keep the site secure and working. We also save your language choice, light or dark display choice, where you placed the Kin button, and sign-in session on your device so the site remembers them. We also keep simple running totals, such as how many times each page is viewed and each guide is downloaded, that do not identify you."]],
  ["What we do not collect",["We do not ask for your child's name, diagnosis or health information. Please do not include it in messages. We do not use advertising cookies, we do not track you across other websites, and we never sell or rent your information."]],
  ["Kin, our AI assistant", ["Kin is our AI assistant. Every answer it shows was written and approved by our team from our guides. The AI only chooses which approved answer fits your question; it does not write answers.", "When you type a question, it is sent through Cloudflare (our server provider) to Anthropic, the company that makes the Claude AI model, only to find the matching answer. We do not save these questions or link them to you. Anthropic does not use questions sent this way to train its models, and deletes them within 30 days, unless it must keep them longer to enforce its usage policy or comply with the law.", "If you choose to send your question to our team, we store your question, your language and, if you give it, your email address, so we can reply and improve our answers. We delete these within 12 months, or sooner if you ask.", "We also keep running totals, such as how often the assistant finds an answer and how many people found an answer helpful, that do not identify you. Please don't include names, your child's diagnosis or other private details in your questions."]],
  ["How we use it",["To create your account and save your progress; to reply to your messages; to send emails about your account, such as password resets; and to improve the course using combined statistics that do not identify you. We will only send other emails, such as news, if you choose to receive them."]],
@@ -1271,7 +1274,7 @@ es:{title:"Política de privacidad", updated:"Última actualización: 9 de dicie
    "Cuando nos envía un mensaje: su nombre, su correo y lo que escribe.",
    "Si se suscribe a nuestro boletín: su nombre y su correo, y si abre nuestros correos y hace clic en sus enlaces, para saber qué le resulta útil. Usted confirma su suscripción por correo antes de recibir cualquier mensaje.",
    "Si solicita un paquete para familias: su dirección postal y el rango de edad de su hijo, para enviar artículos adecuados para su edad. Eliminamos su dirección después de entregar el paquete.",
-   "Cuando visita el sitio: como la mayoría de los sitios web, nuestro proveedor de alojamiento registra información técnica básica, como su dirección IP, el tipo de navegador y las páginas que solicita, para mantener el sitio seguro y funcionando. También guardamos su idioma, su elección de modo claro u oscuro y su sesión en su dispositivo para que el sitio los recuerde. También llevamos totales sencillos, como cuántas veces se visita cada página y se descarga cada guía, que no lo identifican."]],
+   "Cuando visita el sitio: como la mayoría de los sitios web, nuestro proveedor de alojamiento registra información técnica básica, como su dirección IP, el tipo de navegador y las páginas que solicita, para mantener el sitio seguro y funcionando. También guardamos su idioma, su elección de modo claro u oscuro, dónde colocó el botón de Kin y su sesión en su dispositivo para que el sitio los recuerde. También llevamos totales sencillos, como cuántas veces se visita cada página y se descarga cada guía, que no lo identifican."]],
  ["Qué no recopilamos",["No pedimos el nombre, el diagnóstico ni información de salud de su hijo. Por favor, no los incluya en sus mensajes. No usamos cookies publicitarias, no le rastreamos en otros sitios web y nunca vendemos ni alquilamos su información."]],
  ["Kin, nuestro asistente de IA", ["Kin es nuestro asistente de IA. Cada respuesta que muestra la escribió y aprobó nuestro equipo a partir de nuestras guías. La IA solo elige qué respuesta aprobada corresponde a su pregunta; no escribe respuestas.", "Cuando escribe una pregunta, se envía a través de Cloudflare (nuestro proveedor de servidores) a Anthropic, la empresa que crea el modelo de IA Claude, solo para encontrar la respuesta que corresponde. No guardamos estas preguntas ni las vinculamos con usted. Anthropic no usa las preguntas enviadas de esta forma para entrenar sus modelos, y las elimina en un plazo de 30 días, salvo que deba conservarlas más tiempo para hacer cumplir su política de uso o cumplir la ley.", "Si decide enviar su pregunta a nuestro equipo, guardamos su pregunta, su idioma y, si nos lo da, su correo electrónico, para poder responderle y mejorar nuestras respuestas. Los eliminamos en un plazo de 12 meses, o antes si nos lo pide.", "También llevamos totales que no le identifican, como cuántas veces el asistente encuentra una respuesta y cuántas personas la encontraron útil. Por favor, no incluya nombres, el diagnóstico de su hijo ni otros datos privados en sus preguntas."]],
  ["Cómo la usamos",["Para crear su cuenta y guardar su progreso; para responder a sus mensajes; para enviarle correos sobre su cuenta, como el restablecimiento de contraseña; y para mejorar el curso con estadísticas combinadas que no lo identifican. Solo le enviaremos otros correos, como noticias, si usted decide recibirlos."]],
@@ -1290,7 +1293,7 @@ zh:{title:"隐私政策", updated:"最后更新：2026年12月9日",
    "发送留言时：您的姓名、电子邮箱以及留言内容。",
    "订阅我们的电子通讯时：您的名字和电子邮箱，以及您是否打开我们的邮件和点击其中的链接，以便我们了解哪些内容对您有帮助。在收到任何邮件之前，您需要通过邮件确认订阅。",
    "申请关爱礼包时：您的邮寄地址和孩子的年龄段，以便我们寄送适龄物品。礼包送达后，我们会删除您的地址。",
-   "访问网站时：与大多数网站一样，我们的托管服务商会记录基本的技术信息，例如IP地址、浏览器类型和您访问的页面，以保障网站安全和正常运行。我们还会在您的设备上保存您选择的语言、浅色或深色显示模式以及登录状态，以便网站记住这些设置。我们还会记录简单的累计数字，例如每个页面的浏览次数和每份指南的下载次数，这些数字无法识别您的身份。"]],
+   "访问网站时：与大多数网站一样，我们的托管服务商会记录基本的技术信息，例如IP地址、浏览器类型和您访问的页面，以保障网站安全和正常运行。我们还会在您的设备上保存您选择的语言、浅色或深色显示模式、Kin 按钮的位置以及登录状态，以便网站记住这些设置。我们还会记录简单的累计数字，例如每个页面的浏览次数和每份指南的下载次数，这些数字无法识别您的身份。"]],
  ["我们不收集的信息",["我们不会询问您孩子的姓名、诊断或健康信息，请不要在留言中填写。我们不使用广告Cookie，不会在其他网站上追踪您，也绝不出售或出租您的信息。"]],
  ["我们的 AI 助手 Kin", ["Kin 是我们的 AI 助手。它显示的每个答案都由我们团队根据指南撰写并审核批准。AI 只负责选出最符合您问题的已批准答案，不会自行撰写答案。", "您输入的问题会通过 Cloudflare（我们的服务器服务商）发送给开发 Claude AI 模型的 Anthropic 公司，仅用于找出相符的答案。我们不会保存这些问题，也不会把它们与您关联。Anthropic 不会用以这种方式发送的问题训练其模型，并会在 30 天内删除，除非为执行其使用政策或遵守法律而需要保存更久。", "如果您选择把问题发送给我们的团队，我们会保存您的问题、语言，以及您提供的电子邮箱，以便回复您并改进答案。我们会在 12 个月内删除这些信息；如您要求，也可提前删除。", "我们还会记录无法识别您身份的累计数字，例如助手找到答案的次数，以及有多少人觉得答案有帮助。请不要在问题中填写姓名、孩子的诊断或其他私人信息。"]],
  ["我们如何使用信息",["用于创建您的账户并保存学习进度；回复您的留言；发送与账户有关的邮件，例如重置密码；以及利用无法识别个人身份的汇总统计来改进课程。只有在您选择接收时，我们才会发送其他邮件，例如新闻动态。"]],
@@ -2906,6 +2909,30 @@ route();
   <form id="ask-f"><label for="ask-q" class="visually-hidden" data-t="ask_ph"></label><textarea id="ask-q" rows="2" maxlength="500" data-tph="ask_ph"></textarea><button type="submit" data-t="ask_send"></button></form>
   <p class="ask-foot" data-t="ask_foot"></p>
 </section>
+<script>
+/* Kin's bubble can be dragged to either side and up or down; the spot is remembered on this device. */
+(function(){
+  var fab = null, st = null, M = 12;
+  function place(pos){ if (!fab || !pos) return; var w = fab.offsetWidth, h = fab.offsetHeight, vw = innerWidth, vh = innerHeight;
+    var x = pos.side === "left" ? M : vw - w - M, y = Math.max(M + 60, Math.min(vh - h - M, pos.y * vh));
+    fab.style.left = x + "px"; fab.style.top = y + "px"; fab.style.right = "auto"; fab.style.bottom = "auto"; fab.classList.add("moved"); }
+  function saved(){ try{ return JSON.parse(localStorage.getItem("ak-kin-pos") || "null"); }catch(e){ return null; } }
+  function init(){ fab = document.getElementById("ask-fab"); if (!fab) return; place(saved());
+    fab.addEventListener("pointerdown", function(e){ if (e.button !== undefined && e.button !== 0) return; var r = fab.getBoundingClientRect(); st = {x:e.clientX, y:e.clientY, dx:e.clientX - r.left, dy:e.clientY - r.top, moved:false, id:e.pointerId}; try{ fab.setPointerCapture(e.pointerId); }catch(err){} });
+    fab.addEventListener("pointermove", function(e){ if (!st || e.pointerId !== st.id) return;
+      if (!st.moved && Math.hypot(e.clientX - st.x, e.clientY - st.y) < 8) return;
+      if (!st.moved){ st.moved = true; fab.classList.add("dragging"); fab.classList.remove("moved"); }
+      var w = fab.offsetWidth, h = fab.offsetHeight;
+      fab.style.left = Math.max(0, Math.min(innerWidth - w, e.clientX - st.dx)) + "px"; fab.style.top = Math.max(0, Math.min(innerHeight - h, e.clientY - st.dy)) + "px"; fab.style.right = "auto"; fab.style.bottom = "auto"; e.preventDefault(); });
+    function end(e){ if (!st) return; var was = st.moved; st = null; if (!was) return;
+      fab.classList.remove("dragging"); var r = fab.getBoundingClientRect(), pos = {side: r.left + r.width / 2 < innerWidth / 2 ? "left" : "right", y: r.top / innerHeight};
+      try{ localStorage.setItem("ak-kin-pos", JSON.stringify(pos)); }catch(err){} place(pos); fab.dataset.justDragged = "1"; setTimeout(function(){ delete fab.dataset.justDragged; }, 50); Track.hit("kin_moved"); }
+    fab.addEventListener("pointerup", end); fab.addEventListener("pointercancel", end);
+    fab.addEventListener("click", function(e){ if (fab.dataset.justDragged){ e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+    addEventListener("resize", function(){ place(saved()); }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else setTimeout(init, 0);
+})();
+</script>
 <script>document.querySelectorAll("#ask [data-t], #ask-fab [data-t]").forEach(function(el){ el.textContent = t(el.getAttribute("data-t")); }); document.getElementById("ask-q").placeholder = t("ask_ph");</script>
 </body>
 </html>
