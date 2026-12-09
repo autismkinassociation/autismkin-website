@@ -2270,7 +2270,7 @@ function lsStop(){ LS.token++; if (window.speechSynthesis) speechSynthesis.cance
 function lsNextPage(){ if (LS.p >= LS.pages.length - 1){ LS.playing = false; LS.c = 0; LS.chunks = []; lsShow(); return; } LS.p++; LS.c = 0; LS.chunks = []; LS.at = 0; lsShow(); lsSpeak(); }
 function lsSpeak(){ if (!LS.playing) return; var pg = LS.pages[LS.p]; if (!pg){ LS.playing = false; lsShow(); return; }
   if (LS.c === 0 && !LS.chunks.length && LS.noAudio[LS.slug + LS.L + pg[0]] !== true){
-    var au = LS.audio || (LS.audio = new Audio()), mine = ++LS.token, src = "listen/audio/" + LS.slug + "-" + LS.L + "-p" + pg[0] + ".mp3";
+    var au = LS.audio || (LS.audio = new Audio()), mine = ++LS.token, src = "/listen/audio/" + LS.slug + "-" + LS.L + "-p" + pg[0] + ".mp3";
     if (au.dataset.src !== src){ au.src = src; au.dataset.src = src; LS.at = 0; }
     au.playbackRate = LS.rate; au.onended = function(){ if (mine === LS.token && LS.playing){ LS.at = 0; au.dataset.src = ""; lsNextPage(); } };
     au.onerror = function(){ if (mine !== LS.token) return; LS.noAudio[LS.slug + LS.L + pg[0]] = true; au.dataset.src = ""; lsSpeak(); };
