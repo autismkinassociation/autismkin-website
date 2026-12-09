@@ -10,14 +10,14 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!--ak:head (written by scripts/build-pages.mjs from T: edit the words there, not here) -->
-<title>Free guides | Autism Kin</title>
+<title>Guide library | Autism Kin</title>
 <meta name="description" content="Printable guides to keep on hand. Download them in English, Spanish or Mandarin, and share them with anyone who might need them.">
 <link rel="canonical" href="https://autismkin.com/guides/">
 <link rel="alternate" hreflang="en" href="https://autismkin.com/guides/">
 <link rel="alternate" hreflang="es" href="https://autismkin.com/es/guides/">
 <link rel="alternate" hreflang="zh-Hans" href="https://autismkin.com/zh/guides/">
 <link rel="alternate" hreflang="x-default" href="https://autismkin.com/guides/">
-<meta property="og:title" content="Free guides | Autism Kin">
+<meta property="og:title" content="Guide library | Autism Kin">
 <meta property="og:description" content="Printable guides to keep on hand. Download them in English, Spanish or Mandarin, and share them with anyone who might need them.">
 <meta property="og:url" content="https://autismkin.com/guides/">
 <meta property="og:locale" content="en_US">
@@ -128,7 +128,7 @@ html.is-dark .theme-btn .ti-sun{display:block} html.is-dark .theme-btn .ti-moon{
 .lang button{white-space:nowrap; font:inherit; font-size:.85rem; border:0; background:transparent; color:var(--muted); padding:.3rem .65rem; border-radius:999px; cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--fg); color:var(--bg)}
 .menu-btn{display:none; font:inherit; font-weight:700; font-size:.9rem; background:transparent; color:var(--fg); border:1px solid var(--rule); border-radius:999px; padding:.4rem .8rem; cursor:pointer}
-@media (max-width:1180px){
+@media (max-width:1040px){
   .menu-btn{display:inline-block}
   .nav{display:none; position:absolute; left:0; right:0; top:100%; background:var(--bg); border-bottom:1px solid var(--rule); flex-direction:column; align-items:flex-start; gap:.25rem; padding:.75rem 1.25rem 1rem}
   .nav.open{display:flex}
@@ -492,7 +492,7 @@ input:focus, select:focus, textarea:focus{outline:none; border-color:var(--accen
 .dl a{min-height:2.75rem; align-items:center}
 .foot-links a{padding-block:.35rem}
 [tabindex="-1"]:focus{outline:none}
-@media (max-width:1180px){
+@media (max-width:1040px){
   .nav a{display:block; width:100%; padding:.8rem 0; font-size:1.1rem; border-bottom:1px solid var(--rule)}
   .nav a:last-child{border-bottom:0}
   .nav a[aria-current="page"]{border-bottom-color:var(--rule); color:var(--fg); font-weight:700}
@@ -698,6 +698,172 @@ body.has-back .page{padding-top:1.75rem}
 @media (max-width:720px){ .site-foot{grid-template-columns:1fr} .foot-links{text-align:left} }
 .news-signup{border-top:1px solid var(--rule); padding-block:2.5rem; display:flex; justify-content:center}
 .news-signup .ml-embedded{width:min(480px,100%)}
+
+/* ===== Immersive redesign (Dec 2026): grouped menu, reading bar, living hero, journey picker, guide collections ===== */
+.eyebrow{display:inline-block; font-size:.8rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-text); margin-bottom:.6rem}
+:lang(zh) .eyebrow{letter-spacing:.06em}
+
+/* reading progress along the bottom of the header */
+.read-progress{position:absolute; left:50%; bottom:-1px; width:100vw; margin-left:-50vw; height:3px; transform:scaleX(var(--p,0)); transform-origin:left center; background:linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--fg))); z-index:2; pointer-events:none}
+.site-head.scrolled::before{box-shadow:0 10px 30px -22px rgba(16,24,40,.55)}
+
+/* grouped menu */
+.nav-group{position:relative}
+.ng-btn{font:inherit; font-size:.97rem; color:var(--muted); background:transparent; border:0; border-bottom:2px solid transparent; padding:.3rem 0; cursor:pointer; display:inline-flex; align-items:center; gap:.3rem; white-space:nowrap}
+.ng-btn:hover, .nav-group.open .ng-btn{color:var(--fg)}
+.nav-group:has(a[aria-current="page"]) .ng-btn{color:var(--fg); border-bottom-color:var(--accent)}
+.ng-chev{width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s ease}
+.nav-group.open .ng-chev{transform:rotate(180deg)}
+.ng-panel{position:absolute; top:calc(100% + .7rem); left:50%; width:21rem; padding:.45rem; background:var(--surface); border:1px solid var(--rule); border-radius:18px; box-shadow:0 24px 50px -24px rgba(16,24,40,.45), 0 2px 6px rgba(16,24,40,.06); opacity:0; visibility:hidden; transform:translate(-50%, -6px); transition:opacity .18s ease, transform .18s ease, visibility 0s linear .18s; z-index:20}
+.ng-panel::before{content:""; position:absolute; left:0; right:0; top:-.8rem; height:.8rem}
+.nav-group.open .ng-panel{opacity:1; visibility:visible; transform:translate(-50%, 0); transition:opacity .18s ease, transform .18s ease}
+.nav .ng-panel a{display:flex; align-items:flex-start; gap:.8rem; padding:.7rem .75rem; border:0; border-radius:12px; color:var(--fg); white-space:normal; text-decoration:none}
+.nav .ng-panel a:hover, .nav .ng-panel a:focus-visible{background:var(--panel)}
+.nav .ng-panel a[aria-current="page"]{background:color-mix(in srgb, var(--accent) 16%, transparent); border:0}
+.ng-ic{flex:none; width:2.4rem; height:2.4rem; border-radius:10px; background:var(--panel); display:flex; align-items:center; justify-content:center; color:var(--accent-text)}
+.ng-ic svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.ng-txt{display:flex; flex-direction:column; line-height:1.3}
+.ng-txt b{font-weight:700; font-size:.98rem}
+.ng-txt small{font-size:.86rem; color:var(--muted); margin-top:.15rem}
+@media (max-width:1040px){
+  .nav-group{width:100%; border-bottom:1px solid var(--rule); padding-block:.35rem}
+  .ng-btn{pointer-events:none; font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); padding:.7rem 0 .2rem; border:0}
+  .nav-group:has(a[aria-current="page"]) .ng-btn{color:var(--accent-text)}
+  .ng-chev{display:none}
+  .ng-panel, .nav-group.open .ng-panel{position:static; width:auto; opacity:1; visibility:visible; transform:none; border:0; box-shadow:none; background:transparent; padding:0; transition:none}
+  .nav .ng-panel a{padding:.6rem 0; font-size:1.1rem; align-items:center; border-radius:0; color:var(--muted)}
+  .nav .ng-panel a[aria-current="page"]{color:var(--fg)}
+  .nav .ng-panel a:hover{background:transparent}
+  .nav .ng-panel a[aria-current="page"]{background:transparent; font-weight:700}
+  .ng-ic{width:2rem; height:2rem; border-radius:8px}
+  .ng-txt small{display:none}
+  .ng-txt b{font-weight:inherit; font-size:1.1rem}
+  .nav{max-height:calc(100dvh - 5rem); overflow-y:auto}
+}
+
+/* hero: soft drifting light, and a spark that travels the infinity mark */
+.hero{position:relative; isolation:isolate}
+.hero-orbs{position:absolute; inset:-6rem calc(50% - 50vw) 0; z-index:-1; pointer-events:none; overflow:hidden; -webkit-mask-image:linear-gradient(to bottom, #000 55%, transparent); mask-image:linear-gradient(to bottom, #000 55%, transparent)}
+.hero-orbs i{position:absolute; border-radius:50%; filter:blur(30px); animation:orb 20s ease-in-out infinite alternate}
+.hero-orbs i:nth-child(1){width:38rem; height:38rem; right:max(-6rem, calc(50vw - 46rem)); top:-12rem; background:radial-gradient(circle, color-mix(in srgb, var(--gold) 34%, transparent), transparent 65%)}
+.hero-orbs i:nth-child(2){width:30rem; height:30rem; left:max(-8rem, calc(50vw - 52rem)); bottom:-14rem; background:radial-gradient(circle, color-mix(in srgb, #7F98CC 30%, transparent), transparent 65%); animation-duration:26s; animation-direction:alternate-reverse}
+.hero-orbs i:nth-child(3){width:16rem; height:16rem; right:calc(50vw - 18rem); bottom:-4rem; background:radial-gradient(circle, color-mix(in srgb, var(--gold) 22%, transparent), transparent 65%); animation-duration:16s}
+@keyframes orb{from{transform:translate3d(0,0,0) scale(1)} to{transform:translate3d(3.5rem,2rem,0) scale(1.12)}}
+.hero-mark{transition:transform .5s cubic-bezier(.2,.7,.2,1); will-change:transform}
+.hero-mark .glint{fill:none; stroke:#FFFFFF; stroke-width:3.2; stroke-dasharray:.05 .95; stroke-dashoffset:1; opacity:0; animation:glint 5s linear 2s infinite}
+.hero-mark .glint.g2{animation-delay:4.5s}
+@keyframes glint{0%{stroke-dashoffset:1; opacity:0} 4%{opacity:.75} 46%{opacity:.75} 50%{stroke-dashoffset:0; opacity:0} 100%{stroke-dashoffset:0; opacity:0}}
+html.is-dark .hero-mark .glint{stroke:#E2B45A} html.is-dark .hero-mark .glint.g2{stroke:#FFF6E0}
+
+/* at a glance */
+.stats .stg{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1rem}
+.stats .stg > div{background:var(--surface); border:1px solid var(--rule); border-radius:18px; padding:1.25rem 1.35rem; display:flex; flex-direction:column; gap:.2rem}
+.stats b{font-family:var(--display); font-size:clamp(2.6rem, 5vw, 3.4rem); line-height:1; color:var(--fg); font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted); font-size:.98rem; line-height:1.4}
+@media (max-width:860px){ .stats .stg{grid-template-columns:1fr 1fr} }
+.home{gap:5rem}
+.home .hero + .stats{margin-top:-2rem}
+
+/* journey picker */
+.j-head{margin-bottom:1.6rem}
+.j-tabs{display:flex; flex-wrap:wrap; gap:.6rem; margin-bottom:1.25rem}
+.j-tabs button{font:inherit; font-size:1rem; font-weight:600; min-height:46px; padding:.55rem 1.15rem; border-radius:999px; border:1.5px solid var(--rule); background:var(--surface); color:var(--fg); cursor:pointer; display:inline-flex; align-items:center; gap:.55rem; transition:background-color .2s ease, border-color .2s ease, color .2s ease, transform .15s ease}
+.j-tabs button:hover{border-color:var(--fg); transform:translateY(-1px)}
+.j-tabs button .jn{width:1.6rem; height:1.6rem; border-radius:50%; background:var(--panel); color:var(--accent-text); font-size:.85rem; display:inline-flex; align-items:center; justify-content:center}
+.j-tabs button[aria-selected="true"]{background:var(--fg); color:var(--bg); border-color:var(--fg)}
+.j-tabs button[aria-selected="true"] .jn{background:var(--accent); color:#1B2A4A}
+.j-panel{background:var(--panel); border-radius:24px; padding:1.75rem; position:relative; overflow:hidden}
+.j-panel:focus-visible{outline-offset:4px}
+.j-intro{font-family:var(--display); font-size:clamp(1.35rem, 2.4vw, 1.7rem); line-height:1.3; max-width:46rem; margin-bottom:1.4rem}
+.j-steps{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1rem; counter-reset:js}
+.j-step{position:relative; display:flex; flex-direction:column; gap:.45rem; background:var(--surface); border:1px solid var(--rule); border-radius:18px; padding:1.25rem 1.25rem 1.1rem; text-decoration:none; color:var(--fg); transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease, border-color .2s ease; animation:stepin .5s cubic-bezier(.2,.7,.2,1) both}
+.j-step:nth-child(2){animation-delay:.07s} .j-step:nth-child(3){animation-delay:.14s}
+.j-step:hover{transform:translateY(-4px); border-color:var(--accent); box-shadow:0 18px 36px -24px rgba(16,24,40,.5)}
+.j-step .k{font-size:.8rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-text); display:flex; align-items:center; gap:.5rem}
+.j-step .k::before{counter-increment:js; content:counter(js); width:1.5rem; height:1.5rem; border-radius:50%; background:var(--accent); color:#1B2A4A; display:inline-flex; align-items:center; justify-content:center; letter-spacing:0; font-size:.8rem}
+.j-step h3{font-size:1.35rem}
+.j-step p{color:var(--muted); font-size:.97rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+.j-step .go{margin-top:auto; padding-top:.35rem; font-weight:700; font-size:.95rem; display:inline-flex; align-items:center; gap:.35rem}
+.j-step .go::after{content:"→"; transition:transform .2s ease}
+.j-step:hover .go::after{transform:translateX(4px)}
+@keyframes stepin{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+@media (max-width:860px){ .j-steps{grid-template-columns:1fr} .j-panel{padding:1.25rem; border-radius:18px} }
+@media (max-width:760px){ .j-tabs{flex-wrap:nowrap; overflow-x:auto; margin-right:-1.25rem; padding-right:1.25rem; scrollbar-width:none} .j-tabs button{flex:none} }
+
+/* what we're building: cards */
+.programs{border-top:0; gap:1rem}
+.programs .program, .programs .program + .program{background:var(--surface); border:1px solid var(--rule); border-radius:18px; padding:1.4rem; transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease}
+.programs .program:hover{transform:translateY(-4px); box-shadow:0 18px 36px -26px rgba(16,24,40,.5)}
+.programs .program h3{font-size:1.5rem}
+.program .tag{display:inline-flex; align-items:center; gap:.45rem}
+.program .tag::before{content:""; width:.5rem; height:.5rem; border-radius:50%; background:var(--accent)}
+.program:nth-child(-n+2) .tag::before{background:var(--ok); box-shadow:0 0 0 0 color-mix(in srgb, var(--ok) 45%, transparent); animation:live 2.4s ease-out infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--ok) 45%, transparent)} 80%,100%{box-shadow:0 0 0 .5rem transparent}}
+@media (max-width:1040px){ .programs{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ .programs{grid-template-columns:1fr} .programs .program, .programs .program + .program{padding:1.25rem; border:1px solid var(--rule)} }
+
+/* visual supports feature with a live first-then board */
+.vs-feature{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:3rem; align-items:center; background:var(--band-bg); color:var(--band-fg); border-radius:28px; padding:2.75rem; position:relative; overflow:hidden; isolation:isolate}
+.vs-feature::after{content:""; position:absolute; width:30rem; height:30rem; right:-8rem; top:-10rem; border-radius:50%; background:radial-gradient(circle, rgba(217,164,65,.35), transparent 65%); z-index:-1}
+.vs-feature .eyebrow{color:var(--gold)}
+.vs-feature .muted{color:var(--band-muted); margin-bottom:1rem}
+.vs-list{list-style:none; padding:0; margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:.45rem}
+.vs-list li{font-size:.92rem; border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:.25rem .8rem}
+.vs-feature .btn{background:var(--gold); border-color:var(--gold); color:#1B2A4A}
+.vs-demo{--pbs:clamp(7rem, 13vw, 10.5rem); display:flex; align-items:center; justify-content:center; gap:1rem; background:#FFFFFF; border-radius:20px; padding:1.5rem 1.25rem; color:#1B2A4A; box-shadow:0 30px 60px -30px rgba(0,0,0,.6); transform:rotate(-1.5deg)}
+.vs-demo .col{display:flex; flex-direction:column; align-items:center; gap:.6rem}
+.vs-demo .col > b{font-family:"Source Serif 4", Georgia, serif; font-size:1.05rem; letter-spacing:.06em; text-transform:uppercase}
+.vs-demo .arrow{font-size:1.8rem; color:#7C5A14; margin-top:1.8rem}
+.vs-demo .pbc{font-family:"Source Serif 4", Georgia, serif; font-weight:700; font-size:clamp(.95rem, 1.4vw, 1.15rem); text-align:center; animation:flipin .6s cubic-bezier(.2,.7,.2,1) both}
+.vs-demo .col + .arrow + .col .pbc{animation-delay:.12s}
+@keyframes flipin{from{opacity:0; transform:perspective(600px) rotateY(-70deg)} to{opacity:1; transform:none}}
+@media (max-width:860px){ .vs-feature{grid-template-columns:1fr; padding:1.75rem; gap:2rem; border-radius:20px} .vs-demo{transform:none} }
+.vs-why{display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:baseline; background:var(--panel); border-radius:16px; padding:1rem 1.25rem; max-width:56rem; margin-top:-2rem}
+.vs-why p{color:var(--muted); flex:1 1 28rem}
+
+/* find support strip */
+.support-cta{justify-content:flex-start; padding:1.25rem 1.5rem; border:1px solid var(--rule)}
+.support-cta p{flex:1 1 20rem; font-size:1.08rem}
+.sc-ic{flex:none; width:2.75rem; height:2.75rem; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center}
+.sc-ic svg{width:22px; height:22px; fill:none; stroke:#1B2A4A; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+
+/* guide library: three collections of cards */
+.shelf{border-top:0; display:flex; flex-direction:column; gap:3.25rem; margin-top:1rem}
+.g-head{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:1.1rem; align-items:end; padding-bottom:1rem; margin-bottom:1.25rem; border-bottom:2px solid var(--fg)}
+.g-num{font-family:var(--display); font-size:3.2rem; line-height:.85; color:var(--accent-text)}
+.g-head h2{font-size:clamp(1.6rem, 2.8vw, 2.1rem); margin-bottom:.2rem}
+.g-head p{color:var(--muted)}
+.g-count{font-size:.9rem; color:var(--muted); white-space:nowrap; padding-bottom:.2rem}
+.g-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(27rem,100%), 1fr)); gap:1rem}
+.shelf .doc{grid-template-columns:5.5rem minmax(0,1fr); grid-template-rows:1fr auto; align-items:start; gap:.75rem 1.25rem; background:var(--surface); border:1px solid var(--rule); border-radius:20px; padding:1.25rem; transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease, border-color .2s ease}
+.shelf .doc:hover{transform:translateY(-3px); border-color:color-mix(in srgb, var(--accent) 60%, var(--rule)); box-shadow:0 20px 40px -28px rgba(16,24,40,.55)}
+.shelf .doc-icon{width:5.5rem}
+.shelf .doc h3{font-size:1.45rem; margin-bottom:.3rem}
+.shelf .doc .desc{font-size:.97rem; margin-bottom:.8rem}
+.shelf .dl{grid-column:1 / -1; flex-direction:row; flex-wrap:wrap; align-items:center; min-width:0; gap:.4rem; padding-top:.85rem; border-top:1px dashed var(--rule)}
+.shelf .dl span{width:auto; margin-right:.3rem}
+.shelf .dl a{padding:.35rem .75rem; gap:.5rem}
+.shelf.flat{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(27rem,100%), 1fr)); gap:1rem}
+.shelf.flat .g-group, .shelf.flat .g-grid{display:contents}
+.shelf.flat .g-head{display:none}
+@media (max-width:760px){ .shelf .doc{grid-template-columns:4rem minmax(0,1fr); padding:1rem} .shelf .doc-icon{width:4rem} .g-num{font-size:2.4rem} .g-head{grid-template-columns:auto minmax(0,1fr)} .g-count{display:none} }
+
+/* scroll reveal (only when JS turned it on, and never with reduced motion) */
+.rv-on .rv{transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv-on .rv:not(.in){opacity:0; transform:translateY(28px)}
+.rv-on .rv .stg > *{transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv-on .rv:not(.in) .stg > *{opacity:0; transform:translateY(18px)}
+.rv-on .rv .stg > *:nth-child(2){transition-delay:.08s} .rv-on .rv .stg > *:nth-child(3){transition-delay:.16s} .rv-on .rv .stg > *:nth-child(4){transition-delay:.24s}
+@media (prefers-reduced-motion: reduce){
+  .hero-orbs i, .hero-mark .glint, .program .tag::before, .j-step, .vs-demo .pbc{animation:none!important}
+  .hero-mark .glint{display:none}
+  .hero-mark, .j-step, .programs .program, .shelf .doc{transition:none}
+  .j-step:hover, .programs .program:hover, .shelf .doc:hover{transform:none}
+}
+@media print{ .rv{opacity:1!important; transform:none!important} .hero-orbs, .read-progress{display:none} }
+.foot-links{display:grid; grid-template-columns:repeat(2, auto); gap:.2rem 1.75rem; justify-content:end}
+.foot-links span{grid-column:1 / -1; margin-top:.6rem}
+@media (max-width:720px){ .foot-links{justify-content:start; text-align:left} }
 </style>
 <!-- MailerLite Universal -->
 <script>
@@ -715,6 +881,7 @@ body.has-back .page{padding-top:1.75rem}
 <a class="skip" href="#top" data-t="skip">Skip to content</a>
 <div class="wrap" id="top">
   <header class="site-head" id="site-head">
+    <div class="read-progress" id="read-progress" aria-hidden="true"></div>
     <div class="head-row wrap">
       <a class="brand" href="#home" data-nav="home" aria-label="Autism Kin Association">
         <svg viewBox="-6 27 108 56" aria-hidden="true" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M48 55 C60 77 96 79 96 55 C96 31 60 33 48 55" stroke="var(--mark-b)"/><path d="M48 55 C36 33 0 31 0 55 C0 79 36 77 48 55" stroke="var(--mark-a)"/></svg>
@@ -722,11 +889,23 @@ body.has-back .page{padding-top:1.75rem}
       </a>
       <nav class="nav" id="nav" aria-label="Main">
         <a href="#home" data-nav="home" data-t="nav_home">Home</a>
-        <a href="#about" data-nav="about" data-t="nav_about">About</a>
-        <a href="#course" data-nav="course" data-t="nav_course">Caregiver Course</a>
-        <a href="#resources" data-nav="resources" data-t="nav_resources">Guides</a>
+        <div class="nav-group">
+          <button type="button" class="ng-btn" aria-expanded="false" aria-controls="ng-learn"><span data-t="ng_learn">Learn</span><svg class="ng-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+          <div class="ng-panel" id="ng-learn">
+            <a href="#course" data-nav="course"><span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5-9 4.5z"/><path d="M7 9.6v5.2c0 1.4 2.2 2.7 5 2.7s5-1.3 5-2.7V9.6"/><path d="M21 7.5v6"/></svg></span><span class="ng-txt"><b data-t="nav_course"></b><small data-t="nd_course"></small></span></a>
+            <a href="#resources" data-nav="resources"><span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4.5h6a2 2 0 0 1 2 2V20a1.5 1.5 0 0 0-1.5-1.5H4z"/><path d="M20 4.5h-6a2 2 0 0 0-2 2V20a1.5 1.5 0 0 1 1.5-1.5H20z"/></svg></span><span class="ng-txt"><b data-t="nav_resources"></b><small data-t="nd_resources"></small></span></a>
+            <a href="#builder" data-nav="builder"><span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 17.5h5M17.5 15v5"/></svg></span><span class="ng-txt"><b data-t="nav_builder"></b><small data-t="nd_builder"></small></span></a>
+          </div>
+        </div>
         <a href="#support" data-nav="support" data-t="nav_support">Find support</a>
-        <a href="#contact" data-nav="contact" data-t="nav_contact">Contact</a>
+        <div class="nav-group">
+          <button type="button" class="ng-btn" aria-expanded="false" aria-controls="ng-about"><span data-t="ng_about">About</span><svg class="ng-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+          <div class="ng-panel" id="ng-about">
+            <a href="#about" data-nav="about"><span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="ng-txt"><b data-t="nm_about"></b><small data-t="nd_about"></small></span></a>
+            <a href="#faq" data-nav="faq"><span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.8v.2"/></svg></span><span class="ng-txt"><b data-t="nav_faq"></b><small data-t="nd_faq"></small></span></a>
+            <a href="#contact" data-nav="contact"><span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span class="ng-txt"><b data-t="nav_contact"></b><small data-t="nd_contact"></small></span></a>
+          </div>
+        </div>
         <a href="#donate" data-nav="donate" class="donate-link" data-t="nav_donate">Donate</a>
         <a href="#learn" data-nav="learn" id="acct-link" class="acct-link">Sign in</a>
         <a href="#admin" data-nav="admin" id="admin-link" class="admin-link" style="display:none">Admin</a>
@@ -749,8 +928,9 @@ body.has-back .page{padding-top:1.75rem}
   </div>
 
   <!-- HOME -->
-  <main class="page" id="page-home" data-page="home">
+  <main class="page home" id="page-home" data-page="home">
     <section class="hero">
+      <div class="hero-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero-copy">
         <span class="status"><i aria-hidden="true"></i><span data-t="h_status">Now forming in Los Angeles</span></span>
         <h1 data-t="h_title" tabindex="-1">Empowering every voice.</h1>
@@ -760,18 +940,36 @@ body.has-back .page{padding-top:1.75rem}
           <a class="btn line" href="#resources" data-nav="resources" data-t="h_cta2">Browse free guides</a>
         </div>
       </div>
-      <div class="hero-mark" aria-hidden="true">
+      <div class="hero-mark" aria-hidden="true" id="hero-mark">
         <svg class="draw" viewBox="-6 27 108 56" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
           <path pathLength="1" d="M48 55 C36 33 0 31 0 55 C0 79 36 77 48 55" stroke="var(--mark-a)"/>
           <path pathLength="1" d="M48 55 C60 77 96 79 96 55 C96 31 60 33 48 55" stroke="var(--mark-b)"/>
+          <path class="glint" pathLength="1" d="M48 55 C36 33 0 31 0 55 C0 79 36 77 48 55"/>
+          <path class="glint g2" pathLength="1" d="M48 55 C60 77 96 79 96 55 C96 31 60 33 48 55"/>
         </svg>
       </div>
     </section>
 
-    <section aria-labelledby="b-title">
+    <section class="stats rv" aria-labelledby="st-h">
+      <h2 class="visually-hidden" id="st-h" data-t="st_label"></h2>
+      <div class="stg">
+        <div><b data-count="10">10</b><span data-t="st1"></span></div>
+        <div><b data-count="3">3</b><span data-t="st2"></span></div>
+        <div><b data-count="3">3</b><span data-t="st3"></span></div>
+        <div><b>$0</b><span data-t="st4"></span></div>
+      </div>
+    </section>
+
+    <section class="journey rv" aria-labelledby="j-title">
+      <div class="j-head"><span class="eyebrow" data-t="j_eyebrow"></span><h2 class="section-title" id="j-title" data-t="j_title"></h2><p class="muted measure" data-t="j_lede"></p></div>
+      <div class="j-tabs" role="tablist" id="j-tabs" aria-labelledby="j-title"></div>
+      <div class="j-panel" id="j-panel" role="tabpanel" tabindex="0"></div>
+    </section>
+
+    <section aria-labelledby="b-title" class="rv">
       <h2 class="section-title" id="b-title" data-t="b_title">What we're building</h2>
       <p class="muted measure" style="margin-bottom:2rem" data-t="b_lede"></p>
-      <div class="programs">
+      <div class="programs stg">
         <div class="program"><span class="tag" data-t="p1_tag"></span><h3 data-t="p1_t"></h3><p data-t="p1_d"></p></div>
         <div class="program"><span class="tag" data-t="p3_tag"></span><h3 data-t="p3_t"></h3><p data-t="p3_d"></p></div>
         <div class="program"><span class="tag" data-t="p2_tag"></span><h3 data-t="p2_t"></h3><p data-t="p2_d"></p></div>
@@ -779,9 +977,20 @@ body.has-back .page{padding-top:1.75rem}
       </div>
     </section>
 
-    <section aria-labelledby="pil-title">
+    <section class="vs-feature rv" aria-labelledby="vs-title">
+      <div class="vs-copy">
+        <span class="eyebrow" data-t="js_tool"></span>
+        <h2 class="section-title" id="vs-title" data-t="vs_title"></h2>
+        <p class="muted" data-t="vs_lede"></p>
+        <ul class="vs-list"><li data-t="pb_l_firstthen"></li><li data-t="pb_l_routine"></li><li data-t="pb_l_choice"></li><li data-t="pb_l_sheet"></li></ul>
+        <div class="actions"><a class="btn" href="#builder" data-nav="builder" data-t="vs_cta"></a></div>
+      </div>
+      <div class="vs-demo" id="vs-demo" aria-hidden="true"></div>
+    </section>
+
+    <section aria-labelledby="pil-title" class="rv">
       <h2 class="section-title" id="pil-title" data-t="pil_title">The course, in three pillars</h2>
-      <div class="pillars" style="margin-block:2rem 1.75rem">
+      <div class="pillars stg" style="margin-block:2rem 1.75rem">
         <div class="pillar"><span class="numeral" aria-hidden="true">I</span><h3 data-t="pI_n"></h3><p data-t="pI_d"></p></div>
         <div class="pillar"><span class="numeral" aria-hidden="true">II</span><h3 data-t="pII_n"></h3><p data-t="pII_d"></p></div>
         <div class="pillar"><span class="numeral" aria-hidden="true">III</span><h3 data-t="pIII_n"></h3><p data-t="pIII_d"></p></div>
@@ -789,7 +998,7 @@ body.has-back .page{padding-top:1.75rem}
       <a class="text-link" href="#course" data-nav="course" data-t="pil_link"></a>
     </section>
 
-    <section aria-labelledby="f-title">
+    <section aria-labelledby="f-title" class="rv">
       <h2 class="section-title" id="f-title" data-t="f_heading">A note from our founder</h2>
       <div class="founder">
       <img src="/img/peter-rodriguez.jpg" alt="Peter Rodriguez, founder of Autism Kin" width="800" height="1000">
@@ -801,9 +1010,9 @@ body.has-back .page{padding-top:1.75rem}
     </div>
     </section>
 
-    <div class="callout"><p data-t="bn_home"></p><a class="btn" href="#support" data-nav="support" data-t="bn_home_btn"></a></div>
+    <div class="callout support-cta rv"><span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><p data-t="bn_home"></p><a class="btn" href="#support" data-nav="support" data-t="bn_home_btn"></a></div>
 
-    <section class="band" id="home-waitlist" aria-labelledby="w-title">
+    <section class="band rv" id="home-waitlist" aria-labelledby="w-title">
       <div><h2 id="w-title" data-t="w_title"></h2><p class="muted" data-t="w_lede"></p></div>
       <div class="actions" style="align-self:center; justify-content:flex-end">
         <a class="btn" href="#learn" data-nav="learn" data-t="cta_account">Create a free account</a>
@@ -907,7 +1116,7 @@ body.has-back .page{padding-top:1.75rem}
       <div class="gs-chips" id="g-chips" role="group" aria-label="Topics"></div>
       <div id="g-results" aria-live="polite"></div>
     </div>
-    <section class="shelf" id="shelf" aria-label="Downloads"></section>
+    <div class="shelf" id="shelf"></div>
     <p class="small-note" id="g-none" hidden></p>
     <div id="g-pages"></div>
     <dialog id="peek" aria-labelledby="pk-t">
@@ -959,7 +1168,8 @@ body.has-back .page{padding-top:1.75rem}
 
   <!-- ADMIN (not linked from the menu) -->
   <main class="page" id="page-builder" data-page="builder" hidden>
-    <div class="page-head"><h1 data-t="pb_title" tabindex="-1"></h1><p data-t="pb_lede"></p></div>
+    <div class="page-head"><span class="eyebrow" data-t="js_tool"></span><h1 data-t="pb_title" tabindex="-1"></h1><p data-t="pb_lede"></p></div>
+    <aside class="vs-why"><p data-t="vs_why"></p><a class="text-link" href="/guides/" data-guide="visual-schedule-kit" data-t="vs_guide"></a></aside>
     <div class="pb">
       <section class="pb-step" aria-labelledby="pb-s1"><h2 id="pb-s1" data-t="pb_s1"></h2>
         <div class="pb-layouts" id="pb-layouts" role="radiogroup"></div>
@@ -1003,7 +1213,11 @@ body.has-back .page{padding-top:1.75rem}
   <footer class="site-foot">
     <div><p class="tagline" data-t="h_title"></p><p class="measure" data-t="legal"></p></div>
     <div class="foot-links">
+      <a href="#course" data-nav="course" data-t="nav_course"></a>
       <a href="#resources" data-nav="resources" data-t="nav_resources"></a>
+      <a href="#builder" data-nav="builder" data-t="nav_builder"></a>
+      <a href="#support" data-nav="support" data-t="nav_support"></a>
+      <a href="#about" data-nav="about" data-t="nav_about"></a>
       <a href="#contact" data-nav="contact" data-t="nav_contact"></a>
       <a href="#faq" data-nav="faq" data-t="nav_faq"></a>
       <a href="#donate" data-nav="donate" data-t="nav_donate"></a>
@@ -1032,7 +1246,7 @@ var DOCS = [
 
 var T = {
 en:{
- nav_home:"Home", nav_about:"About", nav_course:"Caregiver Course", nav_resources:"Guides", nav_contact:"Contact", menu:"Menu",
+ nav_home:"Home", nav_about:"About", nav_course:"Caregiver Course", nav_resources:"Guide library", nav_contact:"Contact", menu:"Menu",
  h_status:"Serving families in Los Angeles", h_title:"Empowering every voice.",
  h_lede:"Free courses, short videos and take-home guides that help parents understand their child's autism services and carry progress into everyday life, in English, Spanish and Mandarin.",
  cta_waitlist:"Join the waitlist", h_cta2:"Browse free guides",
@@ -1077,7 +1291,7 @@ en:{
  fa3_t:"Three languages", fa3_d:"English, Spanish and Mandarin.",
  fa4_t:"Grounded in practice", fa4_d:"Written from years of work alongside families in ABA.",
  c_status:"The course is free. Create an account to save your progress across all three pillars.",
- r_title:"Free guides", r_lede:"Printable guides to keep on hand. Download them in English, Spanish or Mandarin, and share them with anyone who might need them.",
+ r_title:"Guide library", r_lede:"Printable guides to keep on hand. Download them in English, Spanish or Mandarin, and share them with anyone who might need them.",
  dl_label:"Download PDF", pages_1:"1 page", pages_n:"{n} pages",
  d_few_or_no_words_t:"When your child speaks few or no words", d_few_or_no_words_m:"New · Guide 01", d_few_or_no_words_d:"How your child already communicates, six everyday ways to help, routines, behavior as communication, and where to get help. With worksheets you can fill in on your phone.", d_aac_starter_guide_t:"Talking without words: a family guide to AAC", d_aac_starter_guide_m:"New · Guide 02", d_aac_starter_guide_d:"Pictures, signs and talking devices explained: choosing a system, starting at home, a printable word board, and how to get a device paid for.", d_noticing_the_signs_t:"Noticing the signs: early signs of autism", d_noticing_the_signs_m:"New · Guide 03", d_noticing_the_signs_d:"Early signs by age, screening versus evaluation, what to do now, and a sample letter to request a school evaluation.",
  d_first_steps_t:"First steps after an autism diagnosis", d_first_steps_m:"Updated · Guide 04 · Pillar I", d_first_steps_d:"Your first 30 days in California: what the diagnosis means, who to call, who's who on your team, and how to judge services. With a 30-day plan and call log.",
@@ -1104,13 +1318,13 @@ en:{
  pk_open:"Look inside", pk_zoom:"Tap to enlarge", pk_close:"Close", pk_inside:"What's inside", pk_quick:"Quick start", pk_sample:"Sample page", pk_count:"{n} pages, free to download and print.", pk_get:"Download",
  ask_fab:"Ask Kin", ask_title:"Kin", ask_ai:"Kin is an AI assistant. Every answer comes from guides our team reviewed.", ask_ph:"Type your question", ask_send:"Ask", ask_badge:"AI assistant", ask_foot:"Not medical or legal advice. In an emergency, call 911. In a mental health crisis, call or text 988. Please don't include names or other private details.", ask_hello:"Hi, I'm Kin, Autism Kin's AI assistant. Ask me anything about communication, early signs, regional centers, ABA, school and IEPs, or routines at home. I'll find the answer from our guides.", ask_s1:"My child doesn't talk yet. Where do I start?", ask_s2:"How do I get an AAC device?", ask_s3:"What are my rights at an IEP meeting?", ask_wait:"Looking through our guides…", ask_src:"Guide {g}, page {p}", ask_related:"Related questions", ask_helpful:"Did this help?", ask_yes:"Yes", ask_no:"No", ask_thanks:"Thank you for telling us.", ask_none:"I couldn't find a reviewed answer for that in our guides yet.", ask_team_lede:"Send your question to our team. A person will review it, and we may add the answer for every family.", ask_team_q:"Your question (no names or private details, please)", ask_team_e:"Email, if you'd like a reply (optional)", ask_team_ok:"I understand Autism Kin will store my question, and my email if I gave one, to answer it. We don't sell or share it.", ask_team_send:"Send to our team", ask_team_done:"Thank you. Your question was sent to our team.", ask_team_fail:"Sorry, that didn't send. Please email info@autismkin.com.", ask_crisis:"If someone is in danger right now, call <a href=\"tel:911\">911</a>. For a mental health crisis, call or text <a href=\"tel:988\">988</a> (Suicide and Crisis Lifeline), 24/7.", ask_prev:"Preview: answer awaiting approval",
  theme_to_dark:"Switch to dark mode", theme_to_light:"Switch to light mode",
- nav_builder:"Picture builder", pb_title:"Make a picture schedule", pb_lede:"Pick a layout, tap pictures to add them, then print. Use the same pictures as your child's team when you can. Free, and nothing you add leaves this device.", pb_promo_t:"New: make your own picture schedule", pb_promo_d:"First–then boards, routine strips, choice boards and PECS-style cards, ready to print in English, Spanish or Mandarin.", pb_s1:"1. Choose a layout", pb_s2:"2. Tap pictures to add them", pb_s3:"3. Check it and print", pb_l_firstthen:"First–then board", pb_l_firstthen_d:"Two steps: what happens first, and what comes next.", pb_l_routine:"Routine strip", pb_l_routine_d:"Up to 6 steps of one routine, with a Done strip.", pb_l_choice:"Choice board", pb_l_choice_d:"Up to 6 things to choose from.", pb_l_sheet:"Card sheet (PECS-style)", pb_l_sheet_d:"Up to 24 cut-out cards for a book or picture exchange.", pb_name:"Title (optional)", pb_name_ph:"Morning routine", pb_labels:"Words on the cards", pb_lang_site:"Same as the site", pb_size:"Card size", pb_size_s:"Small (1.5 in)", pb_size_m:"Medium (2 in)", pb_size_l:"Large (2.8 in)", pb_color:"Color by category", pb_print:"Print", pb_clear:"Start over", pb_slot:"Tap a picture below", pb_empty:"Tap pictures below to add them to your card sheet.", pb_first:"First", pb_then:"Then", pb_done:"Done", pb_want:"I want…", pb_c_all:"All", pb_c_r:"Daily routines", pb_c_p:"Places", pb_c_a:"Activities", pb_c_n:"Needs", pb_c_f:"Feelings", pb_c_own:"My photos", pb_addall:"Add this whole group", pb_add:"Add {w}", pb_add_photo:"Add your own photo", pb_word:"Word for your photo", pb_word_ph:"Grandma", pb_choose:"Choose a photo", pb_photo_note:"Photos of your child's real things often work best. Your photos stay on this device and are never uploaded.", pb_own_none:"No photos yet. Add one below.", pb_remove:"Remove", pb_left:"Move earlier", pb_right:"Move later", pb_full:"This layout is full. Remove a picture to add another.", pb_tip:"Tip: laminate the cards or slide them into sheet protectors, and add hook-and-loop dots so cards can move to Done. Guide 10 explains how to teach with them.",
+ nav_builder:"Visual supports", pb_title:"Visual supports", pb_lede:"Make picture schedules, first–then boards, choice boards and PECS-style cards for your child. Pick a layout, tap pictures to add them, then print. Use the same pictures as your child's team when you can. Free, and nothing you add leaves this device.", pb_promo_t:"New: make your own visual supports", pb_promo_d:"First–then boards, routine strips, choice boards and PECS-style cards, ready to print in English, Spanish or Mandarin.", pb_s1:"1. Choose a layout", pb_s2:"2. Tap pictures to add them", pb_s3:"3. Check it and print", pb_l_firstthen:"First–then board", pb_l_firstthen_d:"Two steps: what happens first, and what comes next.", pb_l_routine:"Routine strip", pb_l_routine_d:"Up to 6 steps of one routine, with a Done strip.", pb_l_choice:"Choice board", pb_l_choice_d:"Up to 6 things to choose from.", pb_l_sheet:"Card sheet (PECS-style)", pb_l_sheet_d:"Up to 24 cut-out cards for a book or picture exchange.", pb_name:"Title (optional)", pb_name_ph:"Morning routine", pb_labels:"Words on the cards", pb_lang_site:"Same as the site", pb_size:"Card size", pb_size_s:"Small (1.5 in)", pb_size_m:"Medium (2 in)", pb_size_l:"Large (2.8 in)", pb_color:"Color by category", pb_print:"Print", pb_clear:"Start over", pb_slot:"Tap a picture below", pb_empty:"Tap pictures below to add them to your card sheet.", pb_first:"First", pb_then:"Then", pb_done:"Done", pb_want:"I want…", pb_c_all:"All", pb_c_r:"Daily routines", pb_c_p:"Places", pb_c_a:"Activities", pb_c_n:"Needs", pb_c_f:"Feelings", pb_c_own:"My photos", pb_addall:"Add this whole group", pb_add:"Add {w}", pb_add_photo:"Add your own photo", pb_word:"Word for your photo", pb_word_ph:"Grandma", pb_choose:"Choose a photo", pb_photo_note:"Photos of your child's real things often work best. Your photos stay on this device and are never uploaded.", pb_own_none:"No photos yet. Add one below.", pb_remove:"Remove", pb_left:"Move earlier", pb_right:"Move later", pb_full:"This layout is full. Remove a picture to add another.", pb_tip:"Tip: laminate the cards or slide them into sheet protectors, and add hook-and-loop dots so cards can move to Done. Guide 10 explains how to teach with them.",
  ls_listen:"Listen", ls_listen_guide:"Listen to this guide", ls_play:"Play", ls_pause:"Pause", ls_prev:"Previous page", ls_next:"Next page", ls_close:"Stop and close", ls_speed:"Reading speed", ls_pdf:"Open page", ls_novoice:"This device has no {lang} voice, so it may sound wrong. You can add one in your phone or computer's speech settings.", ls_unsupported:"This browser can't read aloud. Try Chrome, Edge or Safari.", ls_fail:"Couldn't load this guide's audio. Check your connection.",
  nav_donate:"Donate", dn_title:"Help a family take the next step.", dn_lede:"Your gift helps families of children with autism get free caregiver training and guides in English, Spanish and Mandarin, from diagnosis through the years after services end.", dn_btn:"Donate", dn_monthly:"Give once or monthly. It takes about a minute.", dn_where:"Where your gift goes", dn_a1:"Prints a set of guides for a family", dn_a2:"Helps a parent join a free workshop", dn_a3:"Adds a visual timer and first-then board to a care package", dn_a4:"Sends a full care package to a family", dn_note:"Donations are processed by Zeffy, a free platform for nonprofits, so all of your gift reaches Autism Kin. At checkout, Zeffy may suggest an optional tip to support its platform; you can change it to $0. Autism Kin Association is a California nonprofit, and our 501(c)(3) application is pending with the IRS. Questions? Email info@autismkin.com.",
  legal:"Autism Kin Association is a California nonprofit public benefit corporation based in Los Angeles. We have not yet received federal tax-exempt status."
 },
 es:{
- nav_home:"Inicio", nav_about:"Nosotros", nav_course:"Curso para Cuidadores", nav_resources:"Guías", nav_contact:"Contacto", menu:"Menú",
+ nav_home:"Inicio", nav_about:"Nosotros", nav_course:"Curso para Cuidadores", nav_resources:"Biblioteca de guías", nav_contact:"Contacto", menu:"Menú",
  h_status:"Al servicio de las familias de Los Ángeles", h_title:"Dando voz a cada persona.",
  h_lede:"Cursos, videos cortos y guías para llevar a casa, gratuitos, que ayudan a los padres a entender los servicios de autismo de su hijo y a llevar el progreso a la vida diaria, en inglés, español y mandarín.",
  cta_waitlist:"Unirse a la lista de espera", h_cta2:"Ver guías gratuitas",
@@ -1155,7 +1369,7 @@ es:{
  fa3_t:"Tres idiomas", fa3_d:"Inglés, español y mandarín.",
  fa4_t:"Basado en la práctica", fa4_d:"Escrito a partir de años de trabajo junto a familias en ABA.",
  c_status:"El curso es gratuito. Cree una cuenta para guardar su progreso en los tres pilares.",
- r_title:"Guías gratuitas", r_lede:"Guías para imprimir y tener a mano. Descárguelas en inglés, español o mandarín, y compártalas con quien las necesite.",
+ r_title:"Biblioteca de guías", r_lede:"Guías para imprimir y tener a mano. Descárguelas en inglés, español o mandarín, y compártalas con quien las necesite.",
  dl_label:"Descargar PDF", pages_1:"1 página", pages_n:"{n} páginas",
  d_few_or_no_words_t:"Cuando su hijo o hija dice pocas palabras o ninguna", d_few_or_no_words_m:"Nuevo · Guía 01", d_few_or_no_words_d:"Cómo se comunica su hijo o hija, seis maneras diarias de ayudar, rutinas, la conducta como comunicación y dónde pedir ayuda. Con hojas de trabajo que puede llenar en el teléfono.", d_aac_starter_guide_t:"Hablar sin palabras: guía de CAA para familias", d_aac_starter_guide_m:"Nuevo · Guía 02", d_aac_starter_guide_d:"Imágenes, señas y dispositivos que hablan: cómo elegir un sistema, cómo empezar en casa, un tablero de palabras para imprimir y cómo conseguir que se pague un dispositivo.", d_noticing_the_signs_t:"Señales a observar: primeras señales de autismo", d_noticing_the_signs_m:"Nuevo · Guía 03", d_noticing_the_signs_d:"Señales tempranas por edad, la diferencia entre detección y evaluación, qué hacer ahora y una carta modelo para pedir una evaluación escolar.",
  d_first_steps_t:"Primeros pasos después de un diagnóstico de autismo", d_first_steps_m:"Actualizada · Guía 04 · Pilar I", d_first_steps_d:"Sus primeros 30 días en California: qué significa el diagnóstico, a quién llamar, quién es quién en su equipo y cómo evaluar los servicios. Con un plan de 30 días y un registro de llamadas.",
@@ -1182,13 +1396,13 @@ es:{
  pk_open:"Ver por dentro", pk_zoom:"Toque para ampliar", pk_close:"Cerrar", pk_inside:"Qué incluye", pk_quick:"Inicio rápido", pk_sample:"Página de muestra", pk_count:"{n} páginas, gratis para descargar e imprimir.", pk_get:"Descargar",
  ask_fab:"Pregunte a Kin", ask_title:"Kin", ask_ai:"Kin es un asistente de IA. Cada respuesta viene de guías que nuestro equipo revisó.", ask_ph:"Escriba su pregunta", ask_send:"Preguntar", ask_badge:"Asistente de IA", ask_foot:"No es consejo médico ni legal. En una emergencia, llame al 911. En una crisis de salud mental, llame o envíe un mensaje de texto al 988. No incluya nombres ni otros datos privados.", ask_hello:"¡Hola! Soy Kin, el asistente de IA de Autism Kin. Pregúnteme sobre comunicación, primeras señales, centros regionales, ABA, escuela e IEP, o rutinas en casa. Buscaré la respuesta en nuestras guías.", ask_s1:"Mi hijo todavía no habla. ¿Por dónde empiezo?", ask_s2:"¿Cómo consigo un dispositivo de CAA?", ask_s3:"¿Cuáles son mis derechos en una reunión del IEP?", ask_wait:"Buscando en nuestras guías…", ask_src:"Guía {g}, página {p}", ask_related:"Preguntas relacionadas", ask_helpful:"¿Le ayudó?", ask_yes:"Sí", ask_no:"No", ask_thanks:"Gracias por decírnoslo.", ask_none:"Todavía no encontré una respuesta revisada para eso en nuestras guías.", ask_team_lede:"Envíe su pregunta a nuestro equipo. Una persona la revisará, y es posible que agreguemos la respuesta para todas las familias.", ask_team_q:"Su pregunta (sin nombres ni datos privados, por favor)", ask_team_e:"Correo electrónico, si desea respuesta (opcional)", ask_team_ok:"Entiendo que Autism Kin guardará mi pregunta, y mi correo si lo di, para responderla. No la vendemos ni la compartimos.", ask_team_send:"Enviar a nuestro equipo", ask_team_done:"Gracias. Su pregunta se envió a nuestro equipo.", ask_team_fail:"Lo sentimos, no se envió. Escriba a info@autismkin.com.", ask_crisis:"Si alguien está en peligro ahora, llame al <a href=\"tel:911\">911</a>. Para una crisis de salud mental, llame o envíe un mensaje de texto al <a href=\"tel:988\">988</a> (Línea de Prevención del Suicidio y Crisis), las 24 horas; hay atención en español.", ask_prev:"Vista previa: respuesta pendiente de aprobación",
  theme_to_dark:"Cambiar a modo oscuro", theme_to_light:"Cambiar a modo claro",
- nav_builder:"Creador de imágenes", pb_title:"Haga un horario con imágenes", pb_lede:"Elija un formato, toque las imágenes para agregarlas y luego imprima. Cuando pueda, use las mismas imágenes que el equipo de su hijo. Es gratis, y nada de lo que agregue sale de este dispositivo.", pb_promo_t:"Nuevo: haga su propio horario con imágenes", pb_promo_d:"Tableros de primero-después, tiras de rutina, tableros de opciones y tarjetas estilo PECS, listos para imprimir en inglés, español o mandarín.", pb_s1:"1. Elija un formato", pb_s2:"2. Toque las imágenes para agregarlas", pb_s3:"3. Revíselo e imprima", pb_l_firstthen:"Tablero primero-después", pb_l_firstthen_d:"Dos pasos: lo que pasa primero y lo que viene después.", pb_l_routine:"Tira de rutina", pb_l_routine_d:"Hasta 6 pasos de una rutina, con una franja de Terminado.", pb_l_choice:"Tablero de opciones", pb_l_choice_d:"Hasta 6 cosas para elegir.", pb_l_sheet:"Hoja de tarjetas (estilo PECS)", pb_l_sheet_d:"Hasta 24 tarjetas recortables para un libro o intercambio de imágenes.", pb_name:"Título (opcional)", pb_name_ph:"Rutina de la mañana", pb_labels:"Palabras en las tarjetas", pb_lang_site:"Igual que el sitio", pb_size:"Tamaño de tarjeta", pb_size_s:"Pequeña (1.5 pulg.)", pb_size_m:"Mediana (2 pulg.)", pb_size_l:"Grande (2.8 pulg.)", pb_color:"Color por categoría", pb_print:"Imprimir", pb_clear:"Empezar de nuevo", pb_slot:"Toque una imagen abajo", pb_empty:"Toque las imágenes de abajo para agregarlas a su hoja de tarjetas.", pb_first:"Primero", pb_then:"Después", pb_done:"Terminado", pb_want:"Quiero…", pb_c_all:"Todas", pb_c_r:"Rutinas diarias", pb_c_p:"Lugares", pb_c_a:"Actividades", pb_c_n:"Necesidades", pb_c_f:"Sentimientos", pb_c_own:"Mis fotos", pb_addall:"Agregar todo este grupo", pb_add:"Agregar {w}", pb_add_photo:"Agregue su propia foto", pb_word:"Palabra para su foto", pb_word_ph:"Abuela", pb_choose:"Elegir una foto", pb_photo_note:"Las fotos de las cosas reales de su hijo suelen funcionar mejor. Sus fotos se quedan en este dispositivo y nunca se suben.", pb_own_none:"Aún no hay fotos. Agregue una abajo.", pb_remove:"Quitar", pb_left:"Mover antes", pb_right:"Mover después", pb_full:"Este formato está lleno. Quite una imagen para agregar otra.", pb_tip:"Consejo: plastifique las tarjetas o métalas en protectores de hojas, y agregue puntos de velcro para que se puedan mover a Terminado. La Guía 10 explica cómo enseñar con ellas.",
+ nav_builder:"Apoyos visuales", pb_title:"Apoyos visuales", pb_lede:"Haga horarios con imágenes, tableros de primero-después, tableros de opciones y tarjetas estilo PECS para su hijo. Elija un formato, toque las imágenes para agregarlas y luego imprima. Cuando pueda, use las mismas imágenes que el equipo de su hijo. Es gratis, y nada de lo que agregue sale de este dispositivo.", pb_promo_t:"Nuevo: haga sus propios apoyos visuales", pb_promo_d:"Tableros de primero-después, tiras de rutina, tableros de opciones y tarjetas estilo PECS, listos para imprimir en inglés, español o mandarín.", pb_s1:"1. Elija un formato", pb_s2:"2. Toque las imágenes para agregarlas", pb_s3:"3. Revíselo e imprima", pb_l_firstthen:"Tablero primero-después", pb_l_firstthen_d:"Dos pasos: lo que pasa primero y lo que viene después.", pb_l_routine:"Tira de rutina", pb_l_routine_d:"Hasta 6 pasos de una rutina, con una franja de Terminado.", pb_l_choice:"Tablero de opciones", pb_l_choice_d:"Hasta 6 cosas para elegir.", pb_l_sheet:"Hoja de tarjetas (estilo PECS)", pb_l_sheet_d:"Hasta 24 tarjetas recortables para un libro o intercambio de imágenes.", pb_name:"Título (opcional)", pb_name_ph:"Rutina de la mañana", pb_labels:"Palabras en las tarjetas", pb_lang_site:"Igual que el sitio", pb_size:"Tamaño de tarjeta", pb_size_s:"Pequeña (1.5 pulg.)", pb_size_m:"Mediana (2 pulg.)", pb_size_l:"Grande (2.8 pulg.)", pb_color:"Color por categoría", pb_print:"Imprimir", pb_clear:"Empezar de nuevo", pb_slot:"Toque una imagen abajo", pb_empty:"Toque las imágenes de abajo para agregarlas a su hoja de tarjetas.", pb_first:"Primero", pb_then:"Después", pb_done:"Terminado", pb_want:"Quiero…", pb_c_all:"Todas", pb_c_r:"Rutinas diarias", pb_c_p:"Lugares", pb_c_a:"Actividades", pb_c_n:"Necesidades", pb_c_f:"Sentimientos", pb_c_own:"Mis fotos", pb_addall:"Agregar todo este grupo", pb_add:"Agregar {w}", pb_add_photo:"Agregue su propia foto", pb_word:"Palabra para su foto", pb_word_ph:"Abuela", pb_choose:"Elegir una foto", pb_photo_note:"Las fotos de las cosas reales de su hijo suelen funcionar mejor. Sus fotos se quedan en este dispositivo y nunca se suben.", pb_own_none:"Aún no hay fotos. Agregue una abajo.", pb_remove:"Quitar", pb_left:"Mover antes", pb_right:"Mover después", pb_full:"Este formato está lleno. Quite una imagen para agregar otra.", pb_tip:"Consejo: plastifique las tarjetas o métalas en protectores de hojas, y agregue puntos de velcro para que se puedan mover a Terminado. La Guía 10 explica cómo enseñar con ellas.",
  ls_listen:"Escuchar", ls_listen_guide:"Escuchar esta guía", ls_play:"Reproducir", ls_pause:"Pausa", ls_prev:"Página anterior", ls_next:"Página siguiente", ls_close:"Detener y cerrar", ls_speed:"Velocidad de lectura", ls_pdf:"Abrir página", ls_novoice:"Este dispositivo no tiene una voz en {lang}, así que puede sonar mal. Puede agregar una en la configuración de voz de su teléfono o computadora.", ls_unsupported:"Este navegador no puede leer en voz alta. Pruebe Chrome, Edge o Safari.", ls_fail:"No se pudo cargar el audio de esta guía. Revise su conexión.",
  nav_donate:"Donar", dn_title:"Ayude a una familia a dar el siguiente paso.", dn_lede:"Su donación ayuda a familias de niños con autismo a recibir capacitación gratuita para cuidadores y guías en inglés, español y mandarín, desde el diagnóstico hasta los años después de que terminan los servicios.", dn_btn:"Donar", dn_monthly:"Done una vez o cada mes. Toma alrededor de un minuto.", dn_where:"A dónde va su donación", dn_a1:"Imprime un juego de guías para una familia", dn_a2:"Ayuda a un padre o madre a asistir a un taller gratuito", dn_a3:"Agrega un temporizador visual y un tablero primero-después a un paquete", dn_a4:"Envía un paquete completo a una familia", dn_note:"Las donaciones se procesan a través de Zeffy, una plataforma gratuita para organizaciones sin fines de lucro, así que toda su donación llega a Autism Kin. Al pagar, Zeffy puede sugerir una propina opcional para su plataforma; puede cambiarla a $0. Autism Kin Association es una organización sin fines de lucro de California, y nuestra solicitud 501(c)(3) está pendiente ante el IRS. ¿Preguntas? Escriba a info@autismkin.com.",
  legal:"Autism Kin Association es una corporación sin fines de lucro de beneficio público de California con sede en Los Ángeles. Aún no hemos recibido la exención de impuestos federales."
 },
 zh:{
- nav_home:"首页", nav_about:"关于我们", nav_course:"家长课程", nav_resources:"指南", nav_contact:"联系我们", menu:"菜单",
+ nav_home:"首页", nav_about:"关于我们", nav_course:"家长课程", nav_resources:"指南库", nav_contact:"联系我们", menu:"菜单",
  h_status:"服务洛杉矶的家庭", h_title:"让每一种声音都被听见。",
  h_lede:"我们提供免费的课程、简短视频和可带回家的资料，帮助家长了解孩子所接受的自闭症相关服务，并把进步带入日常生活。提供英文、西班牙文和中文版本。",
  cta_waitlist:"加入候补名单", h_cta2:"浏览免费指南",
@@ -1233,7 +1447,7 @@ zh:{
  fa3_t:"三种语言", fa3_d:"英文、西班牙文和中文。",
  fa4_t:"源自实践", fa4_d:"基于多年在ABA领域与家庭合作的经验编写。",
  c_status:"课程完全免费。创建账户，即可保存您在三大支柱中的学习进度。",
- r_title:"免费指南", r_lede:"可打印的指南，方便随时查阅。可下载英文、西班牙文或中文版本，并分享给有需要的人。",
+ r_title:"指南库", r_lede:"可打印的指南，方便随时查阅。可下载英文、西班牙文或中文版本，并分享给有需要的人。",
  dl_label:"下载PDF", pages_1:"1页", pages_n:"{n}页",
  d_few_or_no_words_t:"当孩子说话很少或还不会说话", d_few_or_no_words_m:"新 · 指南 01", d_few_or_no_words_d:"了解孩子现有的沟通方式、六个日常帮助方法、日常活动练习、行为背后的需求，以及到哪里寻求帮助。附可在手机上填写的练习表。", d_aac_starter_guide_t:"不用语言也能沟通：AAC 家庭指南", d_aac_starter_guide_m:"新 · 指南 02", d_aac_starter_guide_d:"图片、手势和会说话的设备：如何选择、如何在家开始、可打印的沟通板，以及如何申请设备费用。", d_noticing_the_signs_t:"留意早期迹象：自闭症的早期信号", d_noticing_the_signs_m:"新 · 指南 03", d_noticing_the_signs_d:"按年龄列出的早期迹象、筛查与评估的区别、现在可以做什么，以及申请学校评估的范例信。",
  d_first_steps_t:"确诊自闭症后的第一步", d_first_steps_m:"已更新 · 指南 04 · 支柱一", d_first_steps_d:"在加州的最初 30 天：诊断意味着什么、该联系谁、团队中的各个角色，以及如何判断服务。附 30 天计划和通话记录。",
@@ -1260,7 +1474,7 @@ zh:{
  pk_open:"翻看内容", pk_zoom:"点击放大", pk_close:"关闭", pk_inside:"内容包括", pk_quick:"快速入门", pk_sample:"示例页面", pk_count:"共 {n} 页，可免费下载和打印。", pk_get:"下载",
  ask_fab:"问问 Kin", ask_title:"Kin", ask_ai:"Kin 是 AI 助手。每个答案都来自我们团队审核过的指南。", ask_ph:"输入您的问题", ask_send:"提问", ask_badge:"AI 助手", ask_foot:"不是医疗或法律建议。紧急情况请拨打 911。心理健康危机请拨打或发短信至 988。请不要填写姓名或其他私人信息。", ask_hello:"您好！我是 Kin，Autism Kin 的 AI 助手。您可以问我关于沟通、早期迹象、区域中心、ABA、学校与 IEP 或居家日常的问题。我会从我们的指南中找答案。", ask_s1:"孩子还不会说话，我该从哪里开始？", ask_s2:"如何获得 AAC 设备？", ask_s3:"我在 IEP 会议上有哪些权利？", ask_wait:"正在查找我们的指南…", ask_src:"指南 {g}，第 {p} 页", ask_related:"相关问题", ask_helpful:"这对您有帮助吗？", ask_yes:"有", ask_no:"没有", ask_thanks:"谢谢您的反馈。", ask_none:"我们的指南中暂时没有找到这个问题的审核答案。", ask_team_lede:"把您的问题发给我们的团队。会有专人审核，我们也可能把答案加入给所有家庭。", ask_team_q:"您的问题（请勿填写姓名或私人信息）", ask_team_e:"电子邮箱，如希望回复（选填）", ask_team_ok:"我明白 Autism Kin 会保存我的问题（以及我留下的邮箱）以便回复。我们不会出售或分享。", ask_team_send:"发送给我们的团队", ask_team_done:"谢谢。您的问题已发送给我们的团队。", ask_team_fail:"抱歉，发送失败。请发邮件至 info@autismkin.com。", ask_crisis:"如果有人现在有危险，请拨打 <a href=\"tel:911\">911</a>。心理健康危机请拨打或发短信至 <a href=\"tel:988\">988</a>（自杀与危机生命热线），全天 24 小时，可提供中文翻译服务。", ask_prev:"预览：答案待批准",
  theme_to_dark:"切换到深色模式", theme_to_light:"切换到浅色模式",
- nav_builder:"图片卡制作", pb_title:"制作视觉时间表", pb_lede:"选择一种版式，点按图片加入，然后打印。如果可以，请使用和孩子的团队一样的图片。完全免费，您添加的任何内容都不会离开这台设备。", pb_promo_t:"新功能：制作您自己的视觉时间表", pb_promo_d:"“先—再”板、步骤条、选择板和 PECS 式图片卡，可用英文、西班牙文或中文打印。", pb_s1:"1. 选择版式", pb_s2:"2. 点按图片加入", pb_s3:"3. 检查后打印", pb_l_firstthen:"“先—再”板", pb_l_firstthen_d:"两步：先做什么，接着做什么。", pb_l_routine:"步骤条", pb_l_routine_d:"一个日常活动最多 6 步，附“完成”区。", pb_l_choice:"选择板", pb_l_choice_d:"最多 6 个选项。", pb_l_sheet:"图片卡页（PECS 式）", pb_l_sheet_d:"最多 24 张可剪下的卡片，用于沟通本或图片交换。", pb_name:"标题（选填）", pb_name_ph:"早晨日常", pb_labels:"卡片上的文字", pb_lang_site:"与网站相同", pb_size:"卡片大小", pb_size_s:"小（1.5 英寸）", pb_size_m:"中（2 英寸）", pb_size_l:"大（2.8 英寸）", pb_color:"按类别上色", pb_print:"打印", pb_clear:"重新开始", pb_slot:"点按下方图片", pb_empty:"点按下方图片，加入您的图片卡页。", pb_first:"先", pb_then:"再", pb_done:"完成", pb_want:"我想要……", pb_c_all:"全部", pb_c_r:"日常活动", pb_c_p:"地点", pb_c_a:"活动", pb_c_n:"需求", pb_c_f:"感受", pb_c_own:"我的照片", pb_addall:"加入这一整组", pb_add:"加入{w}", pb_add_photo:"加入您自己的照片", pb_word:"照片的文字", pb_word_ph:"奶奶", pb_choose:"选择照片", pb_photo_note:"孩子自己物品的照片通常效果最好。您的照片只留在这台设备上，绝不会上传。", pb_own_none:"还没有照片。请在下方添加。", pb_remove:"移除", pb_left:"往前移", pb_right:"往后移", pb_full:"这个版式已满。请先移除一张图片再添加。", pb_tip:"提示：把卡片护贝或放进透明文件套，再贴上魔术贴，卡片就能移到“完成”区。指南 10 说明了如何使用。",
+ nav_builder:"视觉支持", pb_title:"视觉支持", pb_lede:"为孩子制作图片时间表、“先—再”板、选择板和 PECS 式图片卡。选择一种版式，点按图片加入，然后打印。如果可以，请使用和孩子的团队一样的图片。完全免费，您添加的任何内容都不会离开这台设备。", pb_promo_t:"新功能：制作您自己的视觉支持", pb_promo_d:"“先—再”板、步骤条、选择板和 PECS 式图片卡，可用英文、西班牙文或中文打印。", pb_s1:"1. 选择版式", pb_s2:"2. 点按图片加入", pb_s3:"3. 检查后打印", pb_l_firstthen:"“先—再”板", pb_l_firstthen_d:"两步：先做什么，接着做什么。", pb_l_routine:"步骤条", pb_l_routine_d:"一个日常活动最多 6 步，附“完成”区。", pb_l_choice:"选择板", pb_l_choice_d:"最多 6 个选项。", pb_l_sheet:"图片卡页（PECS 式）", pb_l_sheet_d:"最多 24 张可剪下的卡片，用于沟通本或图片交换。", pb_name:"标题（选填）", pb_name_ph:"早晨日常", pb_labels:"卡片上的文字", pb_lang_site:"与网站相同", pb_size:"卡片大小", pb_size_s:"小（1.5 英寸）", pb_size_m:"中（2 英寸）", pb_size_l:"大（2.8 英寸）", pb_color:"按类别上色", pb_print:"打印", pb_clear:"重新开始", pb_slot:"点按下方图片", pb_empty:"点按下方图片，加入您的图片卡页。", pb_first:"先", pb_then:"再", pb_done:"完成", pb_want:"我想要……", pb_c_all:"全部", pb_c_r:"日常活动", pb_c_p:"地点", pb_c_a:"活动", pb_c_n:"需求", pb_c_f:"感受", pb_c_own:"我的照片", pb_addall:"加入这一整组", pb_add:"加入{w}", pb_add_photo:"加入您自己的照片", pb_word:"照片的文字", pb_word_ph:"奶奶", pb_choose:"选择照片", pb_photo_note:"孩子自己物品的照片通常效果最好。您的照片只留在这台设备上，绝不会上传。", pb_own_none:"还没有照片。请在下方添加。", pb_remove:"移除", pb_left:"往前移", pb_right:"往后移", pb_full:"这个版式已满。请先移除一张图片再添加。", pb_tip:"提示：把卡片护贝或放进透明文件套，再贴上魔术贴，卡片就能移到“完成”区。指南 10 说明了如何使用。",
  ls_listen:"收听", ls_listen_guide:"收听这本指南", ls_play:"播放", ls_pause:"暂停", ls_prev:"上一页", ls_next:"下一页", ls_close:"停止并关闭", ls_speed:"朗读速度", ls_pdf:"打开此页", ls_novoice:"这台设备没有{lang}语音，朗读可能不准确。您可以在手机或电脑的语音设置中添加。", ls_unsupported:"此浏览器无法朗读。请试试 Chrome、Edge 或 Safari。", ls_fail:"无法加载这本指南的朗读内容。请检查网络连接。",
  nav_donate:"捐款", dn_title:"帮助一个家庭迈出下一步。", dn_lede:"您的捐款帮助自闭症儿童的家庭获得免费的家长培训和英文、西班牙文、中文指南，从确诊开始，一直陪伴到服务结束之后。", dn_btn:"捐款", dn_monthly:"可以一次性捐款，也可以每月捐款，大约只需一分钟。", dn_where:"您的捐款用在哪里", dn_a1:"为一个家庭印制一套指南", dn_a2:"帮助一位家长参加免费讲座", dn_a3:"为关爱礼包添加视觉计时器和“先-后”板", dn_a4:"为一个家庭送出一份完整的关爱礼包", dn_note:"捐款由非营利组织免费平台 Zeffy 处理，您的捐款将全部用于 Autism Kin。结账时，Zeffy 可能会建议您向其平台支付一笔自愿小费，您可以将其改为 $0。Autism Kin Association 是一家加州非营利组织，我们的 501(c)(3) 申请正在美国国税局审核中。如有疑问，请发邮件至 info@autismkin.com。",
  legal:"Autism Kin Association 是一家总部位于洛杉矶的加州公益非营利法人。我们尚未获得联邦免税资格。"
@@ -1341,9 +1555,17 @@ function renderPolicy(){
 function renderShelf(){
   var names = {en:"English", es:"Español", zh:"中文"};
   var shelf = document.getElementById("shelf"); shelf.innerHTML = "";
+  var grids = {};
+  GUIDE_GROUPS.forEach(function(g, gi){
+    var sec = document.createElement("section"); sec.className = "g-group"; sec.id = "g-" + g[0]; sec.setAttribute("aria-labelledby", "gh-" + g[0]);
+    sec.innerHTML = '<div class="g-head"><span class="g-num" aria-hidden="true">0' + (gi + 1) + '</span><div><h2 id="gh-' + g[0] + '"></h2><p></p></div><span class="g-count"></span></div><div class="g-grid"></div>';
+    sec.querySelector("h2").textContent = t(g[0] + "_t"); sec.querySelector(".g-head p").textContent = t(g[0] + "_d");
+    sec.querySelector(".g-count").textContent = t("g_count").replace("{n}", g[1].length);
+    shelf.appendChild(sec); g[1].forEach(function(slug){ grids[slug] = sec.querySelector(".g-grid"); });
+  });
   DOCS.forEach(function(d){
     var key = "d_" + d.slug.replace(/-/g,"_");
-    var row = document.createElement("article"); row.className = "doc";
+    var row = document.createElement("article"); row.className = "doc"; row.dataset.slug = d.slug;
     var tl = d.pages[lang] ? lang : "en";
     var icon = '<div class="doc-icon" aria-hidden="true"><img src="/img/thumbs/autismkin-' + d.slug + '-' + tl + '.jpg" alt="" loading="lazy" width="340" height="440"></div>';
     var links = ["en","es","zh"].filter(function(l){ return d.pages[l]; }).map(function(l){
@@ -1351,11 +1573,11 @@ function renderShelf(){
       return '<a href="/pdfs/autismkin-' + d.slug + '-' + l + '.pdf" download data-file="autismkin-' + d.slug + '-' + l + '.pdf" lang="' + l + '"><span>' + names[l] + '</span><small>' + p + '</small></a>';
     }).join("");
     icon = '<button type="button" class="doc-icon peek-open" data-slug="' + d.slug + '" aria-label="' + t("pk_open") + '">' + icon.replace('<div class="doc-icon" aria-hidden="true">','').replace('</div>','') + '</button>';
-    row.innerHTML = icon + '<div><p class="meta"></p><h2></h2><p class="desc"></p><button type="button" class="peek-btn peek-open" data-slug="' + d.slug + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' + t("pk_open") + '</button> <button type="button" class="peek-btn ls-open" data-slug="' + d.slug + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>' + t("ls_listen") + '</button></div><div class="dl"><span>' + t("dl_label") + '</span>' + links + '</div>';
+    row.innerHTML = icon + '<div><p class="meta"></p><h3></h3><p class="desc"></p><button type="button" class="peek-btn peek-open" data-slug="' + d.slug + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' + t("pk_open") + '</button> <button type="button" class="peek-btn ls-open" data-slug="' + d.slug + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>' + t("ls_listen") + '</button></div><div class="dl"><span>' + t("dl_label") + '</span>' + links + '</div>';
     row.querySelector(".meta").textContent = t(key + "_m");
-    row.querySelector("h2").textContent = t(key + "_t");
+    row.querySelector("h3").textContent = t(key + "_t");
     row.querySelector(".desc").textContent = t(key + "_d");
-    shelf.appendChild(row);
+    (grids[d.slug] || shelf).appendChild(row);
   });
 }
 
@@ -1556,9 +1778,11 @@ function renderGuideSearch(){
   }
   // filter shelf cards
   var shown = 0, order = [];
-  document.querySelectorAll("#shelf .doc").forEach(function(row, i){ var slug = DOCS[i].slug;
+  document.querySelectorAll("#shelf .doc").forEach(function(row){ var slug = row.dataset.slug;
     var ok = (!topicSet || topicSet.indexOf(slug) > -1) && (!terms.length || (scores[slug] || 0) > 0);
     row.classList.toggle("gs-hide", !ok); row.style.order = terms.length ? -(scores[slug] || 0) : ""; if (ok) shown++; });
+  document.getElementById("shelf").classList.toggle("flat", terms.length > 0);
+  document.querySelectorAll("#shelf .g-group").forEach(function(g){ g.hidden = !g.querySelector(".doc:not(.gs-hide)"); });
   var none = document.getElementById("g-none"); none.hidden = shown > 0; none.textContent = t("gs_none").replace("{q}", q);
 }
 document.addEventListener("input", function(e){ if (e.target.id === "g-q"){ gsLoad(function(){}); renderGuideSearch(); } });
@@ -1893,6 +2117,7 @@ function applyLang(l){
   renderGuideSearch();
   themeSync();
   renderBuilder();
+  renderHome();
   if (LS.slug && !document.getElementById("ls").hidden) lsShow();
   var pkd = document.getElementById("peek"); if (pkd && pkd.open) openPeek(pkd.dataset.slug);
   document.getElementById("pk-x").setAttribute("aria-label", t("pk_close"));
@@ -1929,13 +2154,14 @@ function showPage(id, anchor){
 }
 // Real addresses: each main page has its own path (/support/, /es/guides/ ...), made by scripts/build-pages.mjs.
 // Account pages (#learn, #lesson-..., #quiz, #admin) stay on a hash. Old links like /#support still work.
-var PATHS = {home:"", resources:"guides/", support:"support/", course:"course/", faq:"faq/", about:"about/", contact:"contact/", donate:"donate/", builder:"schedule-maker/", privacy:"privacy/"};
+var PATHS = {home:"", resources:"guides/", support:"support/", course:"course/", faq:"faq/", about:"about/", contact:"contact/", donate:"donate/", builder:"visual-supports/", privacy:"privacy/"};
 function langPrefix(l){ return l === "en" ? "/" : "/" + l + "/"; }
 function urlFor(id){ return PATHS.hasOwnProperty(id) ? langPrefix(lang) + PATHS[id] : langPrefix(lang) + "#" + id; }
 function pathInfo(){
   var m = location.pathname.match(/^\/(es|zh)(\/|$)/), rest = location.pathname.replace(/^\/(es|zh)(\/|$)/, "/").replace(/index\.html$/, "").replace(/^\//, ""), page = "home";
   if (rest && rest.slice(-1) !== "/") rest += "/";
   for (var k in PATHS) if (PATHS[k] && PATHS[k] === rest) page = k;
+  if (rest === "schedule-maker/") page = "builder";
   return {lang: m ? m[1] : null, page: page};
 }
 function syncUrl(push){
@@ -1979,6 +2205,183 @@ function setMenu(open){ navEl.classList.toggle("open", open); menuBtn.setAttribu
 menuBtn.addEventListener("click", function(){ setMenu(!navEl.classList.contains("open")); });
 document.addEventListener("keydown", function(e){ if (e.key === "Escape" && navEl.classList.contains("open")){ setMenu(false); menuBtn.focus(); } });
 document.addEventListener("click", function(e){ if (navEl.classList.contains("open") && !e.target.closest("#nav, #menu-btn")) setMenu(false); });
+
+/* ===== Immersive redesign (Dec 2026): words, grouped menu, journey picker, visual supports demo, scroll effects ===== */
+Object.assign(T.en, {
+  ng_learn:"Learn", ng_about:"About", nm_about:"Our story",
+  nd_course:"Three free, self-paced pillars", nd_resources:"10 printable guides in 3 languages", nd_builder:"Make picture schedules and cards to print",
+  nd_about:"Who we are and why we started", nd_faq:"Answers to common questions", nd_contact:"Write to our team",
+  st_label:"At a glance", st1:"free printable guides", st2:"languages: English, Spanish and Mandarin", st3:"self-paced course pillars", st4:"cost to families in our first year",
+  j_eyebrow:"Start here", j_title:"Where are you on the journey?", j_lede:"Pick what fits your family today, and we'll point you to the best places to begin.",
+  j1_t:"I'm noticing signs", j1_d:"You've noticed differences in how your child talks, plays or connects, and want to know what to do next.",
+  j2_t:"We just got a diagnosis", j2_d:"The first weeks bring a lot of new words, calls and choices. Start with the basics, one step at a time.",
+  j3_t:"My child is in services or school", j3_d:"Work as a partner with your child's ABA and school team, and make sure the plan fits your family.",
+  j4_t:"We're building skills at home", j4_d:"Turn everyday routines into practice with simple strategies and pictures your child can follow.",
+  js_guide:"Free guide", js_tool:"Free tool", js_go:"Open", js_pillar:"Pillar {n}",
+  vs_title:"Visual supports, ready in minutes", vs_lede:"Pictures help many children know what is happening now, what comes next and what they can choose. Make your own and print them at home, in English, Spanish or Mandarin.",
+  vs_cta:"Make a visual support", vs_why:"Visual supports are pictures or words that show a child what is happening, what comes next, or what they can choose. They make the day more predictable and give your child another way to communicate.",
+  vs_guide:"Guide 10 explains how to teach with them",
+  gg1_t:"Getting started", gg1_d:"Early signs, the first weeks after a diagnosis, and the words you'll hear.",
+  gg2_t:"Communication and visual supports", gg2_d:"Help your child express themselves with words, pictures, signs or a device.",
+  gg3_t:"Services, school and home", gg3_d:"Work with your child's ABA and school team, and carry progress into everyday life.",
+  g_count:"{n} guides"
+});
+Object.assign(T.es, {
+  ng_learn:"Aprender", ng_about:"Nosotros", nm_about:"Nuestra historia",
+  nd_course:"Tres pilares gratuitos, a su ritmo", nd_resources:"10 guías para imprimir en 3 idiomas", nd_builder:"Haga horarios y tarjetas con imágenes para imprimir",
+  nd_about:"Quiénes somos y por qué empezamos", nd_faq:"Respuestas a preguntas comunes", nd_contact:"Escriba a nuestro equipo",
+  st_label:"En resumen", st1:"guías gratuitas para imprimir", st2:"idiomas: inglés, español y mandarín", st3:"pilares del curso, a su ritmo", st4:"de costo para las familias en nuestro primer año",
+  j_eyebrow:"Empiece aquí", j_title:"¿En qué parte del camino está?", j_lede:"Elija lo que mejor describe a su familia hoy y le mostraremos por dónde empezar.",
+  j1_t:"Estoy notando señales", j1_d:"Ha notado diferencias en cómo su hijo habla, juega o se relaciona, y quiere saber qué hacer.",
+  j2_t:"Acabamos de recibir un diagnóstico", j2_d:"Las primeras semanas traen muchas palabras, llamadas y decisiones nuevas. Empiece por lo básico, paso a paso.",
+  j3_t:"Mi hijo recibe servicios o va a la escuela", j3_d:"Colabore con el equipo de ABA y de la escuela de su hijo, y asegúrese de que el plan se ajuste a su familia.",
+  j4_t:"Estamos practicando en casa", j4_d:"Convierta las rutinas diarias en práctica con estrategias sencillas e imágenes que su hijo pueda seguir.",
+  js_guide:"Guía gratuita", js_tool:"Herramienta gratuita", js_go:"Abrir", js_pillar:"Pilar {n}",
+  vs_title:"Apoyos visuales, listos en minutos", vs_lede:"Las imágenes ayudan a muchos niños a saber qué pasa ahora, qué viene después y qué pueden elegir. Haga los suyos e imprímalos en casa, en inglés, español o mandarín.",
+  vs_cta:"Haga un apoyo visual", vs_why:"Los apoyos visuales son imágenes o palabras que le muestran a un niño qué está pasando, qué viene después o qué puede elegir. Hacen el día más predecible y le dan a su hijo otra forma de comunicarse.",
+  vs_guide:"La Guía 10 explica cómo enseñar con ellos",
+  gg1_t:"Para empezar", gg1_d:"Primeras señales, las primeras semanas después del diagnóstico y las palabras que escuchará.",
+  gg2_t:"Comunicación y apoyos visuales", gg2_d:"Ayude a su hijo a expresarse con palabras, imágenes, señas o un dispositivo.",
+  gg3_t:"Servicios, escuela y hogar", gg3_d:"Colabore con el equipo de ABA y de la escuela, y lleve el progreso a la vida diaria.",
+  g_count:"{n} guías"
+});
+Object.assign(T.zh, {
+  ng_learn:"学习", ng_about:"关于", nm_about:"我们的故事",
+  nd_course:"三个免费的自学单元", nd_resources:"10 份可打印指南，3 种语言", nd_builder:"制作可打印的图片时间表和图片卡",
+  nd_about:"我们是谁，为何创立", nd_faq:"常见问题解答", nd_contact:"给我们的团队写信",
+  st_label:"概览", st1:"份免费可打印指南", st2:"种语言：英文、西班牙文和中文", st3:"个自学课程支柱", st4:"在我们的第一年，家庭无需支付任何费用",
+  j_eyebrow:"从这里开始", j_title:"您现在处于哪个阶段？", j_lede:"选择最符合您家庭现状的一项，我们会告诉您从哪里开始。",
+  j1_t:"我注意到一些迹象", j1_d:"您注意到孩子在说话、玩耍或与人互动方面有些不同，想知道下一步该怎么做。",
+  j2_t:"孩子刚刚确诊", j2_d:"最初几周会遇到很多新词、电话和选择。从基础开始，一步一步来。",
+  j3_t:"孩子正在接受服务或上学", j3_d:"与孩子的 ABA 团队和学校团队合作，确保计划适合您的家庭。",
+  j4_t:"我们在家练习技能", j4_d:"用简单的策略和孩子看得懂的图片，把日常活动变成练习机会。",
+  js_guide:"免费指南", js_tool:"免费工具", js_go:"打开", js_pillar:"支柱{n}",
+  vs_title:"几分钟就能做好视觉支持", vs_lede:"图片能帮助许多孩子知道现在在做什么、接下来做什么，以及可以选择什么。自己动手制作并在家打印，支持英文、西班牙文和中文。",
+  vs_cta:"制作视觉支持", vs_why:"视觉支持是用图片或文字告诉孩子正在发生什么、接下来做什么或可以选择什么。它让一天更可预测，也给孩子多一种沟通方式。",
+  vs_guide:"指南 10 介绍如何用它们来教孩子",
+  gg1_t:"入门", gg1_d:"早期迹象、确诊后的最初几周，以及您会听到的词语。",
+  gg2_t:"沟通与视觉支持", gg2_d:"帮助孩子用语言、图片、手势或设备表达自己。",
+  gg3_t:"服务、学校与家庭", gg3_d:"与孩子的 ABA 团队和学校团队合作，把进步带进日常生活。",
+  g_count:"{n} 份指南"
+});
+var GUIDE_GROUPS = [
+  ["gg1", ["noticing-the-signs", "first-steps", "regional-center-call-script", "family-glossary"]],
+  ["gg2", ["few-or-no-words", "aac-starter-guide", "visual-schedule-kit"]],
+  ["gg3", ["questions-for-your-aba-team", "iep-meeting-prep", "carrying-progress-home"]]
+];
+var JOURNEY = [
+  ["j1", [["guide", "noticing-the-signs"], ["support"], ["guide", "family-glossary"]]],
+  ["j2", [["course", "I"], ["guide", "first-steps"], ["guide", "regional-center-call-script"]]],
+  ["j3", [["course", "II"], ["guide", "questions-for-your-aba-team"], ["guide", "iep-meeting-prep"]]],
+  ["j4", [["tool"], ["guide", "carrying-progress-home"], ["guide", "few-or-no-words"]]]
+];
+var jSel = 0;
+try{ var _j = +sessionStorage.getItem("ak-journey"); if (_j >= 0 && _j < JOURNEY.length) jSel = _j; }catch(e){}
+
+// Menu groups (Learn, About): open on click, or on hover with a mouse; Escape or a click elsewhere closes.
+var navGroups = document.querySelectorAll(".nav-group");
+function closeGroups(except){ navGroups.forEach(function(g){ if (g !== except){ g.classList.remove("open"); g.querySelector(".ng-btn").setAttribute("aria-expanded", "false"); } }); }
+function openGroup(g, open){ closeGroups(g); g.classList.toggle("open", open); g.querySelector(".ng-btn").setAttribute("aria-expanded", String(open)); }
+var hoverMenu = window.matchMedia("(hover: hover) and (min-width: 1041px)");
+navGroups.forEach(function(g){
+  var btn = g.querySelector(".ng-btn"), timer;
+  var hoverAt = 0;
+  btn.addEventListener("click", function(){ openGroup(g, Date.now() - hoverAt < 600 || !g.classList.contains("open")); });
+  g.addEventListener("mouseenter", function(){ if (!hoverMenu.matches) return; clearTimeout(timer); if (!g.classList.contains("open")) hoverAt = Date.now(); openGroup(g, true); });
+  g.addEventListener("mouseleave", function(){ if (!hoverMenu.matches) return; timer = setTimeout(function(){ openGroup(g, false); }, 180); });
+  g.addEventListener("focusout", function(e){ if (!g.contains(e.relatedTarget)) openGroup(g, false); });
+  g.addEventListener("keydown", function(e){ if (e.key === "Escape" && g.classList.contains("open")){ e.stopPropagation(); openGroup(g, false); btn.focus(); } });
+  g.querySelectorAll(".ng-panel a").forEach(function(a){ a.addEventListener("click", function(){ openGroup(g, false); }); });
+});
+document.addEventListener("click", function(e){ if (!e.target.closest(".nav-group")) closeGroups(); });
+
+// Open a guide's "look inside" preview from anywhere: go to the guide library, then open it.
+document.addEventListener("click", function(e){
+  var g = e.target.closest && e.target.closest("a[data-guide]"); if (!g) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+  e.preventDefault();
+  var u = urlFor("resources"); if (location.pathname + location.hash !== u){ history.pushState(null, "", u); hasNavigated = true; }
+  showPage("resources"); openPeek(g.dataset.guide);
+});
+
+function jStepHTML(st){
+  var k, h, d, href, attr = "", go = t("js_go");
+  if (st[0] === "guide"){ var key = "d_" + st[1].replace(/-/g, "_"); k = t("js_guide"); h = t(key + "_t"); d = t(key + "_d"); href = urlFor("resources"); attr = ' data-guide="' + st[1] + '"'; go = t("pk_open"); }
+  else if (st[0] === "course"){ k = t("nav_course") + " · " + t("js_pillar").replace("{n}", st[1]); h = t("p" + st[1] + "_n"); d = t("p" + st[1] + "_d"); href = urlFor("course"); attr = ' data-go="course"'; }
+  else if (st[0] === "support"){ k = t("nav_support"); h = t("bn_home_btn"); d = t("bn_home"); href = urlFor("support"); attr = ' data-go="support"'; }
+  else { k = t("js_tool"); h = t("nav_builder"); d = t("pb_promo_d"); href = urlFor("builder"); attr = ' data-go="builder"'; }
+  return '<a class="j-step" href="' + href + '"' + attr + '><span class="k">' + gsEsc(k) + '</span><h3>' + gsEsc(h) + '</h3><p>' + gsEsc(d) + '</p><span class="go">' + gsEsc(go) + '</span></a>';
+}
+function renderJourney(focus){
+  var tabs = document.getElementById("j-tabs"), panel = document.getElementById("j-panel"); if (!tabs) return;
+  tabs.innerHTML = JOURNEY.map(function(j, i){
+    return '<button type="button" role="tab" id="jt-' + i + '" aria-controls="j-panel" aria-selected="' + (i === jSel) + '" tabindex="' + (i === jSel ? 0 : -1) + '"><span class="jn" aria-hidden="true">' + (i + 1) + '</span>' + gsEsc(t(j[0] + "_t")) + '</button>';
+  }).join("");
+  panel.setAttribute("aria-labelledby", "jt-" + jSel);
+  var j = JOURNEY[jSel];
+  panel.innerHTML = '<p class="j-intro">' + gsEsc(t(j[0] + "_d")) + '</p><div class="j-steps">' + j[1].map(jStepHTML).join("") + '</div>';
+  if (focus) document.getElementById("jt-" + jSel).focus();
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("#j-tabs [role=tab]"); if (!b) return;
+  jSel = +b.id.slice(3); try{ sessionStorage.setItem("ak-journey", jSel); }catch(e2){} renderJourney(false);
+});
+document.addEventListener("keydown", function(e){
+  if (!e.target.closest || !e.target.closest("#j-tabs")) return;
+  var n = JOURNEY.length, i = jSel;
+  if (e.key === "ArrowRight" || e.key === "ArrowDown") i = (jSel + 1) % n; else if (e.key === "ArrowLeft" || e.key === "ArrowUp") i = (jSel + n - 1) % n;
+  else if (e.key === "Home") i = 0; else if (e.key === "End") i = n - 1; else return;
+  e.preventDefault(); jSel = i; renderJourney(true);
+});
+
+// Home: a first-then board that changes every few seconds, drawn with the same pictures as the Visual supports maker.
+var VS_PAIRS = [["teeth", "play"], ["shoes", "park"], ["eat", "tablet"], ["bath", "book"], ["dress", "school"]], vsI = 0, vsTimer = null;
+function vsCard(id){
+  var c = null; PB_CARDS.forEach(function(x){ if (x[0] === id) c = x; }); if (!c) return "";
+  var L = lang === "es" ? 3 : lang === "zh" ? 4 : 2;
+  return '<div class="pbc" style="background:' + PB_CAT[c[1]] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + PB_ICONS[c[0]] + '</svg><span>' + gsEsc(c[L]) + '</span></div>';
+}
+function renderVsDemo(){
+  var el = document.getElementById("vs-demo"); if (!el) return; var p = VS_PAIRS[vsI % VS_PAIRS.length];
+  el.innerHTML = '<div class="col"><b>' + gsEsc(t("pb_first")) + '</b>' + vsCard(p[0]) + '</div><span class="arrow">→</span><div class="col"><b>' + gsEsc(t("pb_then")) + '</b>' + vsCard(p[1]) + '</div>';
+}
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+function vsStart(){ if (vsTimer || reduceMotion.matches) return; vsTimer = setInterval(function(){ if (document.hidden || currentPage !== "home") return; vsI++; renderVsDemo(); }, 3200); }
+
+function renderHome(){
+  renderJourney(false); renderVsDemo(); vsStart();
+  document.querySelectorAll("a[data-guide]").forEach(function(a){ a.setAttribute("href", urlFor("resources")); });
+}
+
+// Scroll effects: sections rise in as they reach the screen, numbers count up, a thin bar shows how far down the page you are.
+(function(){
+  var els = document.querySelectorAll(".rv");
+  function countUp(root){
+    root.querySelectorAll("[data-count]").forEach(function(b){
+      var n = +b.dataset.count, t0 = null;
+      function step(ts){ if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 900); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }
+      b.textContent = "0"; requestAnimationFrame(step);
+    });
+  }
+  if (!("IntersectionObserver" in window) || reduceMotion.matches){ els.forEach(function(el){ el.classList.add("in"); }); }
+  else {
+    document.documentElement.classList.add("rv-on");
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); countUp(en.target); } }); }, {rootMargin:"0px 0px -6% 0px", threshold:0.06});
+    els.forEach(function(el){ io.observe(el); });
+  }
+  var bar = document.getElementById("read-progress"), head = document.getElementById("site-head"), ticking = false;
+  function onScroll(){ ticking = false; var max = document.documentElement.scrollHeight - innerHeight, y = scrollY;
+    bar.style.setProperty("--p", max > 0 ? Math.min(1, y / max).toFixed(4) : 0); head.classList.toggle("scrolled", y > 8); }
+  addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  addEventListener("resize", onScroll); onScroll();
+  // the infinity mark leans gently toward the pointer
+  var hero = document.querySelector(".hero"), mark = document.getElementById("hero-mark");
+  if (hero && mark && window.matchMedia("(hover: hover)").matches && !reduceMotion.matches){
+    hero.addEventListener("pointermove", function(e){ var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      mark.style.transform = "translate(" + (x * 18).toFixed(1) + "px," + (y * 14).toFixed(1) + "px) rotate(" + (x * 4).toFixed(2) + "deg)"; });
+    hero.addEventListener("pointerleave", function(){ mark.style.transform = ""; });
+  }
+})();
 
 // Usage counts: anonymous totals only (visits, page views, downloads, course milestones).
 // Live: each event adds 1 to a counter in Firestore stats/all and stats/YYYY-MM. Preview: counted in this browser.

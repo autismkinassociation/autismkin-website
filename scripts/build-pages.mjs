@@ -23,7 +23,7 @@ const PAGES = [
   { id: "resources", dir: "guides/",         title: "r_title",      desc: "r_lede" },
   { id: "support",   dir: "support/",        title: "bn_title",     desc: "bn_lede" },
   { id: "course",    dir: "course/",         title: "c_title",      desc: "c_lede" },
-  { id: "builder",   dir: "schedule-maker/", title: "pb_title",     desc: "pb_lede" },
+  { id: "builder",   dir: "visual-supports/",title: "pb_title",     desc: "pb_lede" },
   { id: "faq",       dir: "faq/",            title: "nav_faq",      desc: "meta_faq" },
   { id: "about",     dir: "about/",          title: "a_title",      desc: "meta_about" },
   { id: "donate",    dir: "donate/",         title: "dn_title",     desc: "dn_lede" },
