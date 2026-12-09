@@ -1,2 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://autismkin.com/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://autismkin.com/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-aac-starter-guide-en.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-aac-starter-guide-es.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-aac-starter-guide-zh.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-carrying-progress-home-en.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-carrying-progress-home-es.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-carrying-progress-home-zh.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-family-glossary-en.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-family-glossary-es.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-family-glossary-zh.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-few-or-no-words-en.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-few-or-no-words-es.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-few-or-no-words-zh.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-first-steps-en.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-first-steps-es.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-first-steps-zh.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-iep-meeting-prep-en.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-iep-meeting-prep-es.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-iep-meeting-prep-zh.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-noticing-the-signs-en.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-noticing-the-signs-es.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-noticing-the-signs-zh.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-questions-for-your-aba-team-en.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-questions-for-your-aba-team-es.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-questions-for-your-aba-team-zh.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-regional-center-call-script-en.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-regional-center-call-script-es.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-regional-center-call-script-zh.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-visual-schedule-kit-en.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-visual-schedule-kit-es.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://autismkin.com/pdfs/autismkin-visual-schedule-kit-zh.pdf</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>
