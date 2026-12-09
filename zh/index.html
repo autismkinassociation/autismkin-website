@@ -755,14 +755,7 @@ body.has-back .page{padding-top:1.75rem}
 @keyframes glint{0%{stroke-dashoffset:1; opacity:0} 4%{opacity:.75} 46%{opacity:.75} 50%{stroke-dashoffset:0; opacity:0} 100%{stroke-dashoffset:0; opacity:0}}
 html.is-dark .hero-mark .glint{stroke:#E2B45A} html.is-dark .hero-mark .glint.g2{stroke:#FFF6E0}
 
-/* at a glance */
-.stats .stg{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1rem}
-.stats .stg > div{background:var(--surface); border:1px solid var(--rule); border-radius:18px; padding:1.25rem 1.35rem; display:flex; flex-direction:column; gap:.2rem}
-.stats b{font-family:var(--display); font-size:clamp(2.6rem, 5vw, 3.4rem); line-height:1; color:var(--fg); font-variant-numeric:tabular-nums}
-.stats span{color:var(--muted); font-size:.98rem; line-height:1.4}
-@media (max-width:860px){ .stats .stg{grid-template-columns:1fr 1fr} }
 .home{gap:5rem}
-.home .hero + .stats{margin-top:-2rem}
 
 /* journey picker */
 .j-head{margin-bottom:1.6rem}
@@ -947,16 +940,6 @@ html.is-dark .hero-mark .glint{stroke:#E2B45A} html.is-dark .hero-mark .glint.g2
           <path class="glint" pathLength="1" d="M48 55 C36 33 0 31 0 55 C0 79 36 77 48 55"/>
           <path class="glint g2" pathLength="1" d="M48 55 C60 77 96 79 96 55 C96 31 60 33 48 55"/>
         </svg>
-      </div>
-    </section>
-
-    <section class="stats rv" aria-labelledby="st-h">
-      <h2 class="visually-hidden" id="st-h" data-t="st_label"></h2>
-      <div class="stg">
-        <div><b data-count="10">10</b><span data-t="st1"></span></div>
-        <div><b data-count="3">3</b><span data-t="st2"></span></div>
-        <div><b data-count="3">3</b><span data-t="st3"></span></div>
-        <div><b>$0</b><span data-t="st4"></span></div>
       </div>
     </section>
 
@@ -2211,7 +2194,6 @@ Object.assign(T.en, {
   ng_learn:"Learn", ng_about:"About", nm_about:"Our story",
   nd_course:"Three free, self-paced pillars", nd_resources:"10 printable guides in 3 languages", nd_builder:"Make picture schedules and cards to print",
   nd_about:"Who we are and why we started", nd_faq:"Answers to common questions", nd_contact:"Write to our team",
-  st_label:"At a glance", st1:"free printable guides", st2:"languages: English, Spanish and Mandarin", st3:"self-paced course pillars", st4:"cost to families in our first year",
   j_eyebrow:"Start here", j_title:"Where are you on the journey?", j_lede:"Pick what fits your family today, and we'll point you to the best places to begin.",
   j1_t:"I'm noticing signs", j1_d:"You've noticed differences in how your child talks, plays or connects, and want to know what to do next.",
   j2_t:"We just got a diagnosis", j2_d:"The first weeks bring a lot of new words, calls and choices. Start with the basics, one step at a time.",
@@ -2230,7 +2212,6 @@ Object.assign(T.es, {
   ng_learn:"Aprender", ng_about:"Nosotros", nm_about:"Nuestra historia",
   nd_course:"Tres pilares gratuitos, a su ritmo", nd_resources:"10 guías para imprimir en 3 idiomas", nd_builder:"Haga horarios y tarjetas con imágenes para imprimir",
   nd_about:"Quiénes somos y por qué empezamos", nd_faq:"Respuestas a preguntas comunes", nd_contact:"Escriba a nuestro equipo",
-  st_label:"En resumen", st1:"guías gratuitas para imprimir", st2:"idiomas: inglés, español y mandarín", st3:"pilares del curso, a su ritmo", st4:"de costo para las familias en nuestro primer año",
   j_eyebrow:"Empiece aquí", j_title:"¿En qué parte del camino está?", j_lede:"Elija lo que mejor describe a su familia hoy y le mostraremos por dónde empezar.",
   j1_t:"Estoy notando señales", j1_d:"Ha notado diferencias en cómo su hijo habla, juega o se relaciona, y quiere saber qué hacer.",
   j2_t:"Acabamos de recibir un diagnóstico", j2_d:"Las primeras semanas traen muchas palabras, llamadas y decisiones nuevas. Empiece por lo básico, paso a paso.",
@@ -2249,7 +2230,6 @@ Object.assign(T.zh, {
   ng_learn:"学习", ng_about:"关于", nm_about:"我们的故事",
   nd_course:"三个免费的自学单元", nd_resources:"10 份可打印指南，3 种语言", nd_builder:"制作可打印的图片时间表和图片卡",
   nd_about:"我们是谁，为何创立", nd_faq:"常见问题解答", nd_contact:"给我们的团队写信",
-  st_label:"概览", st1:"份免费可打印指南", st2:"种语言：英文、西班牙文和中文", st3:"个自学课程支柱", st4:"在我们的第一年，家庭无需支付任何费用",
   j_eyebrow:"从这里开始", j_title:"您现在处于哪个阶段？", j_lede:"选择最符合您家庭现状的一项，我们会告诉您从哪里开始。",
   j1_t:"我注意到一些迹象", j1_d:"您注意到孩子在说话、玩耍或与人互动方面有些不同，想知道下一步该怎么做。",
   j2_t:"孩子刚刚确诊", j2_d:"最初几周会遇到很多新词、电话和选择。从基础开始，一步一步来。",
