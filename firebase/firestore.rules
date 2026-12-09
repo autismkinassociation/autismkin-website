@@ -31,6 +31,18 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Questions families send from the Ask assistant. Anyone may send one (no account needed);
+    // only admins may read, update or delete them.
+    match /questions/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['q','email','lang','status','createdAt'])
+        && request.resource.data.q is string && request.resource.data.q.size() > 0 && request.resource.data.q.size() <= 1000
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.lang in ['en','es','zh']
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

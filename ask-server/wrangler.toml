@@ -1,0 +1,14 @@
+name = "ask-autismkin"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+BANK_URL = "https://autismkin.com/ask-bank.json"
+ALLOWED_ORIGIN = "https://autismkin.com"
+
+# 20 questions per minute per visitor
+[[unsafe.bindings]]
+name = "LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }
