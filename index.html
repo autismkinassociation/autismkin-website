@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>try{var _t=localStorage.getItem("ak-theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>if (location.protocol === "http:" && /(^|\.)autismkin\.com\.?$/.test(location.hostname)) location.replace("https://autismkin.com" + location.pathname + location.search + location.hash);</script>
@@ -100,6 +101,17 @@ p{margin:0}
 .ak-modal .row{display:flex; flex-wrap:wrap; gap:.6rem}
 .ak-modal .row .btn{flex:1 1 10rem; text-align:center}
 .head-tools{display:flex; align-items:center; gap:.75rem}
+.theme-btn{flex:none; width:2.5rem; height:2.5rem; border-radius:999px; border:1px solid var(--rule); background:transparent; color:var(--fg); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0}
+.theme-btn:hover{border-color:var(--accent)}
+.theme-btn svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round}
+.theme-btn .ti-moon{fill:currentColor; stroke:none}
+.theme-btn .ti-sun{display:none}
+html.is-dark .theme-btn .ti-sun{display:block} html.is-dark .theme-btn .ti-moon{display:none}
+.nav-theme{display:none}
+@media (max-width:640px){
+  .theme-btn{display:none}
+  .nav-theme{display:block; width:100%; text-align:left; font:inherit; font-size:1.1rem; color:var(--fg); background:transparent; border:0; border-top:1px solid var(--rule); padding:.8rem 0; cursor:pointer}
+}
 .lang{display:flex; border:1px solid var(--rule); border-radius:999px; padding:2px}
 .lang button{white-space:nowrap; font:inherit; font-size:.85rem; border:0; background:transparent; color:var(--muted); padding:.3rem .65rem; border-radius:999px; cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--fg); color:var(--bg)}
@@ -524,6 +536,17 @@ input:focus, select:focus, textarea:focus{outline:none; border-color:var(--accen
 .atable thead th{font-size:.85rem; color:var(--muted); font-weight:600}
 .atable tfoot th,.atable tfoot td{border-bottom:0; font-weight:700}
 .agrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:0 2.5rem}
+.kpis.k6{grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr))}
+.asec h3.mt{margin-top:1.2rem}
+.qlist{list-style:none; padding:0; margin:1rem 0 0; display:flex; flex-direction:column; gap:.8rem}
+.qrow{background:var(--surface); border:1px solid var(--rule); border-left:4px solid var(--accent); border-radius:12px; padding:.9rem 1.1rem}
+.qrow.done{border-left-color:var(--rule); opacity:.75}
+.qmeta{font-size:.85rem; color:var(--muted)}
+.qtag{display:inline-block; font-weight:700; font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; background:var(--panel); color:var(--fg); border-radius:999px; padding:.1rem .55rem}
+.qtext{margin:.45rem 0 .6rem; font-size:1.05rem}
+.qacts{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.btn.sm{min-height:36px; padding:.3rem .9rem; font-size:.9rem}
+.btn.danger{color:#b3261e; border-color:#e8b4b0}
 .alist{list-style:none; padding:0; margin:.6rem 0 0; display:flex; flex-direction:column; gap:.35rem}
 .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
 @media (max-width:560px){ .frow{grid-template-columns:minmax(0,1fr) 4.5rem; } .frow .fb{grid-column:1 / -1; grid-row:2} .admin-actions .btn{flex:1 1 auto} }
@@ -595,6 +618,7 @@ body.has-back .page{padding-top:1.75rem}
         <a href="#donate" data-nav="donate" class="donate-link" data-t="nav_donate">Donate</a>
         <a href="#learn" data-nav="learn" id="acct-link" class="acct-link">Sign in</a>
         <a href="#admin" data-nav="admin" id="admin-link" class="admin-link" style="display:none">Admin</a>
+        <button type="button" class="nav-theme theme-toggle" id="nav-theme"></button>
       </nav>
       <div class="head-tools">
         <div class="lang" role="group" aria-label="Language">
@@ -602,6 +626,7 @@ body.has-back .page{padding-top:1.75rem}
           <button type="button" data-lang="es" aria-pressed="false" aria-label="Español" lang="es">ES</button>
           <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文" lang="zh">中文</button>
         </div>
+        <button type="button" class="theme-btn theme-toggle" id="theme-btn" aria-pressed="false"><svg class="ti-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ti-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
         <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-t="menu">Menu</button>
       </div>
     </div>
@@ -936,6 +961,7 @@ en:{
  gs_label:"Search the guides", gs_ph:"Search guides, like \"AAC device\" or \"IEP\"", gs_clear:"Clear", gs_def:"Quick definition", gs_inside:"Inside the guides", gs_page:"page {n}", gs_more:"Show {n} more", gs_none:"No guides match \"{q}\" yet. Try a simpler word like \"school\" or \"speech\", or email info@autismkin.com and tell us what you're looking for.",
  pk_open:"Look inside", pk_zoom:"Tap to enlarge", pk_close:"Close", pk_inside:"What's inside", pk_quick:"Quick start", pk_sample:"Sample page", pk_count:"{n} pages, free to download and print.", pk_get:"Download",
  ask_fab:"Ask Kin", ask_title:"Kin", ask_ai:"Kin is an AI assistant, not a person. It only shows answers our team wrote and reviewed from our guides. It is not medical or legal advice.", ask_ph:"Type your question", ask_send:"Ask", ask_foot:"In an emergency, call 911. In a mental health crisis, call or text 988. Please don't include names or other private details.", ask_hello:"Hi, I'm Kin, Autism Kin's AI assistant. Ask me anything about communication, early signs, regional centers, ABA, school and IEPs, or routines at home. I'll find the answer from our guides.", ask_s1:"My child doesn't talk yet. Where do I start?", ask_s2:"How do I get an AAC device?", ask_s3:"What are my rights at an IEP meeting?", ask_wait:"Looking through our guides…", ask_src:"Guide {g}, page {p}", ask_related:"Related questions", ask_helpful:"Did this help?", ask_yes:"Yes", ask_no:"No", ask_thanks:"Thank you for telling us.", ask_none:"I couldn't find a reviewed answer for that in our guides yet.", ask_team_lede:"Send your question to our team. A person will review it, and we may add the answer for every family.", ask_team_q:"Your question (no names or private details, please)", ask_team_e:"Email, if you'd like a reply (optional)", ask_team_ok:"I understand Autism Kin will store my question, and my email if I gave one, to answer it. We don't sell or share it.", ask_team_send:"Send to our team", ask_team_done:"Thank you. Your question was sent to our team.", ask_team_fail:"Sorry, that didn't send. Please email info@autismkin.com.", ask_crisis:"If someone is in danger right now, call <a href=\"tel:911\">911</a>. For a mental health crisis, call or text <a href=\"tel:988\">988</a> (Suicide and Crisis Lifeline), 24/7.", ask_prev:"Preview: answer awaiting approval",
+ theme_to_dark:"Switch to dark mode", theme_to_light:"Switch to light mode",
  nav_donate:"Donate", dn_title:"Help a family take the next step.", dn_lede:"Your gift helps families of children with autism get free caregiver training and guides in English, Spanish and Mandarin, from diagnosis through the years after services end.", dn_btn:"Donate", dn_monthly:"Give once or monthly. It takes about a minute.", dn_where:"Where your gift goes", dn_a1:"Prints a set of guides for a family", dn_a2:"Helps a parent join a free workshop", dn_a3:"Adds a visual timer and first-then board to a care package", dn_a4:"Sends a full care package to a family", dn_note:"Donations are processed by Zeffy, a free platform for nonprofits, so all of your gift reaches Autism Kin. At checkout, Zeffy may suggest an optional tip to support its platform; you can change it to $0. Autism Kin Association is a California nonprofit, and our 501(c)(3) application is pending with the IRS. Questions? Email info@autismkin.com.",
  legal:"Autism Kin Association is a California nonprofit public benefit corporation based in Los Angeles. We have not yet received federal tax-exempt status."
 },
@@ -1011,6 +1037,7 @@ es:{
  gs_label:"Buscar en las guías", gs_ph:"Busque en las guías, como \"dispositivo\" o \"IEP\"", gs_clear:"Borrar", gs_def:"Definición rápida", gs_inside:"Dentro de las guías", gs_page:"página {n}", gs_more:"Mostrar {n} más", gs_none:"Todavía no hay guías que coincidan con \"{q}\". Pruebe una palabra más sencilla, como \"escuela\" o \"habla\", o escriba a info@autismkin.com para decirnos qué busca.",
  pk_open:"Ver por dentro", pk_zoom:"Toque para ampliar", pk_close:"Cerrar", pk_inside:"Qué incluye", pk_quick:"Inicio rápido", pk_sample:"Página de muestra", pk_count:"{n} páginas, gratis para descargar e imprimir.", pk_get:"Descargar",
  ask_fab:"Pregunte a Kin", ask_title:"Kin", ask_ai:"Kin es un asistente de IA, no una persona. Solo muestra respuestas que nuestro equipo escribió y revisó a partir de nuestras guías. No es consejo médico ni legal.", ask_ph:"Escriba su pregunta", ask_send:"Preguntar", ask_foot:"En una emergencia, llame al 911. En una crisis de salud mental, llame o envíe un mensaje de texto al 988. No incluya nombres ni otros datos privados.", ask_hello:"¡Hola! Soy Kin, el asistente de IA de Autism Kin. Pregúnteme sobre comunicación, primeras señales, centros regionales, ABA, escuela e IEP, o rutinas en casa. Buscaré la respuesta en nuestras guías.", ask_s1:"Mi hijo todavía no habla. ¿Por dónde empiezo?", ask_s2:"¿Cómo consigo un dispositivo de CAA?", ask_s3:"¿Cuáles son mis derechos en una reunión del IEP?", ask_wait:"Buscando en nuestras guías…", ask_src:"Guía {g}, página {p}", ask_related:"Preguntas relacionadas", ask_helpful:"¿Le ayudó?", ask_yes:"Sí", ask_no:"No", ask_thanks:"Gracias por decírnoslo.", ask_none:"Todavía no encontré una respuesta revisada para eso en nuestras guías.", ask_team_lede:"Envíe su pregunta a nuestro equipo. Una persona la revisará, y es posible que agreguemos la respuesta para todas las familias.", ask_team_q:"Su pregunta (sin nombres ni datos privados, por favor)", ask_team_e:"Correo electrónico, si desea respuesta (opcional)", ask_team_ok:"Entiendo que Autism Kin guardará mi pregunta, y mi correo si lo di, para responderla. No la vendemos ni la compartimos.", ask_team_send:"Enviar a nuestro equipo", ask_team_done:"Gracias. Su pregunta se envió a nuestro equipo.", ask_team_fail:"Lo sentimos, no se envió. Escriba a info@autismkin.com.", ask_crisis:"Si alguien está en peligro ahora, llame al <a href=\"tel:911\">911</a>. Para una crisis de salud mental, llame o envíe un mensaje de texto al <a href=\"tel:988\">988</a> (Línea de Prevención del Suicidio y Crisis), las 24 horas; hay atención en español.", ask_prev:"Vista previa: respuesta pendiente de aprobación",
+ theme_to_dark:"Cambiar a modo oscuro", theme_to_light:"Cambiar a modo claro",
  nav_donate:"Donar", dn_title:"Ayude a una familia a dar el siguiente paso.", dn_lede:"Su donación ayuda a familias de niños con autismo a recibir capacitación gratuita para cuidadores y guías en inglés, español y mandarín, desde el diagnóstico hasta los años después de que terminan los servicios.", dn_btn:"Donar", dn_monthly:"Done una vez o cada mes. Toma alrededor de un minuto.", dn_where:"A dónde va su donación", dn_a1:"Imprime un juego de guías para una familia", dn_a2:"Ayuda a un padre o madre a asistir a un taller gratuito", dn_a3:"Agrega un temporizador visual y un tablero primero-después a un paquete", dn_a4:"Envía un paquete completo a una familia", dn_note:"Las donaciones se procesan a través de Zeffy, una plataforma gratuita para organizaciones sin fines de lucro, así que toda su donación llega a Autism Kin. Al pagar, Zeffy puede sugerir una propina opcional para su plataforma; puede cambiarla a $0. Autism Kin Association es una organización sin fines de lucro de California, y nuestra solicitud 501(c)(3) está pendiente ante el IRS. ¿Preguntas? Escriba a info@autismkin.com.",
  legal:"Autism Kin Association es una corporación sin fines de lucro de beneficio público de California con sede en Los Ángeles. Aún no hemos recibido la exención de impuestos federales."
 },
@@ -1086,6 +1113,7 @@ zh:{
  gs_label:"搜索指南", gs_ph:"搜索指南，例如“沟通板”或“IEP”", gs_clear:"清除", gs_def:"快速释义", gs_inside:"指南内容", gs_page:"第 {n} 页", gs_more:"再显示 {n} 条", gs_none:"暂时没有与“{q}”相符的指南。请试试更简单的词，比如“学校”或“说话”，或发邮件至 info@autismkin.com 告诉我们您在找什么。",
  pk_open:"翻看内容", pk_zoom:"点击放大", pk_close:"关闭", pk_inside:"内容包括", pk_quick:"快速入门", pk_sample:"示例页面", pk_count:"共 {n} 页，可免费下载和打印。", pk_get:"下载",
  ask_fab:"问问 Kin", ask_title:"Kin", ask_ai:"Kin 是 AI 助手，不是真人。它只显示我们团队根据指南撰写并审核过的答案，不是医疗或法律建议。", ask_ph:"输入您的问题", ask_send:"提问", ask_foot:"紧急情况请拨打 911。心理健康危机请拨打或发短信至 988。请不要填写姓名或其他私人信息。", ask_hello:"您好！我是 Kin，Autism Kin 的 AI 助手。您可以问我关于沟通、早期迹象、区域中心、ABA、学校与 IEP 或居家日常的问题。我会从我们的指南中找答案。", ask_s1:"孩子还不会说话，我该从哪里开始？", ask_s2:"如何获得 AAC 设备？", ask_s3:"我在 IEP 会议上有哪些权利？", ask_wait:"正在查找我们的指南…", ask_src:"指南 {g}，第 {p} 页", ask_related:"相关问题", ask_helpful:"这对您有帮助吗？", ask_yes:"有", ask_no:"没有", ask_thanks:"谢谢您的反馈。", ask_none:"我们的指南中暂时没有找到这个问题的审核答案。", ask_team_lede:"把您的问题发给我们的团队。会有专人审核，我们也可能把答案加入给所有家庭。", ask_team_q:"您的问题（请勿填写姓名或私人信息）", ask_team_e:"电子邮箱，如希望回复（选填）", ask_team_ok:"我明白 Autism Kin 会保存我的问题（以及我留下的邮箱）以便回复。我们不会出售或分享。", ask_team_send:"发送给我们的团队", ask_team_done:"谢谢。您的问题已发送给我们的团队。", ask_team_fail:"抱歉，发送失败。请发邮件至 info@autismkin.com。", ask_crisis:"如果有人现在有危险，请拨打 <a href=\"tel:911\">911</a>。心理健康危机请拨打或发短信至 <a href=\"tel:988\">988</a>（自杀与危机生命热线），全天 24 小时，可提供中文翻译服务。", ask_prev:"预览：答案待批准",
+ theme_to_dark:"切换到深色模式", theme_to_light:"切换到浅色模式",
  nav_donate:"捐款", dn_title:"帮助一个家庭迈出下一步。", dn_lede:"您的捐款帮助自闭症儿童的家庭获得免费的家长培训和英文、西班牙文、中文指南，从确诊开始，一直陪伴到服务结束之后。", dn_btn:"捐款", dn_monthly:"可以一次性捐款，也可以每月捐款，大约只需一分钟。", dn_where:"您的捐款用在哪里", dn_a1:"为一个家庭印制一套指南", dn_a2:"帮助一位家长参加免费讲座", dn_a3:"为关爱礼包添加视觉计时器和“先-后”板", dn_a4:"为一个家庭送出一份完整的关爱礼包", dn_note:"捐款由非营利组织免费平台 Zeffy 处理，您的捐款将全部用于 Autism Kin。结账时，Zeffy 可能会建议您向其平台支付一笔自愿小费，您可以将其改为 $0。Autism Kin Association 是一家加州非营利组织，我们的 501(c)(3) 申请正在美国国税局审核中。如有疑问，请发邮件至 info@autismkin.com。",
  legal:"Autism Kin Association 是一家总部位于洛杉矶的加州公益非营利法人。我们尚未获得联邦免税资格。"
 }};
@@ -1102,7 +1130,7 @@ en:{title:"Privacy policy", updated:"Last updated December 9, 2026",
    "When you send a message: your name, email address and what you write.",
    "If you sign up for our newsletter: your first name and email address, plus whether you open our emails and click their links, so we know what is helpful. You confirm your sign-up by email before you receive anything.",
    "If you request a care package: your mailing address and your child's age range, so we can send age-appropriate items. We delete your address after the package is delivered.",
-   "When you visit: like most websites, our hosting provider records basic technical information such as your IP address, browser type and the pages you request, to keep the site secure and working. We also save your language choice and sign-in session on your device so the site remembers them. We also keep simple running totals, such as how many times each page is viewed and each guide is downloaded, that do not identify you."]],
+   "When you visit: like most websites, our hosting provider records basic technical information such as your IP address, browser type and the pages you request, to keep the site secure and working. We also save your language choice, light or dark display choice, and sign-in session on your device so the site remembers them. We also keep simple running totals, such as how many times each page is viewed and each guide is downloaded, that do not identify you."]],
  ["What we do not collect",["We do not ask for your child's name, diagnosis or health information. Please do not include it in messages. We do not use advertising cookies, we do not track you across other websites, and we never sell or rent your information."]],
  ["Kin, our AI assistant", ["Kin is our AI assistant. Every answer it shows was written and approved by our team from our guides. The AI only chooses which approved answer fits your question; it does not write answers.", "When you type a question, it is sent through Cloudflare (our server provider) to Anthropic, the company that makes the Claude AI model, only to find the matching answer. We do not save these questions or link them to you. Anthropic does not use questions sent this way to train its models, and deletes them within 30 days, unless it must keep them longer to enforce its usage policy or comply with the law.", "If you choose to send your question to our team, we store your question, your language and, if you give it, your email address, so we can reply and improve our answers. We delete these within 12 months, or sooner if you ask.", "We also keep running totals, such as how often the assistant finds an answer and how many people found an answer helpful, that do not identify you. Please don't include names, your child's diagnosis or other private details in your questions."]],
  ["How we use it",["To create your account and save your progress; to reply to your messages; to send emails about your account, such as password resets; and to improve the course using combined statistics that do not identify you. We will only send other emails, such as news, if you choose to receive them."]],
@@ -1121,7 +1149,7 @@ es:{title:"Política de privacidad", updated:"Última actualización: 9 de dicie
    "Cuando nos envía un mensaje: su nombre, su correo y lo que escribe.",
    "Si se suscribe a nuestro boletín: su nombre y su correo, y si abre nuestros correos y hace clic en sus enlaces, para saber qué le resulta útil. Usted confirma su suscripción por correo antes de recibir cualquier mensaje.",
    "Si solicita un paquete para familias: su dirección postal y el rango de edad de su hijo, para enviar artículos adecuados para su edad. Eliminamos su dirección después de entregar el paquete.",
-   "Cuando visita el sitio: como la mayoría de los sitios web, nuestro proveedor de alojamiento registra información técnica básica, como su dirección IP, el tipo de navegador y las páginas que solicita, para mantener el sitio seguro y funcionando. También guardamos su idioma y su sesión en su dispositivo para que el sitio los recuerde. También llevamos totales sencillos, como cuántas veces se visita cada página y se descarga cada guía, que no lo identifican."]],
+   "Cuando visita el sitio: como la mayoría de los sitios web, nuestro proveedor de alojamiento registra información técnica básica, como su dirección IP, el tipo de navegador y las páginas que solicita, para mantener el sitio seguro y funcionando. También guardamos su idioma, su elección de modo claro u oscuro y su sesión en su dispositivo para que el sitio los recuerde. También llevamos totales sencillos, como cuántas veces se visita cada página y se descarga cada guía, que no lo identifican."]],
  ["Qué no recopilamos",["No pedimos el nombre, el diagnóstico ni información de salud de su hijo. Por favor, no los incluya en sus mensajes. No usamos cookies publicitarias, no le rastreamos en otros sitios web y nunca vendemos ni alquilamos su información."]],
  ["Kin, nuestro asistente de IA", ["Kin es nuestro asistente de IA. Cada respuesta que muestra la escribió y aprobó nuestro equipo a partir de nuestras guías. La IA solo elige qué respuesta aprobada corresponde a su pregunta; no escribe respuestas.", "Cuando escribe una pregunta, se envía a través de Cloudflare (nuestro proveedor de servidores) a Anthropic, la empresa que crea el modelo de IA Claude, solo para encontrar la respuesta que corresponde. No guardamos estas preguntas ni las vinculamos con usted. Anthropic no usa las preguntas enviadas de esta forma para entrenar sus modelos, y las elimina en un plazo de 30 días, salvo que deba conservarlas más tiempo para hacer cumplir su política de uso o cumplir la ley.", "Si decide enviar su pregunta a nuestro equipo, guardamos su pregunta, su idioma y, si nos lo da, su correo electrónico, para poder responderle y mejorar nuestras respuestas. Los eliminamos en un plazo de 12 meses, o antes si nos lo pide.", "También llevamos totales que no le identifican, como cuántas veces el asistente encuentra una respuesta y cuántas personas la encontraron útil. Por favor, no incluya nombres, el diagnóstico de su hijo ni otros datos privados en sus preguntas."]],
  ["Cómo la usamos",["Para crear su cuenta y guardar su progreso; para responder a sus mensajes; para enviarle correos sobre su cuenta, como el restablecimiento de contraseña; y para mejorar el curso con estadísticas combinadas que no lo identifican. Solo le enviaremos otros correos, como noticias, si usted decide recibirlos."]],
@@ -1140,7 +1168,7 @@ zh:{title:"隐私政策", updated:"最后更新：2026年12月9日",
    "发送留言时：您的姓名、电子邮箱以及留言内容。",
    "订阅我们的电子通讯时：您的名字和电子邮箱，以及您是否打开我们的邮件和点击其中的链接，以便我们了解哪些内容对您有帮助。在收到任何邮件之前，您需要通过邮件确认订阅。",
    "申请关爱礼包时：您的邮寄地址和孩子的年龄段，以便我们寄送适龄物品。礼包送达后，我们会删除您的地址。",
-   "访问网站时：与大多数网站一样，我们的托管服务商会记录基本的技术信息，例如IP地址、浏览器类型和您访问的页面，以保障网站安全和正常运行。我们还会在您的设备上保存您选择的语言和登录状态，以便网站记住这些设置。我们还会记录简单的累计数字，例如每个页面的浏览次数和每份指南的下载次数，这些数字无法识别您的身份。"]],
+   "访问网站时：与大多数网站一样，我们的托管服务商会记录基本的技术信息，例如IP地址、浏览器类型和您访问的页面，以保障网站安全和正常运行。我们还会在您的设备上保存您选择的语言、浅色或深色显示模式以及登录状态，以便网站记住这些设置。我们还会记录简单的累计数字，例如每个页面的浏览次数和每份指南的下载次数，这些数字无法识别您的身份。"]],
  ["我们不收集的信息",["我们不会询问您孩子的姓名、诊断或健康信息，请不要在留言中填写。我们不使用广告Cookie，不会在其他网站上追踪您，也绝不出售或出租您的信息。"]],
  ["我们的 AI 助手 Kin", ["Kin 是我们的 AI 助手。它显示的每个答案都由我们团队根据指南撰写并审核批准。AI 只负责选出最符合您问题的已批准答案，不会自行撰写答案。", "您输入的问题会通过 Cloudflare（我们的服务器服务商）发送给开发 Claude AI 模型的 Anthropic 公司，仅用于找出相符的答案。我们不会保存这些问题，也不会把它们与您关联。Anthropic 不会用以这种方式发送的问题训练其模型，并会在 30 天内删除，除非为执行其使用政策或遵守法律而需要保存更久。", "如果您选择把问题发送给我们的团队，我们会保存您的问题、语言，以及您提供的电子邮箱，以便回复您并改进答案。我们会在 12 个月内删除这些信息；如您要求，也可提前删除。", "我们还会记录无法识别您身份的累计数字，例如助手找到答案的次数，以及有多少人觉得答案有帮助。请不要在问题中填写姓名、孩子的诊断或其他私人信息。"]],
  ["我们如何使用信息",["用于创建您的账户并保存学习进度；回复您的留言；发送与账户有关的邮件，例如重置密码；以及利用无法识别个人身份的汇总统计来改进课程。只有在您选择接收时，我们才会发送其他邮件，例如新闻动态。"]],
@@ -1546,6 +1574,18 @@ document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !doc
   if (e.target.id === "ask-q" && e.key === "Enter" && !e.shiftKey){ e.preventDefault(); document.getElementById("ask-f").requestSubmit(); } });
 document.addEventListener("submit", function(e){ if (e.target.id === "ask-f"){ e.preventDefault(); var i = document.getElementById("ask-q"); askSend(i.value); i.value = ""; } });
 
+/* Light / dark mode: follows the device until the visitor picks one, then remembers it on this device. */
+var themeMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+function themeIsDark(){ var a = document.documentElement.getAttribute("data-theme"); return a ? a === "dark" : !!(themeMQ && themeMQ.matches); }
+function themeSync(){ var dark = themeIsDark(), b = document.getElementById("theme-btn");
+  document.documentElement.classList.toggle("is-dark", dark);
+  var nb = document.getElementById("nav-theme"); if (nb) nb.textContent = t(dark ? "theme_to_light" : "theme_to_dark");
+  if (b){ b.setAttribute("aria-pressed", String(dark)); b.setAttribute("aria-label", t(dark ? "theme_to_light" : "theme_to_dark")); b.title = t(dark ? "theme_to_light" : "theme_to_dark"); } }
+document.addEventListener("click", function(e){ if (e.target.closest && e.target.closest(".theme-toggle")){
+  var next = themeIsDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next);
+  try{ localStorage.setItem("ak-theme", next); }catch(err){} themeSync(); if (window.Track) Track.hit("theme_" + next); } });
+if (themeMQ && themeMQ.addEventListener) themeMQ.addEventListener("change", themeSync);
+
 function applyLang(l){
   lang = T[l] ? l : "en";
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
@@ -1555,6 +1595,7 @@ function applyLang(l){
   renderPolicy();
   renderBenefits();
   renderGuideSearch();
+  themeSync();
   var pkd = document.getElementById("peek"); if (pkd && pkd.open) openPeek(pkd.dataset.slug);
   document.getElementById("pk-x").setAttribute("aria-label", t("pk_close"));
   var ax = document.getElementById("ask-x"); if (ax){ ax.setAttribute("aria-label", t("pk_close")); document.getElementById("ask-q").placeholder = t("ask_ph"); }
@@ -2415,12 +2456,17 @@ function sampleData(){
     ALL_LESSONS.slice(0, n).forEach(function(id){ done[id] = 1; });
     var passed = n === 9 && r(100) < 85;
     users.push({lang:["en","en","en","es","es","zh"][r(6)], done:done, quiz:passed ? {passed:true} : null, certName:passed && r(100) < 75 ? "x" : null, careInterest:passed && r(100) < 60}); }
-  return {stats:stats, users:users};
+  ["ask_open","ask_match","ask_nomatch","ask_sent","ask_crisis"].forEach(function(k, i){ stats.all[k] = [640, 512, 96, 31, 2][i]; });
+  stats.all.ask_good_1 = 58; stats.all.ask_good_39 = 41; stats.all.ask_good_106 = 37; stats.all.ask_bad_39 = 6; stats.all.ask_bad_125 = 4;
+  var now = Date.now(), qs = [["Can my child get speech therapy over video calls?", "maria.example@example.com", "en", "new", 2],
+    ["¿El centro regional paga clases de natación?", "", "es", "new", 5], ["孩子挑食，只吃三种食物，怎么办？", "li.example@example.com", "zh", "answered", 26],
+    ["How do I find an ABA provider that takes our plan?", "", "en", "answered", 50]];
+  return {stats:stats, users:users, questions:qs.map(function(x, i){ return {id:"s" + i, q:x[0], email:x[1], lang:x[2], status:x[3], at:new Date(now - x[4] * 3600e3)}; })};
 }
 
 function previewData(){
   var stats = Track.local(), accts = {}; try{ accts = JSON.parse(localStorage.getItem("ak-accounts") || "{}"); }catch(e){}
-  return Promise.resolve({stats:stats, users:Object.keys(accts).map(function(k){ return accts[k].profile; })});
+  return Promise.resolve({stats:stats, users:Object.keys(accts).map(function(k){ return accts[k].profile; }), questions:[]});
 }
 function liveData(){
   var db = Store.db(), months = monthKeys(6);
@@ -2428,7 +2474,10 @@ function liveData(){
   return Promise.all([db.collection("stats").doc("all").collection("c").get()].concat(months.map(function(m){ return db.collection("stats").doc(m).collection("c").get(); })).concat([db.collection("users").get()]))
     .then(function(res){ var stats = {all:counters(res[0])};
       months.forEach(function(m, i){ stats[m] = counters(res[i + 1]); });
-      return {stats:stats, users:res[res.length - 1].docs.map(function(d){ return d.data(); })}; });
+      var out = {stats:stats, users:res[res.length - 1].docs.map(function(d){ return d.data(); }), questions:[]};
+      return db.collection("questions").orderBy("createdAt", "desc").limit(200).get().then(function(qs){
+        out.questions = qs.docs.map(function(d){ var x = d.data(); return {id:d.id, q:x.q, email:x.email || "", lang:x.lang, status:x.status || "new", at:x.createdAt && x.createdAt.toDate ? x.createdAt.toDate() : null}; });
+        return out; }, function(){ out.questionsError = true; return out; }); });
 }
 
 function renderAdmin(){
@@ -2441,6 +2490,7 @@ function renderAdmin(){
       '<div class="admin-actions"><button class="btn" type="button" id="ad-verify">Send confirmation email</button><button class="btn line" type="button" id="ad-recheck">I have confirmed it</button></div><p class="notice" role="status" id="ad-note" hidden></p>'; return; }
   adminRoot.innerHTML = '<h1 tabindex="-1">Admin</h1><p class="muted">Loading…</p>';
   var get = adminSample ? Promise.resolve(sampleData()) : (live ? liveData() : previewData());
+  get = Promise.all([get, askLoad().catch(function(){ return null; })]).then(function(r){ return r[0]; });
   get.then(function(d){ adminData = d; drawAdmin(d, live); }, function(e){
     adminRoot.innerHTML = '<h1 tabindex="-1">Admin</h1><p class="error" role="alert">Could not load the numbers' + (e && e.code === "permission-denied" ? ': this account does not have admin access.' : '. Check your connection and try again.') + '</p>'; });
 }
@@ -2490,7 +2540,7 @@ function drawAdmin(d, live){
   var langs = {en:0, es:0, zh:0}; users.forEach(function(p){ if (p && langs[p.lang] !== undefined) langs[p.lang]++; });
   var langList = [["English","en"],["Español","es"],["中文","zh"]].map(function(l){ var v = langs[l[1]]; return '<li class="frow"><span class="fl">' + l[0] + '</span><span class="fb" aria-hidden="true"><span style="width:' + Math.round(v / max * 100) + '%"></span></span><span class="fn">' + num(v) + ' <small>' + Math.round(v / max * 100) + '%</small></span></li>'; }).join("");
 
-  adminRoot.innerHTML = '<div class="admin-head"><div><h1 tabindex="-1">Admin</h1><p class="muted">Combined numbers only. No names, emails or addresses are shown.</p></div>' +
+  adminRoot.innerHTML = '<div class="admin-head"><div><h1 tabindex="-1">Admin</h1><p class="muted">Combined numbers only. The only emails shown are ones families chose to give in Questions from families.</p></div>' +
     '<div class="admin-actions">' + (adminSample ? '<button class="btn line" type="button" id="ad-real">Show real numbers</button>' : '<button class="btn line" type="button" id="ad-sample">Show example numbers</button>') +
     '<button class="btn line" type="button" id="ad-refresh">Refresh</button><button class="btn" type="button" id="ad-csv">Download report (CSV)</button></div></div>' + note +
     '<div class="kpis">' + kpis + '</div>' +
@@ -2499,7 +2549,35 @@ function drawAdmin(d, live){
     '<section class="asec"><h2>By month</h2>' + monthly + '</section>' +
     '<div class="agrid"><section class="asec"><h2>Page views</h2><ol class="funnel">' + pageList + '</ol></section>' +
     '<section class="asec"><h2>Course language</h2><ol class="funnel">' + langList + '</ol><h2 class="mt">Family care packages</h2><ul class="alist"><li><b>' + num(careI) + '</b> asked to be notified</li><li><b>' + num(careR) + '</b> requested a package</li></ul></section></div>' +
+    kinSection(d, live) +
     '<p class="small-note">Visits are counted once per browser session. Downloads are counted when a guide link is clicked. Totals include all time; monthly figures cover the last six months.</p>';
+}
+
+function alertNote(m){ var n = document.createElement("p"); n.className = "error"; n.setAttribute("role", "alert"); n.textContent = m; var s = document.getElementById("ad-questions"); if (s) s.appendChild(n); }
+function kinSection(d, live){
+  var A = d.stats.all || {}, sum = function(pre){ return Object.keys(A).filter(function(k){ return k.indexOf(pre) === 0; }).reduce(function(a, k){ return a + A[k]; }, 0); };
+  var good = sum("ask_good_"), bad = sum("ask_bad_"), asked = (A.ask_match || 0) + (A.ask_nomatch || 0);
+  var k = [["Times Kin was opened", A.ask_open], ["Questions asked", asked], ["Answered from the bank", A.ask_match], ["No answer found", A.ask_nomatch], ["Sent to the team", A.ask_sent], ["Crisis message shown", A.ask_crisis]]
+    .map(function(x){ return '<div class="kpi"><span class="kv">' + num(x[1]) + '</span><span class="kl">' + x[0] + '</span></div>'; }).join("");
+  var helpful = good + bad ? Math.round(good / (good + bad) * 100) + "% said yes (" + num(good) + " yes, " + num(bad) + " no)" : "No answers rated yet";
+  var byId = {}; Object.keys(A).forEach(function(key){ var m = key.match(/^ask_(good|bad)_(\d+)$/); if (m){ byId[m[2]] = byId[m[2]] || {g:0, b:0}; byId[m[2]][m[1] === "good" ? "g" : "b"] += A[key]; } });
+  var bank = (typeof askBank !== "undefined" && askBank) ? askBank : null;
+  var low = Object.keys(byId).filter(function(id){ return byId[id].b > 0; }).sort(function(a, b){ return byId[b].b - byId[a].b; }).slice(0, 5)
+    .map(function(id){ var it = bank && askItem(+id); return '<li><b>#' + id + '</b> ' + esc(it ? it.q.en : "") + ' <span class="muted">(' + byId[id].b + ' no, ' + byId[id].g + ' yes)</span></li>'; }).join("");
+  var qs = d.questions || [], open = qs.filter(function(q){ return q.status !== "answered"; }).length;
+  var langName = {en:"English", es:"Español", zh:"中文"};
+  var rows = qs.map(function(q){
+    var when = q.at ? q.at.toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"}) + " " + q.at.toLocaleTimeString("en-US", {hour:"numeric", minute:"2-digit"}) : "";
+    var reply = q.email ? '<a class="btn line sm" href="mailto:' + encodeURIComponent(q.email).replace(/%40/g, "@") + '?subject=' + encodeURIComponent("Your question to Autism Kin") + '">Reply by email</a>' : '<span class="muted">No email given</span>';
+    return '<li class="qrow' + (q.status === "answered" ? " done" : "") + '" data-qid="' + esc(q.id) + '"><div class="qmeta"><span class="qtag">' + (q.status === "answered" ? "Answered" : "New") + '</span> ' + esc(when) + ' · ' + (langName[q.lang] || esc(q.lang || "")) + (q.email ? ' · ' + esc(q.email) : "") + '</div>' +
+      '<p class="qtext" lang="' + esc(q.lang || "en") + '">' + esc(q.q) + '</p><div class="qacts">' + reply +
+      '<button class="btn line sm" type="button" data-qa="' + (q.status === "answered" ? "reopen" : "answered") + '">' + (q.status === "answered" ? "Mark as new" : "Mark answered") + '</button>' +
+      '<button class="btn line sm danger" type="button" data-qa="delete">Delete</button></div></li>'; }).join("");
+  var inbox = d.questionsError ? '<p class="error" role="alert">Could not load questions. Check that the Firebase rule for questions is published.</p>'
+    : (qs.length ? '<ol class="qlist">' + rows + '</ol>' : '<p class="muted">No questions yet. When a family uses “Send to our team” in Kin, it shows up here.</p>');
+  return '<section class="asec"><h2>Kin, the AI assistant</h2><div class="kpis k6">' + k + '</div><ul class="alist"><li><b>Was it helpful?</b> ' + helpful + '</li></ul>' +
+    (low ? '<h3 class="mt">Answers people said did not help</h3><ul class="alist">' + low + '</ul>' : "") + '</section>' +
+    '<section class="asec" id="ad-questions"><h2>Questions from families <span class="muted">(' + num(open) + ' new)</span></h2><p class="muted">Questions families sent to the team from Kin. Reply by email if they left one. Questions that come up often can become new approved answers for Kin. Delete questions within 12 months, as the privacy policy promises.</p>' + inbox + '</section>';
 }
 
 function adminCSV(){
@@ -2508,6 +2586,7 @@ function adminCSV(){
   rows.push(["Site visits", A.visit || 0], ["Accounts", d.users.length], ["Lessons completed", A.lesson_done || 0], ["Completed the course", d.users.filter(function(p){ return p && p.quiz && p.quiz.passed; }).length], ["Certificates", A.cert || 0]);
   rows.push([], ["Guide", "English", "Spanish", "Chinese", "Total"]);
   DOCS.forEach(function(doc){ var k = "dl_" + doc.slug.replace(/-/g, "_") + "_", en = A[k + "en"] || 0, es = A[k + "es"] || 0, zh = A[k + "zh"] || 0; rows.push([T.en["d_" + doc.slug.replace(/-/g, "_") + "_t"], en, es, zh, en + es + zh]); });
+  rows.push([], ["Kin, the AI assistant", "Count"], ["Times opened", A.ask_open || 0], ["Answered from the bank", A.ask_match || 0], ["No answer found", A.ask_nomatch || 0], ["Sent to the team", A.ask_sent || 0], ["Crisis message shown", A.ask_crisis || 0]);
   var months = monthKeys(6).reverse(); rows.push([], ["Month"].concat(months));
   [["Site visits","visit"],["New accounts","signup"],["Lessons completed","lesson_done"],["Completed the course","quiz_pass"],["Certificates","cert"]].forEach(function(r){ rows.push([r[0]].concat(months.map(function(m){ return (d.stats[m] || {})[r[1]] || 0; }))); });
   var csv = rows.map(function(r){ return r.map(function(c){ c = String(c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(","); }).join("\n");
@@ -2521,6 +2600,14 @@ if (adminRoot) adminRoot.addEventListener("click", function(e){
   if (id === "ad-sample" || id === "ad-real"){ adminSample = id === "ad-sample"; renderAdmin(); var b = document.getElementById(adminSample ? "ad-real" : "ad-sample"); if (b) b.focus(); }
   else if (id === "ad-refresh"){ renderAdmin(); }
   else if (id === "ad-csv"){ adminCSV(); }
+  else if (e.target.dataset && e.target.dataset.qa){ var row = e.target.closest(".qrow"), qid = row && row.dataset.qid, act = e.target.dataset.qa;
+    if (!qid) return;
+    if (act === "delete" && e.target.textContent !== "Confirm delete"){ e.target.textContent = "Confirm delete"; return; }
+    var q = null; (adminData.questions || []).forEach(function(x){ if (x.id === qid) q = x; });
+    var done = function(){ if (act === "delete") adminData.questions = adminData.questions.filter(function(x){ return x.id !== qid; }); else q.status = act === "answered" ? "answered" : "new"; drawAdmin(adminData, Store.mode === "firebase"); var sec = document.getElementById("ad-questions"); if (sec) sec.scrollIntoView(); };
+    if (adminSample || Store.mode !== "firebase") return done();
+    var ref = Store.db().collection("questions").doc(qid);
+    (act === "delete" ? ref.delete() : ref.update({status: act === "answered" ? "answered" : "new"})).then(done, function(){ alertNote("Could not save that change. Check your connection."); }); }
   else if (id === "ad-verify"){ e.target.disabled = true; Store.verify().then(function(){ var n = document.getElementById("ad-note"); n.textContent = "Sent. Open the link in the email, then come back and choose “I have confirmed it”."; n.hidden = false; }, function(){ e.target.disabled = false; }); }
   else if (id === "ad-recheck"){ Store.refresh().then(function(ok){ if (ok) renderAdmin(); else { var n = document.getElementById("ad-note"); n.textContent = "Not confirmed yet. Check your inbox (and spam folder) for the link."; n.hidden = false; } }); }
 });
