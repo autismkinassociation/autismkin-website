@@ -2252,7 +2252,7 @@ document.addEventListener("click", function(e){
 window.addEventListener("afterprint", function(){ document.body.classList.remove("pb-printing"); });
 
 /* Listen: reads a guide aloud page by page with the device's own voice (Web Speech API). Nothing is sent anywhere. */
-var LS = {slug:null, L:"en", pages:[], p:0, chunks:[], c:0, playing:false, rate:1, cache:{}, token:0};
+var LS = {slug:null, L:"en", pages:[], p:0, chunks:[], c:0, playing:false, rate:1, cache:{}, token:0, audio:null, noAudio:{}, at:0};
 var LS_BCP = {en:["en-US","en-GB","en"], es:["es-US","es-MX","es-ES","es"], zh:["zh-CN","cmn-Hans-CN","zh-TW","zh"]};
 function lsVoice(L){ if (!window.speechSynthesis) return null; var vs = speechSynthesis.getVoices(), pick = null, good = /google|natural|premium|enhanced|siri/i;
   LS_BCP[L].some(function(code){ pick = vs.filter(function(v){ return v.lang.replace("_", "-").toLowerCase().indexOf(code.toLowerCase()) === 0; }).sort(function(a, b){ return (good.test(b.name) ? 1 : 0) - (good.test(a.name) ? 1 : 0); })[0]; return !!pick; });
@@ -2267,21 +2267,28 @@ function lsShow(){ var key = "d_" + LS.slug.replace(/-/g, "_"), pg = LS.pages[LS
   var a = document.getElementById("ls-pdf"); a.href = "/pdfs/autismkin-" + LS.slug + "-" + LS.L + ".pdf" + (pg ? "#page=" + pg[0] : ""); a.textContent = t("ls_pdf");
   document.getElementById("ls").classList.toggle("playing", LS.playing);
   [["ls-prev","ls_prev"],["ls-play", LS.playing ? "ls_pause" : "ls_play"],["ls-next","ls_next"],["ls-x","ls_close"],["ls-speed","ls_speed"]].forEach(function(k){ var el = document.getElementById(k[0]); el.setAttribute("aria-label", t(k[1])); el.title = t(k[1]); }); }
-function lsStop(){ LS.token++; if (window.speechSynthesis) speechSynthesis.cancel(); }
+function lsStop(){ LS.token++; if (window.speechSynthesis) speechSynthesis.cancel(); if (LS.audio){ LS.audio.onended = LS.audio.onerror = null; LS.audio.pause(); } }
+function lsNextPage(){ if (LS.p >= LS.pages.length - 1){ LS.playing = false; LS.c = 0; LS.chunks = []; lsShow(); return; } LS.p++; LS.c = 0; LS.chunks = []; LS.at = 0; lsShow(); lsSpeak(); }
 function lsSpeak(){ if (!LS.playing) return; var pg = LS.pages[LS.p]; if (!pg){ LS.playing = false; lsShow(); return; }
-  if (!LS.chunks.length) LS.chunks = lsSplit(pg[2], LS.L);
-  if (LS.c >= LS.chunks.length){ if (LS.p >= LS.pages.length - 1){ LS.playing = false; LS.c = 0; LS.chunks = []; lsShow(); return; } LS.p++; LS.c = 0; LS.chunks = []; lsShow(); return lsSpeak(); }
+  if (LS.c === 0 && !LS.chunks.length && LS.noAudio[LS.slug + LS.L + pg[0]] !== true){
+    var au = LS.audio || (LS.audio = new Audio()), mine = ++LS.token, src = "/listen/audio/" + LS.slug + "-" + LS.L + "-p" + pg[0] + ".mp3";
+    if (au.dataset.src !== src){ au.src = src; au.dataset.src = src; LS.at = 0; }
+    au.playbackRate = LS.rate; au.onended = function(){ if (mine === LS.token && LS.playing){ LS.at = 0; au.dataset.src = ""; lsNextPage(); } };
+    au.onerror = function(){ if (mine !== LS.token) return; LS.noAudio[LS.slug + LS.L + pg[0]] = true; au.dataset.src = ""; lsSpeak(); };
+    var pr = au.play(); if (pr && pr.catch) pr.catch(function(err){ if (mine === LS.token && err && err.name === "NotAllowedError"){ LS.playing = false; lsShow(); } });
+    return; }
+  if (!window.speechSynthesis){ lsMsg(t("ls_unsupported")); LS.playing = false; lsShow(); return; }
+  if (!LS.chunks.length){ LS.chunks = lsSplit(pg[2], LS.L); if (!lsVoice(LS.L) && speechSynthesis.getVoices().length) lsMsg(t("ls_novoice").replace("{lang}", {en:"English", es:"Español", zh:"中文"}[LS.L])); }
+  if (LS.c >= LS.chunks.length) return lsNextPage();
   var u = new SpeechSynthesisUtterance(LS.chunks[LS.c]), v = lsVoice(LS.L), mine = ++LS.token; u.lang = v ? v.lang : LS_BCP[LS.L][0]; if (v) u.voice = v; u.rate = LS.rate;
   u.onend = function(){ if (mine !== LS.token || !LS.playing) return; LS.c++; lsSpeak(); };
   u.onerror = function(e){ if (mine !== LS.token || e.error === "interrupted" || e.error === "canceled") return; LS.playing = false; lsShow(); };
   speechSynthesis.speak(u); }
-function lsPlay(){ if (!window.speechSynthesis){ lsMsg(t("ls_unsupported")); return; }
-  if (!lsVoice(LS.L) && speechSynthesis.getVoices().length) lsMsg(t("ls_novoice").replace("{lang}", {en:"English", es:"Español", zh:"中文"}[LS.L])); else lsMsg("");
-  lsStop(); LS.playing = true; lsShow(); lsSpeak(); }
+function lsPlay(){ lsMsg(""); lsStop(); LS.playing = true; lsShow(); lsSpeak(); }
 function lsOpen(slug){
   var d = null; DOCS.forEach(function(x){ if (x.slug === slug) d = x; }); if (!d) return;
   var L = lang === "es" || lang === "zh" ? lang : "en"; if (!d.pages[L]) L = "en";
-  lsStop(); LS.slug = slug; LS.L = L; LS.p = 0; LS.c = 0; LS.chunks = []; LS.playing = false; LS.pages = [];
+  lsStop(); if (LS.audio) LS.audio.dataset.src = ""; LS.slug = slug; LS.L = L; LS.p = 0; LS.c = 0; LS.chunks = []; LS.playing = false; LS.pages = [];
   document.getElementById("ls").hidden = false; document.body.classList.add("ls-on"); lsMsg(""); lsShow();
   var key = slug + "-" + L, go = function(pages){ LS.pages = pages; lsShow(); lsPlay(); };
   Track.hit("listen_" + slug.replace(/-/g, "_") + "_" + L);
@@ -2294,11 +2301,11 @@ document.addEventListener("click", function(e){
   var o = e.target.closest && e.target.closest(".ls-open"); if (o){ var pk = document.getElementById("peek"); if (pk && pk.open && o.id === "pk-listen") pk.close(); lsOpen(o.dataset.slug); return; }
   var btn = e.target.closest && e.target.closest("#ls button"); if (!btn) return; var id = btn.id;
   if (id === "ls-play"){ if (LS.playing){ LS.playing = false; lsStop(); lsShow(); } else lsPlay(); }
-  if (id === "ls-next" && LS.p < LS.pages.length - 1){ LS.p++; LS.c = 0; LS.chunks = []; lsShow(); if (LS.playing){ lsStop(); LS.playing = true; lsSpeak(); } }
-  if (id === "ls-prev"){ if (LS.c === 0 && LS.p > 0) LS.p--; LS.c = 0; LS.chunks = []; lsShow(); if (LS.playing){ lsStop(); LS.playing = true; lsSpeak(); } }
+  if (id === "ls-next" && LS.p < LS.pages.length - 1){ LS.p++; LS.c = 0; LS.chunks = []; if (LS.audio) LS.audio.dataset.src = ""; lsShow(); if (LS.playing){ lsStop(); LS.playing = true; lsSpeak(); } }
+  if (id === "ls-prev"){ var restart = LS.audio && LS.audio.dataset.src && LS.audio.currentTime > 3; if (!restart && LS.c === 0 && LS.p > 0) LS.p--; LS.c = 0; LS.chunks = []; if (LS.audio){ LS.audio.dataset.src = ""; } lsShow(); if (LS.playing){ lsStop(); LS.playing = true; lsSpeak(); } }
   if (id === "ls-x"){ LS.playing = false; lsStop(); document.getElementById("ls").hidden = true; document.body.classList.remove("ls-on"); }
 });
-document.addEventListener("change", function(e){ if (e.target.id === "ls-speed"){ LS.rate = +e.target.value; if (LS.playing){ lsStop(); LS.playing = true; lsSpeak(); } } });
+document.addEventListener("change", function(e){ if (e.target.id === "ls-speed"){ LS.rate = +e.target.value; if (LS.audio && LS.audio.dataset.src && !LS.chunks.length){ LS.audio.playbackRate = LS.rate; return; } if (LS.playing){ lsStop(); LS.playing = true; lsSpeak(); } } });
 window.addEventListener("pagehide", lsStop);
 
 function applyLang(l){
