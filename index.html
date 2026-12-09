@@ -235,6 +235,9 @@ textarea{min-height:9rem; resize:vertical}
 .gs-chips{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.9rem}
 .gs-chips button{font:inherit; font-size:.95rem; min-height:40px; padding:.35rem .95rem; border-radius:999px; border:1.5px solid var(--rule); background:transparent; color:var(--fg); cursor:pointer}
 .gs-chips button[aria-pressed="true"]{background:var(--fg); color:var(--bg); border-color:var(--fg)}
+.gs-chips button.gs-all{font-weight:700; border:2px solid var(--fg); padding:.35rem 1.2rem; margin-right:.6rem; position:relative}
+.gs-chips button.gs-all::after{content:""; position:absolute; right:calc(-.6rem - 1px); top:15%; bottom:15%; border-right:1.5px solid var(--rule)}
+.gs-chips button.gs-all[aria-pressed="true"]{background:var(--accent); color:var(--fg); border-color:var(--accent)}
 #g-results:empty,#g-pages:empty{display:none}
 #g-pages{margin-top:2rem}
 @media (max-width:760px){.gs-chips{flex-wrap:nowrap; overflow-x:auto; margin-right:-1.25rem; padding-right:1.25rem; scrollbar-width:none} .gs-chips button{flex:none}}
@@ -1259,7 +1262,7 @@ function renderGuideSearch(){
   var L = lang === "es" || lang === "zh" ? lang : "en";
   chips.textContent = "";
   GS_TOPICS.forEach(function(tp){ var b = document.createElement("button"); b.type = "button"; b.textContent = tp[1][L];
-    b.setAttribute("aria-pressed", String(gsTopic === tp[0])); b.addEventListener("click", function(){ gsTopic = tp[0]; renderGuideSearch(); }); chips.appendChild(b); });
+    b.setAttribute("aria-pressed", String(gsTopic === tp[0])); if (tp[0] === "all") b.className = "gs-all"; b.addEventListener("click", function(){ gsTopic = tp[0]; renderGuideSearch(); }); chips.appendChild(b); });
   var input = document.getElementById("g-q"); input.placeholder = t("gs_ph");
   var q = input.value, terms = gsTerms(q), res = document.getElementById("g-results"); res.textContent = ""; document.getElementById("g-pages").textContent = "";
   document.getElementById("g-clear").hidden = !q;
