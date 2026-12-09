@@ -1424,7 +1424,7 @@ document.addEventListener("click", function(e){
 });
 
 /* Ask Autism Kin: matches a question to a pre-approved answer. The AI only picks; people wrote and approved every answer. */
-var ASK_SERVER = "";  // e.g. "https://ask-autismkin.<account>.workers.dev" once set up. Empty: match in the browser.
+var ASK_SERVER = "https://ask-autismkin.peter-rodriguez.workers.dev";  // e.g. "https://ask-autismkin.<account>.workers.dev" once set up. Empty: match in the browser.
 var askBank = null, askLoading = null;
 var ASK_CRISIS = /suicid|kill (my|him|her|them)self|hurt (my|him|her|them)self|self[- ]harm|end (my|his|her) life|abus|not breathing|overdos|emergenc|seizure|missing child|run away|ran away|wandered|suicidio|matarme|hacerme daño|abuso|emergencia|no respira|convuls|desaparec|自杀|自残|伤害自己|虐待|紧急|不呼吸|抽搐|走失|失踪/i;
 function askLoad(){ if (askBank) return Promise.resolve(askBank); if (!askLoading) askLoading = fetch("ask-bank.json").then(function(r){ return r.json(); }).then(function(j){ askBank = j; return j; }); return askLoading; }
