@@ -809,6 +809,27 @@ html.is-dark .hero-mark .glint{stroke:#E2B45A} html.is-dark .hero-mark .glint.g2
 
 .home{gap:5rem}
 
+/* Dec 2026, from Superlunar tips: say who it's for in seconds, one look for every section, clear next step */
+.hero h1[data-t="h_head"]{font-size:clamp(2.4rem, 5.4vw, 4.2rem)}
+.trust{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.4rem 1.25rem; font-size:.92rem; color:var(--muted)}
+.trust li{display:inline-flex; align-items:center; gap:.45rem}
+.trust li::before{content:""; width:.95rem; height:.95rem; flex:none; border-radius:50%; background:color-mix(in srgb, var(--accent) 28%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.4' fill='none' stroke='%237C5A14' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat}
+.btn.go::after{content:"→"; margin-left:.55rem; transition:transform .2s ease}
+.btn.go:hover::after{transform:translateX(3px)}
+:lang(zh) .btn.go::after{margin-left:.4rem}
+.soon-head .eyebrow{display:block}
+.fit .section-title{max-width:40rem; margin-bottom:1.75rem}
+.fit-cols{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1rem}
+.fit-cols > div{border:1px solid var(--rule); border-radius:24px; padding:clamp(1.25rem, 3vw, 2rem); background:var(--surface)}
+.fit-cols .fit-no{background:var(--panel); border-color:transparent}
+.fit h3{font-family:var(--body); font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); margin-bottom:1rem}
+.fit ul{list-style:none; margin:0; padding:0; display:grid; gap:.85rem}
+.fit li{display:grid; grid-template-columns:1.5rem minmax(0,1fr); gap:.6rem; font-size:1.05rem; line-height:1.5}
+.fit li::before{content:"✓"; font-weight:700; color:var(--accent-text); text-align:center}
+.fit-no li::before{content:"–"; color:var(--muted)}
+@media (max-width:760px){ .fit-cols{grid-template-columns:1fr} }
+@media (prefers-reduced-motion: reduce){ .btn.go::after{transition:none} .btn.go:hover::after{transform:none} }
+
 /* home: Caregiver Course first, as a path of three pillars, in its own panel so it reads apart from the hero */
 .hc{background:var(--surface); border:1px solid var(--rule); border-radius:32px; padding:clamp(1.5rem, 4vw, 3rem); box-shadow:0 30px 60px -48px rgba(16,24,40,.45)}
 .hc .hc-detail{background:var(--bg)}
@@ -1022,12 +1043,13 @@ html.is-dark .hero-mark .glint{stroke:#E2B45A} html.is-dark .hero-mark .glint.g2
       <div class="hero-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero-copy">
         <span class="status"><i aria-hidden="true"></i><span data-t="h_status"></span></span>
-        <h1 data-t="h_title" tabindex="-1"></h1>
+        <h1 data-t="h_head" tabindex="-1"></h1>
         <p class="lede" data-t="h_lede"></p>
         <div class="actions">
-          <a class="btn" href="#lesson-1-1" data-start data-t="cta_course"></a>
+          <a class="btn go" href="#lesson-1-1" data-start data-t="cta_course"></a>
           <a data-go="resources" class="btn line" href="/zh/guides/" data-nav="resources" data-t="h_cta2"></a>
         </div>
+        <ul class="trust"><li data-t="tr_free"></li><li data-t="tr_noacct"></li><li>English · Español · 中文</li></ul>
       </div>
       <div class="hero-mark" aria-hidden="true" id="hero-mark">
         <svg class="draw" viewBox="-6 27 108 56" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
@@ -1042,7 +1064,7 @@ html.is-dark .hero-mark .glint{stroke:#E2B45A} html.is-dark .hero-mark .glint.g2
     <section class="hc rv" aria-labelledby="pil-title">
       <div class="hc-head">
         <div><span class="eyebrow" data-t="hc_eyebrow"></span><h2 class="section-title" id="pil-title" data-t="pil_title"></h2><p class="muted measure" data-t="c_lede"></p></div>
-        <div class="hc-go"><a class="btn" href="#lesson-1-1" data-start data-t="c_start"></a><p class="small-note" data-t="c_start_note"></p></div>
+        <div class="hc-go"><a class="btn go" href="#lesson-1-1" data-start data-t="c_start"></a><p class="small-note" data-t="c_start_note"></p></div>
       </div>
       <div class="hc-path" role="tablist" id="hc-path" aria-labelledby="pil-title"></div>
       <div class="hc-detail" id="hc-detail" role="tabpanel" tabindex="0"></div>
@@ -1063,7 +1085,7 @@ html.is-dark .hero-mark .glint{stroke:#E2B45A} html.is-dark .hero-mark .glint.g2
         <h2 class="section-title" id="vs-title" data-t="vs_title"></h2>
         <p class="muted" data-t="vs_lede"></p>
         <ul class="vs-list"><li data-t="pb_l_firstthen"></li><li data-t="pb_l_routine"></li><li data-t="pb_l_choice"></li><li data-t="pb_l_sheet"></li></ul>
-        <div class="actions"><a data-go="builder" class="btn" href="/zh/visual-supports/" data-nav="builder" data-t="vs_cta"></a></div>
+        <div class="actions"><a data-go="builder" class="btn go" href="/zh/visual-supports/" data-nav="builder" data-t="vs_cta"></a></div>
       </div>
       <div class="vs-demo" id="vs-demo" aria-hidden="true"></div>
     </section>
@@ -1075,7 +1097,7 @@ html.is-dark .hero-mark .glint{stroke:#E2B45A} html.is-dark .hero-mark .glint.g2
     </section>
 
     <section class="soon rv" aria-labelledby="soon-title">
-      <div class="soon-head"><h2 id="soon-title" data-t="soon_t"></h2><p class="muted" data-t="b_lede"></p></div>
+      <div class="soon-head"><span class="eyebrow" data-t="soon_eb"></span><h2 id="soon-title" data-t="soon_t"></h2><p class="muted" data-t="b_lede"></p></div>
       <div class="soon-items">
         <div><span class="tag" data-t="p2_tag"></span><h3 data-t="p2_t"></h3><p data-t="p2_d"></p></div>
         <div><span class="tag" data-t="p4_tag"></span><h3 data-t="p4_t"></h3><p data-t="p4_d"></p></div>
@@ -1083,7 +1105,7 @@ html.is-dark .hero-mark .glint{stroke:#E2B45A} html.is-dark .hero-mark .glint.g2
     </section>
 
     <section aria-labelledby="f-title" class="rv">
-      <h2 class="section-title" id="f-title" data-t="f_heading"></h2>
+      <span class="eyebrow" data-t="f_heading"></span><h2 class="section-title" id="f-title" data-t="f_hi"></h2>
       <div class="founder">
       <img src="/img/peter-rodriguez.jpg" alt="Peter Rodriguez, founder of Autism Kin" width="800" height="1000">
       <div>
@@ -1094,12 +1116,21 @@ html.is-dark .hero-mark .glint{stroke:#E2B45A} html.is-dark .hero-mark .glint.g2
     </div>
     </section>
 
+    <section class="fit rv" aria-labelledby="fit-title">
+      <span class="eyebrow" data-t="fit_eb"></span>
+      <h2 class="section-title" id="fit-title" data-t="fit_t"></h2>
+      <div class="fit-cols">
+        <div class="fit-yes"><h3 data-t="fit_yes"></h3><ul><li data-t="fit_y1"></li><li data-t="fit_y2"></li><li data-t="fit_y3"></li><li data-t="fit_y4"></li></ul></div>
+        <div class="fit-no"><h3 data-t="fit_no"></h3><ul><li data-t="fit_n1"></li><li data-t="fit_n2"></li><li data-t="fit_n3"></li></ul></div>
+      </div>
+    </section>
+
     <div class="callout support-cta rv"><span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><p data-t="bn_home"></p><a data-go="support" class="btn" href="/zh/support/" data-nav="support" data-t="bn_home_btn"></a></div>
 
     <section class="band rv" id="home-waitlist" aria-labelledby="w-title">
       <div><h2 id="w-title" data-t="w_title"></h2><p class="muted" data-t="w_lede"></p></div>
       <div class="actions" style="align-self:center; justify-content:flex-end">
-        <a class="btn" href="#lesson-1-1" data-start data-t="c_start"></a>
+        <a class="btn go" href="#lesson-1-1" data-start data-t="c_start"></a>
         <a class="btn line" href="#join" style="background:transparent; color:var(--band-fg); border-color:rgba(255,255,255,.45)" data-t="cta_account"></a>
       </div>
     </section>
@@ -1344,8 +1375,8 @@ en:{
  seo_builder:"Free Autism Visual Schedule and PECS Card Maker | Autism Kin", seo_builder_d:"Free autism visual schedule maker: print picture schedules, first-then boards, token boards, core word boards, feelings scales, social stories and PECS-style cards. For parents, ABA, speech and OT teams, and teachers.",
  seo_faq:"Autism Parent FAQ: Free Course and Guides | Autism Kin", seo_about:"About Autism Kin: Nonprofit for Autism Families in Los Angeles", seo_donate:"Donate to Help Autism Families | Autism Kin", seo_contact:"Contact Autism Kin", seo_privacy:"Privacy Policy | Autism Kin",
  nav_home:"Home", nav_about:"About", nav_course:"Caregiver Course", nav_resources:"Guide library", nav_contact:"Contact", menu:"Menu",
- h_status:"Serving families in Los Angeles", h_title:"Empowering every voice.",
- h_lede:"Free courses, short videos and take-home guides that help parents understand their child's autism services and carry progress into everyday life, in English, Spanish and Mandarin.",
+ h_status:"Serving families in Los Angeles", h_title:"Empowering every voice.", h_head:"Make sense of autism care, and bring it home.",
+ h_lede:"Free lessons, printable guides and picture tools for parents of autistic children, so you understand your child's services and can use what works at home.",
  cta_waitlist:"Join the waitlist", h_cta2:"Browse free guides",
  b_title:"What we're building", b_lede:"Everything is free for families during our first year.",
  p1_tag:"Available now", p1_t:"Caregiver Course", p1_d:"Three self-paced pillars, from the first weeks after a diagnosis to building skills at home.",
@@ -1428,8 +1459,8 @@ es:{
  seo_builder:"Horarios visuales y tarjetas PECS gratis para autismo | Autism Kin", seo_builder_d:"Haga gratis horarios visuales para autismo: horarios con imágenes, tableros de primero-después, tableros de fichas, tableros de palabras básicas, escalas de sentimientos, historias sociales y tarjetas estilo PECS. Para padres, equipos de ABA, habla y terapia ocupacional, y maestros.",
  seo_faq:"Preguntas frecuentes de padres sobre autismo | Autism Kin", seo_about:"Sobre Autism Kin: organización sin fines de lucro para familias con autismo", seo_donate:"Done para ayudar a familias con autismo | Autism Kin", seo_contact:"Contacto | Autism Kin", seo_privacy:"Política de privacidad | Autism Kin",
  nav_home:"Inicio", nav_about:"Nosotros", nav_course:"Curso para Cuidadores", nav_resources:"Biblioteca de guías", nav_contact:"Contacto", menu:"Menú",
- h_status:"Al servicio de las familias de Los Ángeles", h_title:"Dando voz a cada persona.",
- h_lede:"Cursos, videos cortos y guías para llevar a casa, gratuitos, que ayudan a los padres a entender los servicios de autismo de su hijo y a llevar el progreso a la vida diaria, en inglés, español y mandarín.",
+ h_status:"Al servicio de las familias de Los Ángeles", h_title:"Dando voz a cada persona.", h_head:"Entienda la atención del autismo y llévela a casa.",
+ h_lede:"Lecciones, guías para imprimir y herramientas con imágenes, gratuitas, para padres de niños autistas, para que entienda los servicios de su hijo y use en casa lo que funciona.",
  cta_waitlist:"Unirse a la lista de espera", h_cta2:"Ver guías gratuitas",
  b_title:"Lo que estamos construyendo", b_lede:"Todo es gratuito para las familias durante nuestro primer año.",
  p1_tag:"Disponible ahora", p1_t:"Curso para Cuidadores", p1_d:"Tres pilares a su propio ritmo, desde las primeras semanas después del diagnóstico hasta desarrollar habilidades en casa.",
@@ -1512,8 +1543,8 @@ zh:{
  seo_builder:"免费自闭症视觉时间表与 PECS 图卡制作 | Autism Kin", seo_builder_d:"免费制作自闭症视觉时间表：打印图片时间表、“先—再”板、代币板、核心词板、情绪量表、社交故事和 PECS 式图片卡。适合家长、ABA、言语和作业治疗团队以及老师。",
  seo_faq:"自闭症家长常见问题 | Autism Kin", seo_about:"关于 Autism Kin：服务自闭症家庭的非营利组织", seo_donate:"捐款帮助自闭症家庭 | Autism Kin", seo_contact:"联系我们 | Autism Kin", seo_privacy:"隐私政策 | Autism Kin",
  nav_home:"首页", nav_about:"关于我们", nav_course:"家长课程", nav_resources:"指南库", nav_contact:"联系我们", menu:"菜单",
- h_status:"服务洛杉矶的家庭", h_title:"让每一种声音都被听见。",
- h_lede:"我们提供免费的课程、简短视频和可带回家的资料，帮助家长了解孩子所接受的自闭症相关服务，并把进步带入日常生活。提供英文、西班牙文和中文版本。",
+ h_status:"服务洛杉矶的家庭", h_title:"让每一种声音都被听见。", h_head:"看懂自闭症照护，把它带回家。",
+ h_lede:"为自闭症儿童家长提供的免费课程、可打印指南和图片工具，帮助您了解孩子所接受的服务，并在家中用上有效的方法。",
  cta_waitlist:"加入候补名单", h_cta2:"浏览免费指南",
  b_title:"我们正在打造的内容", b_lede:"在我们的第一年，所有内容对家庭完全免费。",
  p1_tag:"现已推出", p1_t:"家长课程", p1_d:"三大支柱课程，按自己的节奏学习，从确诊后的最初几周，到在家培养技能。",
@@ -2428,6 +2459,7 @@ Object.assign(T.en, {
   gg2_t:"Communication and visual supports", gg2_d:"Help your child express themselves with words, pictures, signs or a device.",
   gg3_t:"Services, school and home", gg3_d:"Work with your child's ABA and school team, and carry progress into everyday life.",
   g_count:"{n} guides",
+  tr_free:"Free for families", tr_noacct:"No account needed", soon_eb:"On the way", f_hi:"Hi, I'm Peter.", fit_eb:"Is this for you?", fit_t:"Made for parents. Honest about what we are.", fit_yes:"Made for you if", fit_y1:"Your child was just diagnosed, or you're noticing signs.", fit_y2:"Your child gets ABA, speech or school services, and you want to understand them.", fit_y3:"You want simple ways to practice at home.", fit_y4:"You're a therapist or teacher looking for free tools to share with families.", fit_no:"What we don't do", fit_n1:"We don't diagnose, provide therapy or refer you to particular providers. Your child's care team does that.", fit_n2:"We don't charge families for anything on this site.", fit_n3:"We never sell your information.",
   hc_eyebrow:"Start here · Free and self-paced", hg_title:"Ten free guides, ready to print", soon_t:"Coming next", j_eyebrow:"Not sure where to start?"
 });
 Object.assign(T.es, {
@@ -2447,6 +2479,7 @@ Object.assign(T.es, {
   gg2_t:"Comunicación y apoyos visuales", gg2_d:"Ayude a su hijo a expresarse con palabras, imágenes, señas o un dispositivo.",
   gg3_t:"Servicios, escuela y hogar", gg3_d:"Colabore con el equipo de ABA y de la escuela, y lleve el progreso a la vida diaria.",
   g_count:"{n} guías",
+  tr_free:"Gratis para las familias", tr_noacct:"Sin crear una cuenta", soon_eb:"En camino", f_hi:"Hola, soy Peter.", fit_eb:"¿Es para usted?", fit_t:"Hecho para padres. Claros sobre lo que somos.", fit_yes:"Es para usted si", fit_y1:"Su hijo acaba de recibir un diagnóstico, o está notando señales.", fit_y2:"Su hijo recibe servicios de ABA, de habla o de la escuela, y quiere entenderlos.", fit_y3:"Busca formas sencillas de practicar en casa.", fit_y4:"Es terapeuta o maestro y busca herramientas gratuitas para compartir con las familias.", fit_no:"Lo que no hacemos", fit_n1:"No diagnosticamos, no ofrecemos terapia ni lo referimos a proveedores específicos. Eso lo hace el equipo de atención de su hijo.", fit_n2:"No cobramos a las familias por nada en este sitio.", fit_n3:"Nunca vendemos su información.",
   hc_eyebrow:"Empiece aquí · Gratis y a su ritmo", hg_title:"Diez guías gratuitas, listas para imprimir", soon_t:"Próximamente", j_eyebrow:"¿No sabe por dónde empezar?"
 });
 Object.assign(T.zh, {
@@ -2466,6 +2499,7 @@ Object.assign(T.zh, {
   gg2_t:"沟通与视觉支持", gg2_d:"帮助孩子用语言、图片、手势或设备表达自己。",
   gg3_t:"服务、学校与家庭", gg3_d:"与孩子的 ABA 团队和学校团队合作，把进步带进日常生活。",
   g_count:"{n} 份指南",
+  tr_free:"家庭免费使用", tr_noacct:"无需注册账号", soon_eb:"即将上线", f_hi:"你好，我是 Peter。", fit_eb:"这里适合您吗？", fit_t:"为家长而做，坦诚说明我们是谁。", fit_yes:"适合您，如果", fit_y1:"孩子刚刚确诊，或您注意到了一些迹象。", fit_y2:"孩子正在接受 ABA、言语或学校服务，您想了解这些服务。", fit_y3:"您想要在家练习的简单方法。", fit_y4:"您是治疗师或老师，想找免费工具分享给家庭。", fit_no:"我们不做的事", fit_n1:"我们不做诊断，不提供治疗，也不把您转介给特定机构。这些由孩子的照护团队负责。", fit_n2:"本网站的所有内容对家庭都不收费。", fit_n3:"我们绝不出售您的信息。",
   hc_eyebrow:"从这里开始 · 免费自学", hg_title:"十份免费指南，随时打印", soon_t:"即将推出", j_eyebrow:"不知道从哪里开始？"
 });
 /* Visual supports for every supporter (Dec 2026): roles, quick starts, new layouts */
