@@ -859,6 +859,16 @@ html.is-dark .hero-mark .glint{stroke:#E2B45A} html.is-dark .hero-mark .glint.g2
 .hg-rail .n{font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-text)}
 .hg-rail b{font-size:.98rem; line-height:1.3; font-weight:600}
 @media (max-width:560px){ .hg-rail{margin-inline:-1rem; padding-inline:1rem} .hg-rail a{width:8.5rem} }
+/* The guide covers glide slowly to the left on their own (like superlunardesign.com); they pause on hover, touch or keyboard focus, and stay still for reduced motion */
+.hg-rail.auto{scroll-snap-type:none; scrollbar-width:none; -webkit-mask-image:linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); mask-image:linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent)}
+.hg-rail.auto::-webkit-scrollbar{display:none}
+.hg-go{display:flex; align-items:center; gap:.6rem}
+.hg-pause{width:2.75rem; height:2.75rem; flex:none; border-radius:50%; border:2px solid var(--rule); background:transparent; color:var(--fg); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0}
+.hg-pause:hover{border-color:var(--fg)}
+.hg-pause svg{width:1rem; height:1rem; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
+.hg-pause .i-play{fill:currentColor; stroke-width:1.5}
+.hg-pause .i-play, .hg-pause[aria-pressed="true"] .i-pause{display:none}
+.hg-pause[aria-pressed="true"] .i-play{display:block}
 
 /* home: compact "where to start", a list rather than cards */
 .journey{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:2rem 3.5rem; align-items:start; border-top:1px solid var(--rule); padding-top:3rem}
@@ -1060,7 +1070,7 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
     <section class="hg rv" aria-labelledby="hg-title">
       <div class="hg-head">
         <div><span class="eyebrow" data-t="nav_resources"></span><h2 class="section-title" id="hg-title" data-t="hg_title"></h2><p class="muted measure" data-t="r_lede"></p></div>
-        <a data-go="resources" class="btn line" href="/guides/" data-nav="resources" data-t="h_cta2"></a>
+        <div class="hg-go"><button type="button" class="hg-pause" id="hg-pause" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button><a data-go="resources" class="btn line" href="/guides/" data-nav="resources" data-t="h_cta2"></a></div>
       </div>
       <div class="hg-rail" id="hg-rail"></div>
     </section>
@@ -2436,6 +2446,7 @@ Object.assign(T.en, {
   gg2_t:"Communication and visual supports", gg2_d:"Help your child express themselves with words, pictures, signs or a device.",
   gg3_t:"Services, school and home", gg3_d:"Work with your child's ABA and school team, and carry progress into everyday life.",
   g_count:"{n} guides",
+  rail_pause:"Pause the moving guides", rail_play:"Play the moving guides",
   hc_eyebrow:"Start here · Free and self-paced", hg_title:"Ten free guides, ready to print", soon_t:"Coming next", j_eyebrow:"Not sure where to start?"
 });
 Object.assign(T.es, {
@@ -2455,6 +2466,7 @@ Object.assign(T.es, {
   gg2_t:"Comunicación y apoyos visuales", gg2_d:"Ayude a su hijo a expresarse con palabras, imágenes, señas o un dispositivo.",
   gg3_t:"Servicios, escuela y hogar", gg3_d:"Colabore con el equipo de ABA y de la escuela, y lleve el progreso a la vida diaria.",
   g_count:"{n} guías",
+  rail_pause:"Pausar las guías en movimiento", rail_play:"Mover las guías otra vez",
   hc_eyebrow:"Empiece aquí · Gratis y a su ritmo", hg_title:"Diez guías gratuitas, listas para imprimir", soon_t:"Próximamente", j_eyebrow:"¿No sabe por dónde empezar?"
 });
 Object.assign(T.zh, {
@@ -2474,6 +2486,7 @@ Object.assign(T.zh, {
   gg2_t:"沟通与视觉支持", gg2_d:"帮助孩子用语言、图片、手势或设备表达自己。",
   gg3_t:"服务、学校与家庭", gg3_d:"与孩子的 ABA 团队和学校团队合作，把进步带进日常生活。",
   g_count:"{n} 份指南",
+  rail_pause:"暂停滚动的指南", rail_play:"继续滚动指南",
   hc_eyebrow:"从这里开始 · 免费自学", hg_title:"十份免费指南，随时打印", soon_t:"即将推出", j_eyebrow:"不知道从哪里开始？"
 });
 /* Visual supports for every supporter (Dec 2026): roles, quick starts, new layouts */
@@ -2609,7 +2622,65 @@ function renderGuideRail(){
     var key = "d_" + slug.replace(/-/g, "_"), tl = d.pages[lang] ? lang : "en", m = (t(key + "_m").match(/[^·]*\d\d/) || [""])[0].trim();
     return '<a href="' + urlFor("resources") + '" data-guide="' + slug + '"><img src="/img/thumbs/autismkin-' + slug + '-' + tl + '.jpg" alt="" loading="lazy" width="340" height="440"><span class="n">' + gsEsc(m) + '</span><b>' + gsEsc(t(key + "_t")) + '</b></a>';
   }).join("");
+  setTimeout(function(){ railGlide.reset(); }, 0);
 }
+// The guide rail glides slowly left, looping: a second, hidden copy of the covers follows the first.
+// It stops while the pointer is over it, while a finger or keyboard is on it, when it is off screen, and for people who ask for less motion.
+var railGlide = (function(){
+  var rail, btn, pos = 0, last = 0, raf = 0, hold = false, seen = false, stopped = false, resumeAt = 0, loopW = 0, SPEED = 28; // pixels per second
+  function setBtn(){
+    if (!btn) return;
+    btn.hidden = reduceMotion.matches;
+    btn.setAttribute("aria-pressed", String(stopped));
+    var w = t(stopped ? "rail_play" : "rail_pause"); btn.setAttribute("aria-label", w); btn.title = w;
+  }
+  function measure(){
+    var first = rail.querySelector("a"), copy = rail.querySelector("a[data-copy]");
+    loopW = first && copy ? copy.offsetLeft - first.offsetLeft : 0;
+  }
+  function frame(ts){
+    raf = 0;
+    if (!rail || stopped || !seen || reduceMotion.matches || document.hidden || !loopW) { last = 0; return; }
+    if (hold || ts < resumeAt) { last = 0; pos = rail.scrollLeft; raf = requestAnimationFrame(frame); return; }
+    if (last) pos += Math.min(ts - last, 64) * SPEED / 1000;
+    last = ts;
+    if (pos >= loopW) pos -= loopW;
+    rail.scrollLeft = pos;
+    raf = requestAnimationFrame(frame);
+  }
+  function go(){ if (!raf) raf = requestAnimationFrame(frame); }
+  function reset(){
+    rail = document.getElementById("hg-rail"); btn = document.getElementById("hg-pause");
+    if (!rail) return;
+    rail.querySelectorAll("[data-copy]").forEach(function(a){ a.remove(); });
+    setBtn();
+    if (reduceMotion.matches){ rail.classList.remove("auto"); return; }
+    Array.prototype.slice.call(rail.children).forEach(function(a){
+      var c = a.cloneNode(true); c.setAttribute("data-copy", ""); c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; rail.appendChild(c);
+    });
+    rail.classList.add("auto"); pos = 0; rail.scrollLeft = 0;
+    requestAnimationFrame(function(){ measure(); go(); });
+    if (!rail.dataset.glide){
+      rail.dataset.glide = "1";
+      var later = function(ms){ return function(){ hold = false; resumeAt = performance.now() + ms; go(); }; };
+      rail.addEventListener("mouseenter", function(){ hold = true; });
+      rail.addEventListener("mouseleave", later(300));
+      rail.addEventListener("touchstart", function(){ hold = true; }, {passive:true});
+      rail.addEventListener("touchend", later(2500), {passive:true});
+      rail.addEventListener("focusin", function(){ hold = true; });
+      rail.addEventListener("focusout", later(1000));
+      rail.addEventListener("wheel", function(){ resumeAt = performance.now() + 2500; pos = rail.scrollLeft; }, {passive:true});
+      rail.addEventListener("scroll", function(){ if (loopW && rail.scrollLeft >= loopW + 2 && (hold || performance.now() < resumeAt)) { rail.scrollLeft -= loopW; } }, {passive:true});
+      window.addEventListener("resize", function(){ if (rail.classList.contains("auto")) measure(); });
+      document.addEventListener("visibilitychange", go);
+      if ("IntersectionObserver" in window) new IntersectionObserver(function(es){ seen = es[0].isIntersecting; if (seen) go(); }).observe(rail);
+      else seen = true;
+      if (btn) btn.addEventListener("click", function(){ stopped = !stopped; setBtn(); if (!stopped){ pos = rail.scrollLeft; go(); } });
+      if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", reset);
+    }
+  }
+  return { reset: reset };
+})();
 function renderHome(){
   renderCourseHome(false); renderGuideRail(); renderJourney(false); renderVsDemo(); vsStart();
   document.querySelectorAll("a[data-guide]").forEach(function(a){ a.setAttribute("href", urlFor("resources")); });
