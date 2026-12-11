@@ -27,12 +27,16 @@
 <meta property="og:site_name" content="Autism Kin">
 <meta property="og:image" content="https://autismkin.com/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NGO","name":"Autism Kin Association","alternateName":"Autism Kin","url":"https://autismkin.com/","logo":"https://autismkin.com/img/icon-512.png","email":"info@autismkin.com","description":"Free courses and guides in English, Spanish and Mandarin for families of children with autism.","areaServed":{"@type":"City","name":"Los Angeles"},"knowsLanguage":["en","es","zh-Hans"],"sameAs":["https://www.instagram.com/joinautismkin/","https://www.facebook.com/joinautismkin"]}
 </script>
 
 <style>
-/* Layout: left-aligned column, one clean sans-serif (the device system font). Sticky header with page links and a language switch.
+/* Headings: Fraunces (free, SIL OFL; file in /fonts), a soft serif close to the one on superlunardesign.com (P22 Mackinac). Body stays the device font. */
+@font-face{font-family:"Fraunces"; src:url("/fonts/fraunces.woff2") format("woff2"); font-weight:100 900; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* Layout: left-aligned column, serif headings (Fraunces) with the device system font for text. Sticky header with page links and a language switch.
    The one bold moment is the hero: a large headline beside the infinity mark drawing itself once. */
 :root{
   --ivory:#F9F7F1; --sand:#EFE9D8; --navy:#1B2A4A; --gold:#D9A441; --deep-gold:#7C5A14; --slate:#4E5A72;
@@ -40,7 +44,7 @@
   --accent:var(--gold); --accent-text:var(--deep-gold); --rule:#DDD5C2; --mark-a:var(--navy); --mark-b:var(--gold);
   --band-bg:var(--navy); --band-fg:#F9F7F1; --band-muted:#C9CFDB; --field-bg:#FFFFFF; --field-border:#CFC6B2;
   --btn-bg:var(--navy); --btn-fg:#F9F7F1; --ok:#2F6B4F;
-  --display:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
   --body:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --wrap:72rem;
 }
@@ -952,6 +956,11 @@ html.is-dark .hero-mark .glint{stroke:#E2B45A} html.is-dark .hero-mark .glint.g2
 .foot-links{display:grid; grid-template-columns:repeat(2, auto); gap:.2rem 1.75rem; justify-content:end}
 .foot-links span{grid-column:1 / -1; margin-top:.6rem}
 @media (max-width:720px){ .foot-links{justify-content:start; text-align:left} }
+/* Superlunar-style headings: a soft serif at a lighter weight, with normal letter spacing (not for Chinese, which keeps the device font) */
+html:not(:lang(zh)) :is(h1,h2,h3,.brand-name,.numeral,.g-num,.founder blockquote,.mission,.faq-list summary,.site-foot .tagline,.hc-path b,.j-intro,.story-text p:first-child){font-variation-settings:"SOFT" 100, "WONK" 0}
+html:not(:lang(zh)) :is(h1,h2,h3){font-weight:450; letter-spacing:-0.012em}
+html:not(:lang(zh)) .hero h1{font-weight:400; letter-spacing:-0.02em; line-height:1.05}
+html:not(:lang(zh)) .brand-name{font-family:var(--body)}
 </style>
 <!-- MailerLite Universal -->
 <script>

@@ -9,7 +9,7 @@ Read README.md first. These are the rules Peter (the site owner) has set. He is 
 - To check a change visually, open `index.html` with Playwright (serving files from disk); local servers may be blocked.
 
 ## Design
-- Minimal, innovative, immersive. Fonts: the device's system font only (no serif, no Inter).
+- Minimal, innovative, immersive. Fonts: headings in Fraunces (self-hosted in `fonts/`, a free look-alike of the font on superlunardesign.com, chosen by Peter Dec 2026); body text and Chinese use the device system font. No Inter.
 - Home page order: hero, Caregiver Course, guides, Visual supports, then the rest.
 - Visual supports are for parents first, but must still work for ABA, SLP, OT and teachers.
 - Parents can start the course without an account (guest progress is saved on the device).
