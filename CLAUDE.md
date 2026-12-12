@@ -9,6 +9,7 @@ Read README.md first. These are the rules Peter (the site owner) has set. He is 
 - To check a change visually, open `index.html` with Playwright (serving files from disk); local servers may be blocked.
 
 ## Design
+- Light mode is the default for everyone (the device setting is ignored); dark mode is a switch in the menu (About dropdown on computers, bottom of the menu on phones and tablets).
 - Minimal, innovative, immersive. Fonts: headings in Fraunces (self-hosted in `fonts/`, a free look-alike of the font on superlunardesign.com, chosen by Peter Dec 2026); body text and Chinese use the device system font. No Inter.
 - Home page (simplified Dec 2026, phone-first): hero (Start the free course, plus a short-video invitation card; no glowing background effects), then a welcoming directory ("We're glad you're here.") (Caregiver Course, Video library, Guide library, Visual supports, Find support, FAQ; boxes equal height), then the moving guide shelf, then "Not sure where to start?" (one "Start here" card plus a line of links), then the note from our founder, then the start-the-course band. Keep it short: details belong on each page, not the home page.
 - Visual supports are for parents first, but must still work for ABA, SLP, OT and teachers.
@@ -16,7 +17,7 @@ Read README.md first. These are the rules Peter (the site owner) has set. He is 
 - Course lessons: each lesson shows its short video at the top (progress shared with the Video library) and, under "Try this at home", ready-made visuals that match it (`LESSON_VISUALS` in `index.html`; links open `/visual-supports/?v=<kind>&q=<example>`).
 - Parents can start the course without an account (guest progress is saved on the device).
 
-- Home-screen app (Dec 2026): `manifest.webmanifest` (opens at Visual supports) and `sw.js` (offline support). Pages load from the network first and fall back to the saved copy offline; videos are never stored. If you change what `sw.js` saves, bump `CACHE` ("ak-v1" → "ak-v2") so phones refresh it. Visual supports shows a "Keep Autism Kin on your phone" card on phones (install button where the browser allows it, Share → Add to Home Screen steps on iPhone).
+- Home-screen app (Dec 2026): `manifest.webmanifest` (opens at Visual supports) and `sw.js` (offline support). Pages load from the network first and fall back to the saved copy offline; videos are never stored. If you change what `sw.js` saves, bump `CACHE` ("ak-v1" → "ak-v2") so phones refresh it. On phones, every page invites families to install it: a "Get the free Autism Kin app" pop-up when the site opens (not again for 7 days after "Not now", never once installed) and a card in the footer (install button where the browser allows it, Share → Add to Home Screen steps on iPhone).
 
 ## Services
 - Firebase (accounts, database). Rules live in `firebase/firestore.rules`; Peter pastes them into the Firebase console himself.
