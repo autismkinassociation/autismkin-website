@@ -412,6 +412,17 @@ body.ls-on #ask-fab:not(.moved){bottom:7rem}
 }
 @page{margin:.5in}
 .vs-wrap{display:flex; flex-direction:column; gap:1.2rem}
+.pb-timer{display:flex; align-items:center; justify-content:center; gap:1rem; flex-wrap:wrap}
+.pb-tboxes{display:flex; justify-content:center; flex-wrap:wrap; gap:.4rem; margin-top:1rem}
+.pb-tbox{width:2.6rem; height:2.6rem; border:2.5px solid #1B2A4A; border-radius:10px; display:grid; place-items:center; font-weight:800; color:#1B2A4A; background:#FFF6DF}
+.pb-sc .pb-dc{min-width:4.5rem}
+.pb-scstar{font-size:2rem; color:#D9A441; line-height:1}
+#vs-play .vp-clock{position:relative; width:min(70vw, 17rem); aspect-ratio:1; border-radius:50%; background:conic-gradient(#D9A441 var(--deg, 360deg), #EFE9D8 0); display:grid; place-items:center; box-shadow:inset 0 0 0 6px #fff, 0 10px 30px -14px rgba(27,42,74,.4)}
+#vs-play .vp-clock b{background:#fff; border-radius:50%; width:62%; aspect-ratio:1; display:grid; place-items:center; font-size:clamp(1.8rem, 9vw, 2.8rem); font-variant-numeric:tabular-nums}
+#vs-play .vp-mins{display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem}
+#vs-play .vp-mins button, #vs-play .vp-go{font:inherit; font-weight:700; border:2px solid #DDD5C2; background:#fff; color:#1B2A4A; border-radius:999px; padding:.45rem .9rem; min-height:2.8rem; cursor:pointer}
+#vs-play .vp-mins button[aria-pressed="true"]{background:#1B2A4A; color:#F9F7F1; border-color:#1B2A4A}
+#vs-play .vp-go{background:#D9A441; border-color:#D9A441; min-width:8rem; font-size:1.1rem}
 .vs-actions2{display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; margin-top:.7rem}
 .vs-actions2 button{font:inherit; font-weight:700; background:none; border:0; padding:.4rem 0; color:var(--accent-text); text-decoration:underline; text-underline-offset:3px; cursor:pointer; min-height:2.6rem}
 #vs-mine{margin-bottom:1.6rem}
@@ -1520,6 +1531,7 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
           <label><span data-t="pb_name"></span><input id="pb-name" type="text" maxlength="40" data-tph="pb_name_ph"></label>
           <label><span data-t="pb_labels"></span><select id="pb-lang"></select></label>
           <label id="pb-size-wrap"><span data-t="pb_size"></span><select id="pb-size"></select></label>
+          <label id="pb-min-wrap" hidden><span data-t="pb_timer_len"></span><select id="pb-min"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="10">10</option><option value="15">15</option></select></label>
           <label id="pb-tok-wrap" hidden><span data-t="pb_tokens"></span><select id="pb-tok"><option>3</option><option>5</option><option>10</option></select></label>
           <label class="pb-check"><input id="pb-color" type="checkbox" checked> <span data-t="pb_color"></span></label>
           <label class="pb-check" id="pb-data-wrap" hidden><input id="pb-data" type="checkbox"> <span data-t="pb_data"></span></label>
@@ -2339,10 +2351,10 @@ Object.assign(PB_ICONS, {"therapy":"<path d=\"M4 21V8l8-5 8 5v13\"/><path d=\"M3
 
 /* Picture schedule / PECS builder. Everything stays in this browser; photos are never uploaded. */
 var PB_POS = {p:"#FFF1A8", v:"#CDEBC4", d:"#D3E2F7", s:"#F8D3E1", x:"#FCDDBF", q:"#E2D8F4"};
-var PB = {brand:false, preset:"", layout:"firstthen", slots:[], caps:[], own:[], cat:"all", lang:"site", size:"", color:true, seq:0, note:"", tokens:5, data:false, role:"parent"};
+var PB = {mins:5, brand:false, preset:"", layout:"firstthen", slots:[], caps:[], own:[], cat:"all", lang:"site", size:"", color:true, seq:0, note:"", tokens:5, data:false, role:"parent"};
 try{ var _pbr = localStorage.getItem("ak-pb-role"); if (_pbr) PB.role = _pbr; }catch(e){}
-var PB_LAYOUTS = {firstthen:{max:2, size:"l"}, routine:{max:6, size:"m"}, choice:{max:6, size:"m"}, sheet:{max:24, size:"m"}, token:{max:1, size:"l"}, steps:{max:12, size:"s"}, core:{max:30, size:"s"}, scale:{max:5, size:"s"}, story:{max:6, size:"m"}};
-var PB_ORDER = ["firstthen","routine","choice","sheet","token","steps","core","scale","story"];
+var PB_LAYOUTS = {firstthen:{max:2, size:"l"}, routine:{max:6, size:"m"}, choice:{max:6, size:"m"}, sheet:{max:24, size:"m"}, token:{max:1, size:"l"}, steps:{max:12, size:"s"}, core:{max:30, size:"s"}, scale:{max:5, size:"s"}, story:{max:6, size:"m"}, timer:{max:1, size:"l"}, calm:{max:4, size:"m"}, selfcheck:{max:4, size:"m"}};
+var PB_ORDER = ["firstthen","routine","choice","sheet","token","steps","core","scale","story","timer","calm","selfcheck"];
 var PB_SIZES = {s:"1.5in", m:"2in", l:"2.8in"};
 var PB_CATS = [["all","pb_c_all"],["r","pb_c_r"],["p","pb_c_p"],["a","pb_c_a"],["n","pb_c_n"],["f","pb_c_f"],["s","pb_c_s"],["t","pb_c_t"],["c","pb_c_c"],["own","pb_c_own"]];
 // Who is making it: each role gets tips, suggested layouts first, and quick starts. Every layout stays open to everyone.
@@ -2357,6 +2369,12 @@ var PB_ROLES = {
 };
 if (!PB_ROLES[PB.role]) PB.role = "parent";
 var PB_Q = {
+  waittab:{l:"timer", c:["tablet"], mins:5},
+  waitpark:{l:"timer", c:["park"], mins:2},
+  calmplan:{l:"calm", c:["breathe","squeeze","break","headphones"]},
+  calmschool:{l:"calm", c:["breathe","count","walk","help"]},
+  morningcheck:{l:"selfcheck", c:["teeth","dress","shoes"]},
+  tablecheck:{l:"selfcheck", c:["sit","eat","alldone"]},
   morning:{l:"routine", c:["wake","toilet","teeth","dress","eat","shoes"]},
   bedtime:{l:"routine", c:["bath","teeth","book","bed"]},
   park:{l:"firstthen", c:["shoes","park"]},
@@ -2414,6 +2432,7 @@ function renderBuilder(){
   var sz = document.getElementById("pb-size"), size = PB.size || PB_LAYOUTS[PB.layout].size; sz.textContent = "";
   [["s","pb_size_s"],["m","pb_size_m"],["l","pb_size_l"]].forEach(function(o){ var op = document.createElement("option"); op.value = o[0]; op.textContent = t(o[1]); sz.appendChild(op); }); sz.value = size;
   document.getElementById("pb-color").checked = PB.color;
+  document.getElementById("pb-min-wrap").hidden = PB.layout !== "timer"; document.getElementById("pb-min").value = String(PB.mins);
   document.getElementById("pb-tok-wrap").hidden = PB.layout !== "token"; document.getElementById("pb-tok").value = String(PB.tokens);
   document.getElementById("pb-data-wrap").hidden = PB.layout !== "steps"; document.getElementById("pb-data").checked = PB.data;
   document.getElementById("pb-name").placeholder = t("pb_name_ph"); document.getElementById("pb-word").placeholder = t("pb_word_ph");
@@ -2441,6 +2460,17 @@ function renderBuilder(){
     h += '<div class="pb-scale">'; for (i = 0; i < 5; i++) h += '<div class="pb-lv" style="background:' + (PB.color ? PB_LV[i] : "#fff") + '"><div class="pb-num">' + (5 - i) + '</div>' + (PB.slots[i] ? pbSlotHTML(i, 0, true) : pbEmptySlot()) + '<div class="pb-lvt"><b>' + gsEsc(t("pb_lv" + (5 - i))) + '</b>' + pbCap(i, "pb_lv_ph", 2) + '</div></div>'; h += '</div>';
   } else if (PB.layout === "story"){
     h += '<div class="pb-story">'; for (i = 0; i < Math.max(PB.slots.length, 2); i++) h += '<div class="pb-panel">' + (PB.slots[i] ? pbSlotHTML(i, i + 1) : pbEmptySlot()) + pbCap(i, "pb_story_ph", 3) + '</div>'; h += '</div>';
+  } else if (PB.layout === "timer"){
+    var tb = ""; for (i = 0; i < PB.mins; i++) tb += '<span class="pb-tbox">' + (PB.mins - i) + '</span>';
+    h += '<div class="pb-timer"><div class="pb-col"><div class="pb-head">' + gsEsc(t("pb_wait_h")) + '</div>' + pbCardHTML(pbFind("wait")) + '</div><div class="pb-arrow" aria-hidden="true">→</div><div class="pb-col"><div class="pb-head">' + gsEsc(t("pb_then")) + '</div>' + (PB.slots[0] ? pbSlotHTML(0) : pbEmptySlot()) + '</div></div>' +
+      '<div class="pb-tboxes">' + tb + '</div><p class="pb-codes">' + gsEsc(t("pb_timer_cross")) + '</p>';
+  } else if (PB.layout === "calm"){
+    h += '<div class="pb-head" style="text-align:center;margin-bottom:.7rem">' + gsEsc(t("pb_calm_h")) + '</div><div class="pb-row">'; for (i = 0; i < Math.max(PB.slots.length, 2); i++) h += PB.slots[i] ? pbSlotHTML(i, i + 1) : pbEmptySlot(); h += '</div><div class="pb-donebar">' + gsEsc(t("pb_calm_f")) + '</div>';
+  } else if (PB.layout === "selfcheck"){
+    var cols = t("pb_sc_cols").split("|");
+    h += '<div class="pb-head" style="text-align:center;margin-bottom:.7rem">' + gsEsc(t("pb_sc_h")) + '</div><table class="pb-ta pb-sc"><thead><tr><th></th>' + cols.map(function(c){ return '<th class="pb-dc">' + gsEsc(c) + '</th>'; }).join("") + '</tr></thead><tbody>';
+    for (i = 0; i < Math.max(PB.slots.length, 2); i++) h += '<tr><td>' + (PB.slots[i] ? pbSlotHTML(i, 0, true) : pbEmptySlot()) + '</td>' + pbRep(cols.length, '<td class="pb-dc"><span class="pb-scstar">☆</span></td>') + '</tr>';
+    h += '</tbody></table>';
   } else {
     if (!PB.slots.length) h += '<p class="pb-empty">' + gsEsc(t("pb_empty")) + '</p>';
     else { h += '<div class="pb-sheet" style="grid-template-columns:repeat(' + ({s:4, m:3, l:2})[size] + ', auto)">'; PB.slots.forEach(function(id, k){ h += '<div>' + pbSlotHTML(k) + '</div>'; }); h += '</div>'; }
@@ -2462,8 +2492,8 @@ function renderBuilder(){
 // Visual supports: a starting page of kinds of visuals; each opens its own view (?v=<kind>) with
 // Autism Kin's ready-made examples (branded) and a simple maker for that kind.
 var VS = {view: null};
-var VS_TYPES = ["firstthen","routine","choice","token","scale","story","sheet","core","steps"];
-var VS_SAMPLE = {firstthen:["shoes","park"], routine:["wake","teeth","eat","shoes"], choice:["snack","play","book","music"], token:["star","star","star"], scale:["happy","calm","sad","angry"], story:["car","wait","doctor","home"], sheet:["help","break","alldone","wait"], core:["k_more","stop","help","k_no"], steps:["wash","teeth","dress","shoes"]};
+var VS_TYPES = ["firstthen","routine","choice","token","timer","calm","scale","story","selfcheck","sheet","core","steps"];
+var VS_SAMPLE = {firstthen:["shoes","park"], routine:["wake","teeth","eat","shoes"], choice:["snack","play","book","music"], token:["star","star","star"], scale:["happy","calm","sad","angry"], story:["car","wait","doctor","home"], sheet:["help","break","alldone","wait"], core:["k_more","stop","help","k_no"], steps:["wash","teeth","dress","shoes"], timer:["wait","tablet"], calm:["breathe","squeeze","break","headphones"], selfcheck:["teeth","dress","shoes"]};
 var PB_MARK_SVG = '<svg class="pb-mark" viewBox="-6 27 108 56" aria-hidden="true" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M48 55 C60 77 96 79 96 55 C96 31 60 33 48 55" stroke="#D9A441"/><path d="M48 55 C36 33 0 31 0 55 C0 79 36 77 48 55" stroke="#1B2A4A"/></svg>';
 function vsFromUrl(){ var m = location.search.match(/[?&]v=([a-z]+)/); VS.view = m && VS_TYPES.indexOf(m[1]) > -1 ? m[1] : null; }
 vsFromUrl();
@@ -2512,11 +2542,11 @@ function renderVS(){
 var VS_SAVE_KEY = "ak-vs-saved";
 function vsSaved(){ try{ return JSON.parse(localStorage.getItem(VS_SAVE_KEY) || "[]"); }catch(e){ return []; } }
 function vsSnap(){ var nm = document.getElementById("pb-name");
-  return {l: PB.layout, s: PB.slots.slice(), c: PB.caps.slice(), n: nm ? nm.value.trim() : "", t: PB.tokens, g: PB.lang, z: PB.size, o: PB.color, d: PB.data, b: PB.brand, p: PB.preset,
+  return {l: PB.layout, s: PB.slots.slice(), c: PB.caps.slice(), n: nm ? nm.value.trim() : "", t: PB.tokens, m: PB.mins, g: PB.lang, z: PB.size, o: PB.color, d: PB.data, b: PB.brand, p: PB.preset,
     own: PB.own.filter(function(o){ return PB.slots.indexOf(o.id) > -1; })}; }
 function vsApply(x){
   (x.own || []).forEach(function(o){ if (!pbFind(o.id)) PB.own.push(o); var n = +String(o.id).replace("own", ""); if (n > PB.seq) PB.seq = n; });
-  PB.layout = PB_LAYOUTS[x.l] ? x.l : "firstthen"; PB.slots = (x.s || []).filter(function(id){ return !id || pbFind(id); }); PB.caps = x.c || []; PB.tokens = x.t || 5; PB.lang = x.g || "site"; PB.size = x.z || "";
+  PB.layout = PB_LAYOUTS[x.l] ? x.l : "firstthen"; PB.slots = (x.s || []).filter(function(id){ return !id || pbFind(id); }); PB.caps = x.c || []; PB.tokens = x.t || 5; PB.mins = x.m || 5; PB.lang = x.g || "site"; PB.size = x.z || "";
   PB.color = x.o !== false; PB.data = !!x.d; PB.brand = !!x.b; PB.preset = x.p || ""; PB.savedId = x.id || null; PB.note = "";
   var nm = document.getElementById("pb-name"); if (nm) nm.value = x.n || ""; VS.view = PB.layout;
 }
@@ -2566,8 +2596,16 @@ function vsPlay(){
       hint = t("vs_tap_done");
       h = '<div class="vp-ft">' + ids.map(function(x, k){ return '<div style="text-align:center"><p class="vp-lbl">' + gsEsc(t(k ? "pb_then" : "pb_first")) + '</p>' + card(x, (st.done[x.i] ? " done" : "") + (!st.done[x.i] && ids.slice(0, k).every(function(y){ return st.done[y.i]; }) ? " now" : "")) + '</div>' + (k < ids.length - 1 ? '<span class="vp-arrow" aria-hidden="true">→</span>' : ""); }).join("") + '</div>';
       allDone = ids.every(function(x){ return st.done[x.i]; });
-    } else if (L === "routine" || L === "steps" || L === "story"){
-      hint = t("vs_tap_done"); var cur = null; ids.forEach(function(x){ if (cur === null && !st.done[x.i]) cur = x.i; });
+    } else if (L === "timer"){
+      var rem = st.left === undefined ? PB.mins * 60 : st.left, tot = (st.total || PB.mins * 60), c1 = pbFind(ids[0].id);
+      hint = st.run ? "" : t("vs_timer_hint");
+      h = '<div class="vp-mins" role="group">' + [1, 2, 3, 5, 10, 15].map(function(m){ return '<button type="button" data-vpmin="' + m + '" aria-pressed="' + ((st.total || PB.mins * 60) === m * 60) + '">' + m + ' min</button>'; }).join("") + '</div>' +
+        '<div class="vp-clock" style="--deg:' + Math.round(360 * rem / tot) + 'deg" role="timer" aria-live="off"><b>' + Math.floor(rem / 60) + ':' + ("0" + (rem % 60)).slice(-2) + '</b></div>' +
+        '<button type="button" class="vp-go" data-vpgo>' + gsEsc(st.run ? t("vs_pause") : t("vs_start_t")) + '</button>' +
+        '<div class="vp-ft"><p class="vp-lbl">' + gsEsc(t("pb_then")) + '</p>' + card(ids[0]) + '</div>';
+      allDone = rem <= 0;
+    } else if (L === "routine" || L === "steps" || L === "story" || L === "selfcheck"){
+      hint = L === "selfcheck" ? t("vs_tap_check") : t("vs_tap_done"); var cur = null; ids.forEach(function(x){ if (cur === null && !st.done[x.i]) cur = x.i; });
       h = '<div class="vp-list">' + ids.map(function(x){ var c = pbFind(x.id); return '<button type="button" class="vp-c' + (st.done[x.i] ? " done" : "") + (x.i === cur ? " now" : "") + '" data-vpi="' + x.i + '">' + pbCardHTML(c) + '<span class="vp-cap">' + gsEsc(PB.caps[x.i] || vpWord(c)) + '</span></button>'; }).join("") + '</div>';
       allDone = cur === null;
     } else if (L === "token"){
@@ -2583,17 +2621,24 @@ function vsPlay(){
     }
     ov.innerHTML = '<div class="vp-top"><h2>' + gsEsc(name) + '</h2><button type="button" data-vpread aria-pressed="' + VP.speak + '">' + gsEsc(t("vs_read")) + '</button><button type="button" class="vp-x" data-vpx aria-label="' + gsEsc(t("vs_close")) + '">×</button></div>' +
       '<div class="vp-body" style="--pbs:' + (L === "core" || L === "sheet" ? "min(26vw, 7.5rem)" : "min(38vw, 11rem)") + '"><p class="vp-hint">' + gsEsc(hint) + '</p>' + h +
-      (allDone ? '<button type="button" class="vp-again" data-vpreset>' + gsEsc(t("vs_reset")) + '</button><div class="vp-yay" role="status">' + STAR_SVG + gsEsc(L === "token" ? t("vs_great") : t("vs_alldone")) + '</div>' : "") +
+      (allDone ? '<button type="button" class="vp-again" data-vpreset>' + gsEsc(t("vs_reset")) + '</button><div class="vp-yay" role="status">' + STAR_SVG + gsEsc(L === "timer" ? t("vs_timer_done") : L === "token" || L === "selfcheck" ? t("vs_great") : t("vs_alldone")) + '</div>' : "") +
       '</div><p class="vp-brand">' + t("vs_brand_foot") + '</p>';
   }
-  function close(){ ov.remove(); document.documentElement.classList.remove("vp-open"); document.removeEventListener("keydown", onKey); if (window.speechSynthesis) speechSynthesis.cancel(); if (opener && opener.focus) opener.focus(); }
+  function close(){ clearInterval(st.iv); ov.remove(); document.documentElement.classList.remove("vp-open"); document.removeEventListener("keydown", onKey); if (window.speechSynthesis) speechSynthesis.cancel(); if (opener && opener.focus) opener.focus(); }
   function onKey(e){ if (e.key === "Escape") close(); }
   var opener = document.activeElement;
   ov.addEventListener("click", function(e){
     var b = e.target.closest("button"); if (!b) return;
     if (b.hasAttribute("data-vpx")) return close();
     if (b.hasAttribute("data-vpread")){ VP.speak = !VP.speak; try{ localStorage.setItem("ak-vs-speak", VP.speak ? "1" : "0"); }catch(x){} draw(); return; }
-    if (b.hasAttribute("data-vpreset")){ st = {done: {}, pick: null, sent: [], toks: 0}; draw(); return; }
+    if (b.hasAttribute("data-vpreset")){ clearInterval(st.iv); st = {done: {}, pick: null, sent: [], toks: 0}; draw(); return; }
+    if (b.dataset.vpmin){ clearInterval(st.iv); st.run = false; st.total = +b.dataset.vpmin * 60; st.left = st.total; draw(); return; }
+    if (b.hasAttribute("data-vpgo")){
+      if (st.run){ clearInterval(st.iv); st.run = false; draw(); return; }
+      if (st.left === undefined || st.left <= 0){ st.total = st.total || PB.mins * 60; st.left = st.total; }
+      st.run = true; vpSay(t("pb_wait_h"));
+      st.iv = setInterval(function(){ if (!document.body.contains(ov)){ clearInterval(st.iv); return; } st.left--; if (st.left <= 0){ st.left = 0; st.run = false; clearInterval(st.iv); vpSay(t("vs_timer_done") + " " + vpWord(pbFind(ids[0].id))); } draw(); }, 1000);
+      draw(); return; }
     if (b.hasAttribute("data-vpclr")){ st.sent = []; draw(); return; }
     if (b.hasAttribute("data-vpsay")){ vpSay(st.sent.join(" ")); return; }
     if (b.dataset.vptok !== undefined){ var k = +b.dataset.vptok; st.toks = k < st.toks ? k : k + 1; if (st.toks >= PB.tokens) vpSay(t("vs_great") + " " + vpWord(pbFind(ids[0].id))); draw(); return; }
@@ -2601,7 +2646,7 @@ function vsPlay(){
       var i = +b.dataset.vpi, c = pbFind(PB.slots[i]), w = PB.caps[i] || vpWord(c);
       if (L === "core"){ st.sent.push(vpWord(c)); vpSay(vpWord(c)); }
       else if (L === "token"){ vpSay(w); }
-      else if (L === "firstthen" || L === "routine" || L === "steps" || L === "story"){ st.done[i] = !st.done[i]; vpSay(w); if (ids.every(function(x){ return st.done[x.i]; })) setTimeout(function(){ vpSay(t("vs_alldone")); }, 900); }
+      else if (L === "firstthen" || L === "routine" || L === "steps" || L === "story" || L === "selfcheck"){ st.done[i] = !st.done[i]; vpSay(w); if (ids.every(function(x){ return st.done[x.i]; })) setTimeout(function(){ vpSay(t("vs_alldone")); }, 900); }
       else { st.pick = i; vpSay(w); }
       draw(); var again = ov.querySelector('[data-vpi="' + i + '"]'); if (again) again.focus({preventScroll: true});
     }
@@ -2651,7 +2696,7 @@ function pbAdd(id){ var max = PB_LAYOUTS[PB.layout].max;
 function pbLoad(k){ var q = PB_Q[k]; if (!q) return; PB.preset = k; PB.brand = true; PB.savedId = null;
   PB.layout = q.l; PB.size = ""; PB.note = ""; PB.slots = (q.c === "core" ? pbCoreIds() : q.c).slice(0, PB_LAYOUTS[q.l].max);
   PB.caps = q.caps ? PB.slots.map(function(x, i){ return t(q.caps + (i + 1)); }) : [];
-  if (q.tokens) PB.tokens = q.tokens; if (q.data) PB.data = true;
+  if (q.tokens) PB.tokens = q.tokens; if (q.data) PB.data = true; if (q.mins) PB.mins = q.mins;
   PB.cat = q.l === "core" ? "c" : "all";
   document.getElementById("pb-name").value = t("pb_q_" + k); Track.hit("pb_q_" + k);
   renderBuilder();
@@ -2681,6 +2726,7 @@ document.addEventListener("change", function(e){
   if (e.target.id === "pb-size"){ PB.size = e.target.value; renderBuilder(); }
   if (e.target.id === "pb-color"){ PB.color = e.target.checked; renderBuilder(); }
   if (e.target.id === "pb-tok"){ PB.tokens = +e.target.value; renderBuilder(); }
+  if (e.target.id === "pb-min"){ PB.mins = +e.target.value; renderBuilder(); }
   if (e.target.id === "pb-data"){ PB.data = e.target.checked; renderBuilder(); }
   if (e.target.id === "pb-file" && e.target.files && e.target.files[0]){
     var f = e.target.files[0], word = document.getElementById("pb-word").value.trim(), rd = new FileReader();
@@ -2963,6 +3009,18 @@ Object.assign(T.zh, { vs_lede:"用图片帮助孩子了解正在发生什么、�
 Object.assign(T.en, { vs_use:"Use on screen", vs_save:"Save", vs_share:"Share link", vs_saved:"Saved on this device. Find it under My boards.", vs_save_full:"This device has no room for more saved boards.", vs_link_copied:"Link copied. Paste it into a text or email.", vs_link_note:"Your own photos stay on this device and aren't in the link.", vs_my:"My boards", vs_open:"Open", vs_del:"Delete", vs_close:"Close", vs_read:"Read aloud", vs_great:"Great job!", vs_alldone:"All done!", vs_tap_done:"Tap each step when it's done", vs_tap_choose:"Tap to choose", vs_tap_say:"Tap words to make a sentence", vs_tap_star:"Tap a circle to add a star", vs_working:"Working for", vs_nothing:"Add pictures first, then tap Use on screen.", vs_reset:"Start again", vs_clear_s:"Clear", vs_say_all:"Say it", vs_untitled:"My board" });
 Object.assign(T.es, { vs_use:"Usar en pantalla", vs_save:"Guardar", vs_share:"Compartir enlace", vs_saved:"Guardado en este dispositivo. Búsquelo en Mis tableros.", vs_save_full:"Este dispositivo no tiene espacio para más tableros guardados.", vs_link_copied:"Enlace copiado. Péguelo en un mensaje o correo.", vs_link_note:"Sus propias fotos se quedan en este dispositivo y no van en el enlace.", vs_my:"Mis tableros", vs_open:"Abrir", vs_del:"Borrar", vs_close:"Cerrar", vs_read:"Leer en voz alta", vs_great:"¡Muy bien!", vs_alldone:"¡Terminado!", vs_tap_done:"Toque cada paso cuando esté hecho", vs_tap_choose:"Toque para elegir", vs_tap_say:"Toque palabras para formar una frase", vs_tap_star:"Toque un círculo para agregar una estrella", vs_working:"Trabajando por", vs_nothing:"Primero agregue imágenes y luego toque Usar en pantalla.", vs_reset:"Empezar de nuevo", vs_clear_s:"Borrar", vs_say_all:"Decirlo", vs_untitled:"Mi tablero" });
 Object.assign(T.zh, { vs_use:"在屏幕上使用", vs_save:"保存", vs_share:"分享链接", vs_saved:"已保存在本设备上，可在“我的板”中找到。", vs_save_full:"本设备没有空间保存更多板了。", vs_link_copied:"链接已复制，可粘贴到短信或邮件中。", vs_link_note:"您自己的照片只保存在本设备上，不会包含在链接中。", vs_my:"我的板", vs_open:"打开", vs_del:"删除", vs_close:"关闭", vs_read:"朗读", vs_great:"做得好！", vs_alldone:"全部完成！", vs_tap_done:"每完成一步就点一下", vs_tap_choose:"点一下来选择", vs_tap_say:"点选词语组成句子", vs_tap_star:"点圆圈加一颗星", vs_working:"努力目标", vs_nothing:"请先添加图片，再点“在屏幕上使用”。", vs_reset:"重新开始", vs_clear_s:"清除", vs_say_all:"说出来", vs_untitled:"我的板" });
+Object.assign(T.en, { pb_l_timer:"Visual timer", pb_l_timer_d:"Shows how long to wait, then what comes next.", pb_l_calm:"Calm-down plan", pb_l_calm_d:"Up to 4 things to do when feelings get big.", pb_l_selfcheck:"Self-check chart", pb_l_selfcheck_d:"Your child checks off what they did, with a star for each.",
+  pb_wait_h:"Wait", pb_timer_cross:"Cross off one box each minute.", pb_timer_len:"Minutes", pb_calm_h:"When I feel upset, I can:", pb_calm_f:"Then I feel calm and ready.", pb_sc_h:"I did it!", pb_sc_cols:"Morning|Afternoon|Evening",
+  pb_q_waittab:"Wait for the tablet", pb_q_waitpark:"Wait, then the park", pb_q_calmplan:"My calm-down plan", pb_q_calmschool:"Calm-down plan for school", pb_q_morningcheck:"Morning self-check", pb_q_tablecheck:"Mealtime self-check",
+  vs_start_t:"Start", vs_pause:"Pause", vs_timer_hint:"Pick how long, then tap Start", vs_tap_check:"Tap each one you did", vs_timer_done:"Time's up!" });
+Object.assign(T.es, { pb_l_timer:"Temporizador visual", pb_l_timer_d:"Muestra cuánto hay que esperar y qué viene después.", pb_l_calm:"Plan para calmarse", pb_l_calm_d:"Hasta 4 cosas que hacer cuando los sentimientos son grandes.", pb_l_selfcheck:"Tabla de autocontrol", pb_l_selfcheck_d:"Su hijo marca lo que hizo, con una estrella por cada uno.",
+  pb_wait_h:"Esperar", pb_timer_cross:"Tache una casilla cada minuto.", pb_timer_len:"Minutos", pb_calm_h:"Cuando me siento molesto, puedo:", pb_calm_f:"Luego me siento tranquilo y listo.", pb_sc_h:"¡Lo hice!", pb_sc_cols:"Mañana|Tarde|Noche",
+  pb_q_waittab:"Esperar la tableta", pb_q_waitpark:"Esperar y luego el parque", pb_q_calmplan:"Mi plan para calmarme", pb_q_calmschool:"Plan para calmarme en la escuela", pb_q_morningcheck:"Revisión de la mañana", pb_q_tablecheck:"Revisión a la hora de comer",
+  vs_start_t:"Empezar", vs_pause:"Pausa", vs_timer_hint:"Elija cuánto tiempo y toque Empezar", vs_tap_check:"Toque cada cosa que hizo", vs_timer_done:"¡Se acabó el tiempo!" });
+Object.assign(T.zh, { pb_l_timer:"可视计时器", pb_l_timer_d:"显示还要等多久，以及接下来做什么。", pb_l_calm:"平静计划", pb_l_calm_d:"情绪很强烈时可以做的最多 4 件事。", pb_l_selfcheck:"自我检查表", pb_l_selfcheck_d:"孩子自己勾选完成的事，每项得一颗星。",
+  pb_wait_h:"等待", pb_timer_cross:"每过一分钟划掉一格。", pb_timer_len:"分钟", pb_calm_h:"我难过或生气时，可以：", pb_calm_f:"然后我会平静下来，准备好。", pb_sc_h:"我做到了！", pb_sc_cols:"早上|下午|晚上",
+  pb_q_waittab:"等平板", pb_q_waitpark:"等一等，然后去公园", pb_q_calmplan:"我的平静计划", pb_q_calmschool:"学校平静计划", pb_q_morningcheck:"早晨自我检查", pb_q_tablecheck:"用餐自我检查",
+  vs_start_t:"开始", vs_pause:"暂停", vs_timer_hint:"选好时间，然后点“开始”", vs_tap_check:"点选你做到的每一项", vs_timer_done:"时间到！" });
 // Video library words
 var VIDEO_POSTER_BASE = "https://autismkin-videos.peter-rodriguez.workers.dev/v1/";
 Object.assign(T.en, { hv_title:"New here? Start with a short video", hv_sub:"Friendly one-minute videos for parents, in English and Spanish, with captions." });
