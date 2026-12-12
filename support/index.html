@@ -992,7 +992,7 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
     <div class="head-row wrap">
       <a data-go="home" class="brand" href="/" data-nav="home" aria-label="Autism Kin Association">
         <svg viewBox="-6 27 108 56" aria-hidden="true" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M48 55 C60 77 96 79 96 55 C96 31 60 33 48 55" stroke="var(--mark-b)"/><path d="M48 55 C36 33 0 31 0 55 C0 79 36 77 48 55" stroke="var(--mark-a)"/></svg>
-        <span class="brand-name"><b>Autism Kin</b><span>association</span></span>
+        <span class="brand-name"><b>Autism Kin</b> <span>association</span></span>
       </a>
       <nav class="nav" id="nav" aria-label="Main">
         <a data-go="home" href="/" data-nav="home" data-t="nav_home">Home</a>
@@ -1020,9 +1020,9 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
       </nav>
       <div class="head-tools">
         <div class="lang" role="group" aria-label="Language">
-          <button type="button" data-lang="en" aria-pressed="true" aria-label="English" lang="en">EN</button>
-          <button type="button" data-lang="es" aria-pressed="false" aria-label="Español" lang="es">ES</button>
-          <button type="button" data-lang="zh" aria-pressed="false" aria-label="中文" lang="zh">中文</button>
+          <button type="button" data-lang="en" aria-pressed="true" aria-label="EN, English" lang="en">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false" aria-label="ES, Español" lang="es">ES</button>
+          <button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button>
         </div>
         <button type="button" class="theme-btn theme-toggle" id="theme-btn" aria-pressed="false"><svg class="ti-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ti-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
         <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-t="menu">Menu</button>
@@ -2416,6 +2416,11 @@ document.addEventListener("click", function(e){
   if (PAGES.indexOf(target) > -1){ e.preventDefault(); var u = urlFor(target); if (location.pathname + location.hash !== u){ history.pushState(null, "", u); hasNavigated = true; } showPage(target); if (target === "learn" && window.renderLearn) renderLearn("learn", true); }
 });
 window.addEventListener("popstate", route);
+// Skip link: move to the heading of the page being shown, without leaving the page.
+document.querySelector(".skip").addEventListener("click", function(e){
+  var h = document.querySelector('[data-page="' + currentPage + '"] h1'); if (!h) return;
+  e.preventDefault(); if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1"); h.focus();
+});
 document.getElementById("back-btn").addEventListener("click", function(){
   if (hasNavigated && history.length > 1) history.back();
   else { history.pushState(null, "", urlFor("home")); showPage("home"); }
@@ -3375,7 +3380,15 @@ function offerAdminChoice(){
   document.addEventListener("keydown", onKey);
   document.body.appendChild(m); m.querySelector("h2").focus();
 }
-Store.init();
+// The sign-in code (Firebase, a few hundred KB) starts once the page has shown, at the first tap or key press,
+// or at once on the course, join and admin screens, so it doesn't slow the first view of the page.
+(function(){
+  var started = false, evs = ["pointerdown", "keydown", "touchstart"];
+  function go(){ if (started) return; started = true; evs.forEach(function(n){ document.removeEventListener(n, go, true); }); Store.init(); }
+  var h = location.hash.slice(1);
+  if (/^(learn|quiz|join|admin|lesson-)/.test(h) || document.readyState === "complete") go();
+  else { evs.forEach(function(n){ document.addEventListener(n, go, true); }); window.addEventListener("load", function(){ setTimeout(go, 0); }); window.addEventListener("hashchange", go); }
+})();
 Track.visit();
 // Preview only: a footer link to the admin dashboard (the live site has no visible link; go to autismkin.com/#admin).
 if (Store.mode === "preview"){ var fpl = document.querySelector('footer a[data-nav="privacy"]'); if (fpl){ var al = document.createElement("a"); al.href = "#admin"; al.textContent = "Admin (preview)"; al.addEventListener("click", function(e){ e.preventDefault(); history.pushState(null, "", "#admin"); hasNavigated = true; showPage("admin"); renderAdmin(); }); fpl.parentNode.appendChild(al); } }
