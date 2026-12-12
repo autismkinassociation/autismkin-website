@@ -1032,8 +1032,23 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
   .journey .j-tabs button{min-height:3.4rem; justify-content:center; text-align:center; border:2px solid var(--rule); border-radius:12px; padding:.55rem .6rem; font-size:.95rem; line-height:1.3}
   .journey .j-tabs button[aria-selected="true"]{background:var(--btn-bg); color:var(--btn-fg); border-color:var(--btn-bg)}
 }
+.hero-video{display:flex; align-items:center; gap:1rem; margin-top:1.4rem; max-width:31rem; padding:.7rem 1rem .7rem .7rem; background:var(--surface); border:1px solid var(--rule); border-radius:18px; color:var(--fg); text-decoration:none; box-shadow:0 10px 30px -18px rgba(27,42,74,.45); animation:hvin .9s cubic-bezier(.2,.7,.2,1) .5s both; transition:transform .2s ease, border-color .2s ease}
+.hero-video:hover{transform:translateY(-2px); border-color:var(--accent)}
+.hero-video:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+.hv-thumb{position:relative; flex:none; width:8.5rem; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#1B2A4A}
+.hv-thumb img{width:100%; height:100%; object-fit:cover; display:block}
+.hv-play{position:absolute; inset:0; margin:auto; width:2.4rem; height:2.4rem; border-radius:50%; background:var(--gold); color:#1B2A4A; display:grid; place-items:center; box-shadow:0 0 0 6px rgba(217,164,65,.28); animation:hvbreathe 2.6s ease-in-out 1.6s infinite}
+.hv-play svg{width:.95rem; height:.95rem; fill:currentColor; margin-left:2px}
+.hv-tx b{display:block; font-family:var(--display); font-weight:600; font-size:1.12rem; line-height:1.3}
+.hv-tx small{display:block; color:var(--muted); font-size:.9rem; line-height:1.45; margin-top:.2rem}
+@keyframes hvin{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+@keyframes hvbreathe{0%,100%{box-shadow:0 0 0 6px rgba(217,164,65,.28)} 50%{box-shadow:0 0 0 11px rgba(217,164,65,.12)}}
+@media (max-width:560px){ .hero-video{max-width:none} .hv-thumb{width:7rem} }
+@media (prefers-reduced-motion: reduce){ .hero-video, .hv-play{animation:none} .hero-video{transition:none} .hero-video:hover{transform:none} }
 .dir-list{list-style:none; margin:1.4rem 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.75rem}
-.dir-list a{display:flex; align-items:center; gap:1rem; min-height:4.75rem; padding:1rem 1.1rem; background:var(--surface); border:1px solid var(--rule); border-radius:16px; color:var(--fg); text-decoration:none; transition:border-color .2s ease, transform .15s ease}
+.dir-lede{margin:.5rem 0 0; font-size:1.05rem}
+.dir-list li{display:flex}
+.dir-list a{flex:1; height:100%; display:flex; align-items:center; gap:1rem; min-height:4.75rem; padding:1rem 1.1rem; background:var(--surface); border:1px solid var(--rule); border-radius:16px; color:var(--fg); text-decoration:none; transition:border-color .2s ease, transform .15s ease}
 .dir-list a:hover{border-color:var(--accent); transform:translateY(-2px)}
 .dir-list a:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 .dir-ic{flex:none; width:2.9rem; height:2.9rem; border-radius:12px; background:var(--panel); display:grid; place-items:center}
@@ -1128,36 +1143,45 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
   <!-- HOME -->
   <main class="page home" id="page-home" data-page="home" hidden>
     <section class="hero">
-      <div class="hero-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero-copy">
         <span class="status"><i aria-hidden="true"></i><span data-t="h_status"></span></span>
         <h1 data-t="h_title" tabindex="-1"></h1>
         <p class="lede" data-t="h_lede"></p>
         <div class="actions">
           <a class="btn" href="#lesson-1-1" data-start data-t="cta_course"></a>
-          <a data-go="videos" class="btn line" href="/es/videos/" data-nav="videos" data-t="vd_cta"></a>
+
         </div>
+        <a class="hero-video" data-go="videos" href="/es/videos/" data-nav="videos">
+          <span class="hv-thumb"><img id="hv-img" src="https://autismkin-videos.peter-rodriguez.workers.dev/v1/p1-overview-en.jpg" alt="" width="960" height="540" loading="lazy"><span class="hv-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span></span>
+          <span class="hv-tx"><b data-t="hv_title"></b><small data-t="hv_sub"></small></span>
+        </a>
       </div>
       <div class="hero-mark" aria-hidden="true" id="hero-mark">
         <svg class="draw" viewBox="-6 27 108 56" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
           <path pathLength="1" d="M48 55 C36 33 0 31 0 55 C0 79 36 77 48 55" stroke="var(--mark-a)"/>
           <path pathLength="1" d="M48 55 C60 77 96 79 96 55 C96 31 60 33 48 55" stroke="var(--mark-b)"/>
-          <path class="glint" pathLength="1" d="M48 55 C36 33 0 31 0 55 C0 79 36 77 48 55"/>
-          <path class="glint g2" pathLength="1" d="M48 55 C60 77 96 79 96 55 C96 31 60 33 48 55"/>
         </svg>
       </div>
     </section>
 
     <section class="dir rv" aria-labelledby="dir-title">
-      <h2 class="section-title" id="dir-title" data-t="dir_title"></h2>
+      <h2 class="section-title" id="dir-title" data-t="dir_title"></h2><p class="muted dir-lede" data-t="dir_lede"></p>
       <ul class="dir-list">
         <li><a data-go="course" href="/es/course/" data-nav="course"><span class="dir-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5-9 4.5z"/><path d="M7 9.6v5.2c0 1.4 2.2 2.7 5 2.7s5-1.3 5-2.7V9.6"/><path d="M21 7.5v6"/></svg></span><span class="dir-tx"><b data-t="nav_course"></b><small data-t="dir_course"></small></span><span class="dir-go" aria-hidden="true">→</span></a></li>
         <li><a data-go="videos" href="/es/videos/" data-nav="videos"><span class="dir-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></span><span class="dir-tx"><b data-t="nav_videos"></b><small data-t="nd_videos"></small></span><span class="dir-go" aria-hidden="true">→</span></a></li>
         <li><a data-go="resources" href="/es/guides/" data-nav="resources"><span class="dir-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4.5h6a2 2 0 0 1 2 2V20a1.5 1.5 0 0 0-1.5-1.5H4z"/><path d="M20 4.5h-6a2 2 0 0 0-2 2V20a1.5 1.5 0 0 1 1.5-1.5H20z"/></svg></span><span class="dir-tx"><b data-t="nav_resources"></b><small data-t="nd_resources"></small></span><span class="dir-go" aria-hidden="true">→</span></a></li>
         <li><a data-go="builder" href="/es/visual-supports/" data-nav="builder"><span class="dir-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 17.5h5M17.5 15v5"/></svg></span><span class="dir-tx"><b data-t="nav_builder"></b><small data-t="nd_builder"></small></span><span class="dir-go" aria-hidden="true">→</span></a></li>
         <li><a data-go="support" href="/es/support/" data-nav="support"><span class="dir-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="dir-tx"><b data-t="nav_support"></b><small data-t="dir_support"></small></span><span class="dir-go" aria-hidden="true">→</span></a></li>
-        <li><a data-go="faq" href="/es/faq/" data-nav="faq"><span class="dir-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.8v.2"/></svg></span><span class="dir-tx"><b data-t="nav_faq"></b><small data-t="nd_faq"></small></span><span class="dir-go" aria-hidden="true">→</span></a></li>
+        <li><a data-go="faq" href="/es/faq/" data-nav="faq"><span class="dir-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.8v.2"/></svg></span><span class="dir-tx"><b data-t="nav_faq"></b><small data-t="dir_faq"></small></span><span class="dir-go" aria-hidden="true">→</span></a></li>
       </ul>
+    </section>
+
+    <section class="hg rv" aria-labelledby="hg-title">
+      <div class="hg-head">
+        <div><span class="eyebrow" data-t="nav_resources"></span><h2 class="section-title" id="hg-title" data-t="hg_title"></h2><p class="muted measure" data-t="r_lede"></p></div>
+        <div class="hg-go"><button type="button" class="hg-pause" id="hg-pause" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button><a data-go="resources" class="btn line" href="/es/guides/" data-nav="resources" data-t="h_cta2"></a></div>
+      </div>
+      <div class="hg-rail" id="hg-rail"></div>
     </section>
 
     <section class="journey rv" aria-labelledby="j-title">
@@ -2589,12 +2613,16 @@ Object.assign(T.zh, {
 });
 /* Start the course without an account (Dec 2026) */
 // Video library words
+var VIDEO_POSTER_BASE = "https://autismkin-videos.peter-rodriguez.workers.dev/v1/";
+Object.assign(T.en, { hv_title:"New here? Start with a short video", hv_sub:"Friendly one-minute videos for parents, in English and Spanish, with captions." });
+Object.assign(T.es, { hv_title:"¿Es nuevo aquí? Empiece con un video corto", hv_sub:"Videos amables de un minuto para padres, en español e inglés, con subtítulos." });
+Object.assign(T.zh, { hv_title:"第一次来？先看一段简短视频", hv_sub:"为家长准备的一分钟左右的友好视频，提供英文和西班牙文版本，并附有字幕。" });
 Object.assign(T.en, { j_pick:"Tap what fits your family today.", j_start:"Start here", j_also:"Also helpful:" });
 Object.assign(T.es, { j_pick:"Toque lo que describe a su familia hoy.", j_start:"Empiece aquí", j_also:"También le puede ayudar:" });
 Object.assign(T.zh, { j_pick:"点选最符合您家庭目前情况的一项。", j_start:"从这里开始", j_also:"也可能有帮助：" });
-Object.assign(T.en, { dir_title:"What do you need today?", dir_course:"Nine short lessons, free and at your own pace", dir_support:"Free programs and rights in your state" });
-Object.assign(T.es, { dir_title:"¿Qué necesita hoy?", dir_course:"Nueve lecciones cortas, gratis y a su ritmo", dir_support:"Programas gratuitos y derechos en su estado" });
-Object.assign(T.zh, { dir_title:"您今天需要什么？", dir_course:"九节简短课程，免费，按自己的节奏学习", dir_support:"您所在州的免费项目和权利" });
+Object.assign(T.en, { dir_title:"We're glad you're here.", dir_lede:"Everything is free. Start wherever feels right for your family.", dir_faq:"Quick answers to the questions parents ask most", dir_course:"Nine short lessons, free and at your own pace", dir_support:"Free programs and rights in your state" });
+Object.assign(T.es, { dir_title:"Nos alegra que esté aquí.", dir_lede:"Todo es gratis. Empiece donde le parezca mejor para su familia.", dir_faq:"Respuestas rápidas a lo que más preguntan los padres", dir_course:"Nueve lecciones cortas, gratis y a su ritmo", dir_support:"Programas gratuitos y derechos en su estado" });
+Object.assign(T.zh, { dir_title:"很高兴您来到这里。", dir_lede:"所有内容都免费。从最适合您家庭的地方开始。", dir_faq:"家长最常问的问题，快速解答", dir_course:"九节简短课程，免费，按自己的节奏学习", dir_support:"您所在州的免费项目和权利" });
 Object.assign(T.en, { nav_videos:"Video library", nd_videos:"Short animated lessons in English and Spanish", vd_title:"Video library",
   vd_lede:"Short animated videos for every lesson of the Caregiver Course. Watch them on their own, or open the lesson to go deeper.",
   vd_lang:"Language", vd_overview:"Pillar overview", vd_lesson:"Lesson {n}", vd_open:"Open the lesson", vd_course:"Open the course", vd_pillars:"Pillars",
@@ -2801,6 +2829,7 @@ var railGlide = (function(){
   return { reset: reset };
 })();
 function renderHome(){
+  var hv = document.getElementById("hv-img"); if (hv) hv.src = VIDEO_POSTER_BASE + "p1-overview-" + (lang === "es" ? "es" : "en") + ".jpg";
   renderCourseHome(false); renderGuideRail(); renderJourney(false); renderVsDemo(); vsStart();
   document.querySelectorAll("a[data-guide]").forEach(function(a){ a.setAttribute("href", urlFor("resources")); });
 }

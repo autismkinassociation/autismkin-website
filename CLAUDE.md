@@ -10,7 +10,7 @@ Read README.md first. These are the rules Peter (the site owner) has set. He is 
 
 ## Design
 - Minimal, innovative, immersive. Fonts: headings in Fraunces (self-hosted in `fonts/`, a free look-alike of the font on superlunardesign.com, chosen by Peter Dec 2026); body text and Chinese use the device system font. No Inter.
-- Home page (simplified Dec 2026, phone-first): hero (Start the free course, Watch the videos), then a "What do you need today?" directory (Caregiver Course, Video library, Guide library, Visual supports, Find support, FAQ), then "Not sure where to start?" (one "Start here" card plus a line of links), then the note from our founder, then the start-the-course band. Keep it short: details belong on each page, not the home page.
+- Home page (simplified Dec 2026, phone-first): hero (Start the free course, plus a short-video invitation card; no glowing background effects), then a welcoming directory ("We're glad you're here.") (Caregiver Course, Video library, Guide library, Visual supports, Find support, FAQ; boxes equal height), then the moving guide shelf, then "Not sure where to start?" (one "Start here" card plus a line of links), then the note from our founder, then the start-the-course band. Keep it short: details belong on each page, not the home page.
 - Visual supports are for parents first, but must still work for ABA, SLP, OT and teachers.
 - Parents can start the course without an account (guest progress is saved on the device).
 
