@@ -838,6 +838,7 @@ input:focus, select:focus, textarea:focus{outline:none; border-color:var(--accen
 /* admin */
 .admin-head{display:flex; flex-wrap:wrap; gap:1rem 2rem; justify-content:space-between; align-items:flex-end; margin-bottom:1.5rem}
 .admin-actions{display:flex; flex-wrap:wrap; gap:.6rem}
+.kpis.k5{grid-template-columns:repeat(5, minmax(0, 1fr))} @media (max-width:760px){ .kpis.k5{grid-template-columns:repeat(2, minmax(0, 1fr))} }
 .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr)); gap:1rem; margin:1.5rem 0 2.5rem}
 .kpi{background:var(--surface); border:1px solid var(--rule); border-top:3px solid var(--accent); border-radius:12px; padding:1rem 1.15rem; display:flex; flex-direction:column; gap:.2rem}
 .kpi .kv{font-family:var(--display); font-weight:700; font-size:2.4rem; line-height:1}
@@ -2628,7 +2629,7 @@ function vsSaveBoard(){
   if (!PB.slots.filter(Boolean).length){ PB.note = t("vs_nothing"); renderBuilder(); return; }
   var list = vsSaved(), x = vsSnap(); x.id = PB.savedId || ("b" + Date.now()); x.at = Date.now(); PB.savedId = x.id;
   list = [x].concat(list.filter(function(y){ return y.id !== x.id; })).slice(0, 30);
-  try{ localStorage.setItem(VS_SAVE_KEY, JSON.stringify(list)); PB.note = t("vs_saved"); }catch(e){ PB.note = t("vs_save_full"); }
+  try{ localStorage.setItem(VS_SAVE_KEY, JSON.stringify(list)); PB.note = t("vs_saved"); vsCount("save"); }catch(e){ PB.note = t("vs_save_full"); }
   if (window.Track) Track.hit("vs_save"); renderBuilder();
 }
 function vsShare(){
@@ -2641,7 +2642,7 @@ function vsShare(){
   else if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function(){ prompt("", url); });
   else prompt("", url);
   if (navigator.share && hadOwn){ PB.note = t("vs_link_note"); renderBuilder(); }
-  if (window.Track) Track.hit("vs_share");
+  if (window.Track) Track.hit("vs_share"); vsCount("share");
 }
 function vsFromLink(){
   var m = location.search.match(/[?&]b=([A-Za-z0-9_-]+)/); if (!m) return false;
@@ -2727,7 +2728,7 @@ function vsPlay(){
   });
   draw(); document.body.appendChild(ov); document.documentElement.classList.add("vp-open"); document.addEventListener("keydown", onKey);
   var x0 = ov.querySelector("[data-vpx]"); if (x0) x0.focus();
-  if (window.Track) Track.hit("vs_play_" + L);
+  if (window.Track) Track.hit("vs_play_" + L); vsCount("play");
 }
 // ----- "Keep it on your phone": install as an app -----
 var APP = {prompt: null};
@@ -2797,7 +2798,10 @@ function vsOpen(k, push){
   var top = document.getElementById(k ? "vs-dt" : "vs-hub"); if (top){ top.scrollIntoView({block: "start", behavior: reduceMotion.matches ? "auto" : "smooth"}); if (k) top.focus({preventScroll: true}); }
   if (k && window.Track) Track.hit("vs_open_" + k);
 }
-function vsPrint(){ PB.note = ""; renderBuilder(); document.body.classList.add("pb-printing"); if (window.Track) Track.hit("pb_print_" + PB.layout); window.print(); }
+// Anonymous counters for the Admin page: vis_<play|print|save|share>_<ready-made name> or vis_..._custom_<kind>.
+function vsTid(){ return PB_Q[PB.preset] && PB_Q[PB.preset].l === PB.layout ? PB.preset : "custom_" + PB.layout; }
+function vsCount(what){ if (window.Track) Track.hit("vis_" + what + "_" + vsTid()); }
+function vsPrint(){ vsCount("print"); PB.note = ""; renderBuilder(); document.body.classList.add("pb-printing"); if (window.Track) Track.hit("pb_print_" + PB.layout); window.print(); }
 function vsSetLayout(k){ var was = PB.layout; PB.layout = k; PB.size = ""; var max = PB_LAYOUTS[k].max;
   if (was !== k && (was === "scale" || k === "scale")){ PB.caps = []; PB.slots = PB.slots.filter(Boolean); }
   if (PB.slots.length > max) PB.slots = PB.slots.slice(0, max);
@@ -3429,7 +3433,8 @@ function renderHome(){
 var Track = (function(){
   var q = [], db = null;
   function month(){ var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); }
-  function live(){ return !!window.FIREBASE_CONFIG; }
+  // Count only real visitors: test copies of the site on a computer (localhost) keep their counts in the browser instead.
+  function live(){ return !!window.FIREBASE_CONFIG && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname); }
   function local(){ try{ return JSON.parse(localStorage.getItem("ak-stats") || "{}"); }catch(e){ return {}; } }
   function send(k){
     if (!/^[a-z0-9_]{1,60}$/.test(k)) return;
@@ -3810,6 +3815,9 @@ try{ var _vs = JSON.parse(localStorage.getItem("ak-video-ui") || "{}"); if (_vs.
 function vdSaveUi(){ try{ localStorage.setItem("ak-video-ui", JSON.stringify({lang: VD.lang, pillar: VD.pillar})); }catch(e){} }
 function vdProg(){ try{ return JSON.parse(localStorage.getItem(VD.key) || "{}"); }catch(e){ return {}; } }
 function vdSet(k, v){ var p = vdProg(); p[k] = Object.assign(p[k] || {}, v, {at: Date.now()}); try{ localStorage.setItem(VD.key, JSON.stringify(p)); }catch(e){} }
+// Anonymous counters for the Admin page: vid_view_p2_l1_es (a video was started) and vid_done_p2_l1_es (played to the end).
+// k is "2-1" (pillar 2, lesson 1) or "2-0" (pillar 2 overview).
+function vdCount(what, k, l){ if (!window.Track || !k) return; var p = k.split("-"); Track.hit("vid_" + what + "_p" + p[0] + "_" + (p[1] === "0" ? "overview" : "l" + p[1]) + "_" + l); }
 function vdL(){ return VD.lang || (lang === "es" ? "es" : "en"); }
 function vdTime(s){ s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
 function vdEsc(x){ return String(x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -3869,7 +3877,8 @@ function vdWire(){
   v.addEventListener("loadedmetadata", function(){ var p = vdProg()[key]; if (p && !p.d && p.t > 5 && p.t < v.duration - 5) v.currentTime = p.t; });
   v.addEventListener("timeupdate", function(){ if (Date.now() - lastSave < 3000) return; lastSave = Date.now(); if (v.currentTime > 5) vdSet(key, {t: v.currentTime}); });
   v.addEventListener("pause", function(){ if (!v.ended && v.currentTime > 5) { vdSet(key, {t: v.currentTime}); vdRefresh(); } });
-  v.addEventListener("ended", function(){ vdSet(key, {t: 0, d: 1}); if (window.Track) Track.hit("video_done"); vdRefresh();
+  v.addEventListener("play", function(){ if (v.dataset.counted) return; v.dataset.counted = "1"; vdCount("view", v.dataset.k, vdL()); });
+  v.addEventListener("ended", function(){ vdSet(key, {t: 0, d: 1}); if (window.Track) Track.hit("video_done"); vdCount("done", v.dataset.k, vdL()); vdRefresh();
     var nb = document.getElementById("vd-next"); if (nb){ nb.classList.add("pulse"); nb.focus({preventScroll: true}); nb.scrollIntoView({block: "nearest", behavior: "smooth"}); } });
 }
 // Update the playlist and tabs without interrupting the player.
@@ -4084,7 +4093,8 @@ function lvWire(id){
   v.addEventListener("loadedmetadata", function(){ var p = vdProg()[key]; if (p && !p.d && p.t > 5 && p.t < v.duration - 5) v.currentTime = p.t; });
   v.addEventListener("timeupdate", function(){ if (Date.now() - last < 3000) return; last = Date.now(); if (v.currentTime > 5) vdSet(key, {t: v.currentTime}); });
   v.addEventListener("pause", function(){ if (!v.ended && v.currentTime > 5) vdSet(key, {t: v.currentTime}); });
-  v.addEventListener("ended", function(){ vdSet(key, {t: 0, d: 1}); if (window.Track) Track.hit("lesson_video_done"); });
+  v.addEventListener("play", function(){ if (v.dataset.counted) return; v.dataset.counted = "1"; vdCount("view", id, vdL()); });
+  v.addEventListener("ended", function(){ vdSet(key, {t: 0, d: 1}); if (window.Track) Track.hit("lesson_video_done"); vdCount("done", id, vdL()); });
 }
 document.addEventListener("click", function(e){
   var b = e.target.closest && e.target.closest("[data-lvlang]"); if (!b) return;
@@ -4408,6 +4418,9 @@ function sampleData(){
     s.quiz_attempt = Math.round((14 + r(6)) * f); s.quiz_pass = Math.round((11 + r(5)) * f); s.cert = Math.round((8 + r(4)) * f);
     ["home","about","course","resources","faq","contact","learn"].forEach(function(p){ s["pv_" + p] = Math.round((p === "home" ? 380 : 60 + r(140)) * f); });
     DOCS.forEach(function(d){ ["en","es","zh"].forEach(function(l){ s["dl_" + d.slug.replace(/-/g,"_") + "_" + l] = Math.round((l === "en" ? 18 : l === "es" ? 11 : 5) * f * (0.6 + r(80) / 100)); }); });
+    [1, 2, 3].forEach(function(p){ ["overview","l1","l2","l3"].forEach(function(v){ ["en","es"].forEach(function(l){ var n = Math.round((l === "en" ? 30 : 19) * f * (v === "overview" ? 1.4 : 0.6 + r(80) / 100) / p); s["vid_view_p" + p + "_" + v + "_" + l] = n; s["vid_done_p" + p + "_" + v + "_" + l] = Math.round(n * (0.55 + r(30) / 100)); }); }); });
+    ["morning","bedtime","park","token","checkin","waittab","calmplan","free","want","morningcheck","fct","doctor"].forEach(function(k, j){ ["play","print","save","share"].forEach(function(a, ai){ s["vis_" + a + "_" + k] = Math.round((40 - j * 2.5) * f * [1, 0.7, 0.35, 0.12][ai] * (0.6 + r(80) / 100)); }); });
+    s.vis_print_custom_routine = Math.round(9 * f); s.vis_play_custom_firstthen = Math.round(7 * f); s.app_installed = Math.round(6 * f);
     stats[m] = s; Object.keys(s).forEach(function(k){ stats.all[k] = (stats.all[k] || 0) + s[k]; }); });
   for (var i = 0; i < stats.all.signup; i++){ var reach = r(100), done = {};
     var n = reach < 18 ? 0 : reach < 40 ? 1 + r(3) : reach < 62 ? 3 + r(4) : 9;
@@ -4485,14 +4498,15 @@ function drawAdmin(d, live){
     '</tbody><tfoot><tr><th scope="row">All guides</th><td>' + num(dlt.en) + '</td><td>' + num(dlt.es) + '</td><td>' + num(dlt.zh) + '</td><td><b>' + num(dlTotal) + '</b></td></tr></tfoot></table></div>';
 
   // monthly
-  var mrows = [["Site visits","visit"],["Started as guest","guest_start"],["New accounts","signup"],["Lessons completed","lesson_done"],["Quiz attempts","quiz_attempt"],["Completed the course","quiz_pass"],["Certificates","cert"],["Guide downloads","dl"]];
-  function mval(m, key){ var s = d.stats[m] || {}; if (key !== "dl") return s[key] || 0; return Object.keys(s).filter(function(k){ return k.indexOf("dl_") === 0; }).reduce(function(a, k){ return a + s[k]; }, 0); }
+  var mrows = [["Site visits","visit"],["Started as guest","guest_start"],["New accounts","signup"],["Lessons completed","lesson_done"],["Quiz attempts","quiz_attempt"],["Completed the course","quiz_pass"],["Certificates","cert"],["Guide downloads","dl"],["Video views","vidview"],["Visual supports used","visuse"]];
+  function mval(m, key){ var s = d.stats[m] || {}, pre = {dl:["dl_"], vidview:["vid_view_"], visuse:["vis_play_","vis_print_"]}[key]; if (!pre) return s[key] || 0;
+    return Object.keys(s).filter(function(k){ return pre.some(function(p){ return k.indexOf(p) === 0; }); }).reduce(function(a, k){ return a + s[k]; }, 0); }
   var mon = months.slice().reverse();
   var monthly = '<div class="tscroll" tabindex="0" role="region" aria-label="Activity by month"><table class="atable"><caption class="sr-only">Activity by month</caption><thead><tr><th scope="col"><span class="sr-only">Measure</span></th>' + mon.map(function(m){ return '<th scope="col">' + monthLabel(m) + '</th>'; }).join("") + '</tr></thead><tbody>' +
     mrows.map(function(r){ return '<tr><th scope="row">' + r[0] + '</th>' + mon.map(function(m){ return '<td>' + num(mval(m, r[1])) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
 
   // pages + languages
-  var pages = ["home","about","course","resources","faq","contact","donate","support","learn","privacy","builder"].map(function(p){ return [T.en["nav_" + p] || p, A["pv_" + p] || 0]; }).sort(function(a, b){ return b[1] - a[1]; });
+  var pages = ["home","about","course","resources","videos","faq","contact","donate","support","learn","privacy","builder"].map(function(p){ return [T.en["nav_" + p] || p, A["pv_" + p] || 0]; }).sort(function(a, b){ return b[1] - a[1]; });
   var pmax = Math.max(1, pages[0][1]);
   var pageList = pages.map(function(p){ return '<li class="frow"><span class="fl">' + esc(p[0]) + '</span><span class="fb" aria-hidden="true"><span style="width:' + Math.round(p[1] / pmax * 100) + '%"></span></span><span class="fn">' + num(p[1]) + '</span></li>'; }).join("");
   var langs = {en:0, es:0, zh:0}; users.forEach(function(p){ if (p && langs[p.lang] !== undefined) langs[p.lang]++; });
@@ -4504,6 +4518,7 @@ function drawAdmin(d, live){
     '<div class="kpis">' + kpis + '</div>' +
     '<section class="asec"><h2>Caregiver Course</h2><p class="muted">How far families get, out of everyone who created an account.</p><ol class="funnel">' + funnel + '</ol></section>' +
     '<section class="asec"><h2>Guide downloads</h2>' + dlTable + '</section>' +
+    videoSection(A) + visualSection(A) +
     '<section class="asec"><h2>By month</h2>' + monthly + '</section>' +
     '<div class="agrid"><section class="asec"><h2>Page views</h2><ol class="funnel">' + pageList + '</ol></section>' +
     '<section class="asec"><h2>Course language</h2><ol class="funnel">' + langList + '</ol><h2 class="mt">Family care packages</h2><ul class="alist"><li><b>' + num(careI) + '</b> asked to be notified</li><li><b>' + num(careR) + '</b> requested a package</li></ul></section></div>' +
@@ -4511,6 +4526,40 @@ function drawAdmin(d, live){
     '<p class="small-note">Visits are counted once per browser session. Downloads are counted when a guide link is clicked. Totals include all time; monthly figures cover the last six months.</p>';
 }
 
+// ----- Videos and Visual supports (for grant and funding reports) -----
+function videoRows(A){
+  var rows = [];
+  COURSE.pillars.forEach(function(pl){
+    [{k:"overview", name:"Pillar " + pl.numeral + " · Overview"}].concat(pl.lessons.map(function(id, i){ return {k:"l" + (i + 1), name:"Pillar " + pl.numeral + " · Lesson " + (i + 1) + ": " + COURSE.lessons[id].en.t}; })).forEach(function(v){
+      var b = "_p" + pl.n + "_" + v.k + "_", r = {name:v.name, en:A["vid_view" + b + "en"] || 0, es:A["vid_view" + b + "es"] || 0, done:(A["vid_done" + b + "en"] || 0) + (A["vid_done" + b + "es"] || 0)};
+      r.tot = r.en + r.es; rows.push(r); }); });
+  return rows;
+}
+function visualRows(A){
+  var rows = [], seen = {}, acts = ["play","print","save","share"];
+  var add = function(id, name){ var r = {name:name}; r.tot = 0; acts.forEach(function(a){ r[a] = A["vis_" + a + "_" + id] || 0; r.tot += r[a]; }); seen[id] = 1; rows.push(r); };
+  VS_TYPES.forEach(function(l){ vsPresets(l).forEach(function(k){ if (!seen[k]) add(k, T.en["pb_q_" + k] + " (ready-made)"); }); });
+  Object.keys(PB_Q).forEach(function(k){ if (!seen[k]) add(k, T.en["pb_q_" + k] + " (ready-made)"); });
+  PB_ORDER.forEach(function(l){ add("custom_" + l, "Made from scratch: " + T.en["pb_l_" + l]); });
+  return rows.filter(function(r){ return r.tot > 0 || r.name.indexOf("(ready-made)") > -1; }).sort(function(a, b){ return b.tot - a.tot; });
+}
+function videoSection(A){
+  var rows = videoRows(A), tv = 0, te = 0, ts = 0, td = 0; rows.forEach(function(r){ tv += r.tot; te += r.en; ts += r.es; td += r.done; });
+  var pct = function(a, b){ return b ? Math.round(a / b * 100) + "%" : "—"; };
+  var k = [["Video views", tv], ["English views", te], ["Spanish views", ts], ["Watched to the end", td]].map(function(x){ return '<div class="kpi"><span class="kv">' + num(x[1]) + '</span><span class="kl">' + x[0] + '</span></div>'; }).join("");
+  return '<section class="asec"><h2>Videos</h2><p class="muted">From the Video library and the course lessons. A view is counted when a video starts playing; “watched to the end” when it finishes.</p><div class="kpis">' + k + '</div>' +
+    '<div class="tscroll" tabindex="0" role="region" aria-label="Views by video"><table class="atable"><caption class="sr-only">Views by video</caption><thead><tr><th scope="col">Video</th><th scope="col">English</th><th scope="col">Spanish</th><th scope="col">Total views</th><th scope="col">Watched to the end</th><th scope="col">Finish rate</th></tr></thead><tbody>' +
+    rows.map(function(r){ return '<tr><th scope="row">' + esc(r.name) + '</th><td>' + num(r.en) + '</td><td>' + num(r.es) + '</td><td><b>' + num(r.tot) + '</b></td><td>' + num(r.done) + '</td><td>' + pct(r.done, r.tot) + '</td></tr>'; }).join("") +
+    '</tbody><tfoot><tr><th scope="row">All videos</th><td>' + num(te) + '</td><td>' + num(ts) + '</td><td><b>' + num(tv) + '</b></td><td>' + num(td) + '</td><td>' + pct(td, tv) + '</td></tr></tfoot></table></div></section>';
+}
+function visualSection(A){
+  var rows = visualRows(A), t = {play:0, print:0, save:0, share:0}; rows.forEach(function(r){ for (var a in t) t[a] += r[a]; });
+  var k = [["Used on screen", t.play], ["Printed", t.print], ["Saved", t.save], ["Shared as a link", t.share], ["Added to home screen", A.app_installed]].map(function(x){ return '<div class="kpi"><span class="kv">' + num(x[1]) + '</span><span class="kl">' + x[0] + '</span></div>'; }).join("");
+  return '<section class="asec"><h2>Visual supports</h2><p class="muted">Each time a visual is used on screen, printed, saved on a device or shared as a link. Boards made from scratch are grouped by kind.</p><div class="kpis k5">' + k + '</div>' +
+    '<div class="tscroll" tabindex="0" role="region" aria-label="Use of each visual"><table class="atable"><caption class="sr-only">Use of each visual</caption><thead><tr><th scope="col">Visual</th><th scope="col">On screen</th><th scope="col">Printed</th><th scope="col">Saved</th><th scope="col">Shared</th><th scope="col">Total</th></tr></thead><tbody>' +
+    rows.map(function(r){ return '<tr><th scope="row">' + esc(r.name) + '</th><td>' + num(r.play) + '</td><td>' + num(r.print) + '</td><td>' + num(r.save) + '</td><td>' + num(r.share) + '</td><td><b>' + num(r.tot) + '</b></td></tr>'; }).join("") +
+    '</tbody><tfoot><tr><th scope="row">All visuals</th><td>' + num(t.play) + '</td><td>' + num(t.print) + '</td><td>' + num(t.save) + '</td><td>' + num(t.share) + '</td><td><b>' + num(t.play + t.print + t.save + t.share) + '</b></td></tr></tfoot></table></div></section>';
+}
 function alertNote(m){ var n = document.createElement("p"); n.className = "error"; n.setAttribute("role", "alert"); n.textContent = m; var s = document.getElementById("ad-questions"); if (s) s.appendChild(n); }
 function kinSection(d, live){
   var A = d.stats.all || {}, sum = function(pre){ return Object.keys(A).filter(function(k){ return k.indexOf(pre) === 0; }).reduce(function(a, k){ return a + A[k]; }, 0); };
@@ -4545,8 +4594,15 @@ function adminCSV(){
   rows.push([], ["Guide", "English", "Spanish", "Chinese", "Total"]);
   DOCS.forEach(function(doc){ var k = "dl_" + doc.slug.replace(/-/g, "_") + "_", en = A[k + "en"] || 0, es = A[k + "es"] || 0, zh = A[k + "zh"] || 0; rows.push([T.en["d_" + doc.slug.replace(/-/g, "_") + "_t"], en, es, zh, en + es + zh]); });
   rows.push([], ["Kin, the AI assistant", "Count"], ["Times opened", A.ask_open || 0], ["Answered from the bank", A.ask_match || 0], ["No answer found", A.ask_nomatch || 0], ["Sent to the team", A.ask_sent || 0], ["Crisis message shown", A.ask_crisis || 0]);
+  rows.push([], ["Video", "English views", "Spanish views", "Total views", "Watched to the end"]);
+  videoRows(A).forEach(function(r){ rows.push([r.name, r.en, r.es, r.tot, r.done]); });
+  rows.push([], ["Visual", "Used on screen", "Printed", "Saved", "Shared", "Total"]);
+  visualRows(A).forEach(function(r){ rows.push([r.name, r.play, r.print, r.save, r.share, r.tot]); });
+  rows.push(["Added to home screen", A.app_installed || 0]);
   var months = monthKeys(6).reverse(); rows.push([], ["Month"].concat(months));
+  var msum = function(m, pres){ var st = d.stats[m] || {}; return Object.keys(st).filter(function(k){ return pres.some(function(p){ return k.indexOf(p) === 0; }); }).reduce(function(a, k){ return a + st[k]; }, 0); };
   [["Site visits","visit"],["New accounts","signup"],["Lessons completed","lesson_done"],["Completed the course","quiz_pass"],["Certificates","cert"]].forEach(function(r){ rows.push([r[0]].concat(months.map(function(m){ return (d.stats[m] || {})[r[1]] || 0; }))); });
+  rows.push(["Video views"].concat(months.map(function(m){ return msum(m, ["vid_view_"]); })), ["Visual supports used"].concat(months.map(function(m){ return msum(m, ["vis_play_", "vis_print_"]); })));
   var csv = rows.map(function(r){ return r.map(function(c){ c = String(c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(","); }).join("\n");
   var blob = new Blob(["﻿" + csv], {type:"text/csv"}), fname = "autismkin-report-" + new Date().toISOString().slice(0, 10) + ".csv";
   if (dlApi){ dlApi.save({filename:fname, data:blob}).catch(function(){}); return; }

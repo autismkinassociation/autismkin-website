@@ -25,5 +25,12 @@ Read README.md first. These are the rules Peter (the site owner) has set. He is 
 - Video library (`/videos/`): the Caregiver Course videos (English and Spanish, with captions and preview images) live in the Cloudflare R2 bucket `autismkin-videos` under `v1/`, and are served by the Cloudflare Worker in `video-server/` (https://autismkin-videos.peter-rodriguez.workers.dev). The list of videos and their lengths is `VIDEO_LEN` in `index.html`. To replace a video, upload it again under the same name; to add one, upload it and add it to `VIDEO_LEN`.
 - "Kin" question helper: Cloudflare Worker in `ask-server/`, answers only from approved answers in `ask-bank.json`. Its Claude API key is a Cloudflare secret (`ANTHROPIC_API_KEY`), never in code or chat.
 
+## Usage counters (Admin page)
+- Anonymous counters only (`Track.hit(name)` → `stats/{all|YYYY-MM}/c/{name}` in Firebase; names `[a-z0-9_]{1,60}`). Nothing personal is stored.
+- Videos: `vid_view_p<pillar>_<overview|l1..l3>_<en|es>` (a video started) and `vid_done_...` (played to the end), from the Video library and course lessons.
+- Visual supports: `vis_<play|print|save|share>_<ready-made name>` or `vis_..._custom_<kind>`; `app_installed` for home-screen installs.
+- The Admin page shows these in the Videos and Visual supports sections, in By month, and in the CSV report.
+- Test copies on localhost never count toward the real numbers (they stay in the browser).
+
 ## Pull requests
 - Work on a branch and open a pull request. Merge only after Peter says yes to that pull request.
