@@ -412,6 +412,59 @@ body.ls-on #ask-fab:not(.moved){bottom:7rem}
 }
 @page{margin:.5in}
 .vs-wrap{display:flex; flex-direction:column; gap:1.2rem}
+.vs-actions2{display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; margin-top:.7rem}
+.vs-actions2 button{font:inherit; font-weight:700; background:none; border:0; padding:.4rem 0; color:var(--accent-text); text-decoration:underline; text-underline-offset:3px; cursor:pointer; min-height:2.6rem}
+#vs-mine{margin-bottom:1.6rem}
+.vs-mine{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(16rem, 1fr)); gap:.7rem}
+.vs-mine li{display:flex; flex-wrap:wrap; align-items:center; gap:.6rem .7rem; background:var(--surface); border:1px solid var(--rule); border-radius:14px; padding:.6rem .7rem}
+.vs-mine .vs-prev{flex:none; width:6rem; min-height:3rem; padding:.35rem}
+.vs-mine .vs-prev .pb-mark{display:none}
+.vs-mine b{flex:1 1 8rem; min-width:0; font-size:1rem; line-height:1.3}
+.vs-mine .acts{display:flex; gap:.4rem; width:100%}
+.vs-mine .acts .go{flex:1}
+.vs-mine button{white-space:nowrap; font:inherit; font-size:.85rem; font-weight:700; border:1.5px solid var(--rule); background:none; color:var(--fg); border-radius:999px; padding:.35rem .7rem; min-height:2.4rem; cursor:pointer}
+.vs-mine button.go{background:var(--btn-bg); color:var(--btn-fg); border-color:var(--btn-bg)}
+.vs-card .row .btn.sm2{flex:0 0 auto}
+.vs-card .chg{font:inherit; font-size:.9rem; font-weight:700; background:none; border:0; color:var(--accent-text); text-decoration:underline; text-underline-offset:3px; cursor:pointer; align-self:flex-start; padding:.2rem 0}
+/* full-screen "use on screen" mode */
+#vs-play{position:fixed; inset:0; z-index:200; background:#F9F7F1; color:#1B2A4A; display:flex; flex-direction:column; overflow:auto; -webkit-overflow-scrolling:touch}
+#vs-play .vp-top{position:sticky; top:0; display:flex; align-items:center; gap:.6rem; padding:.8rem 1rem; background:#F9F7F1; border-bottom:1px solid #E6DFCC; z-index:1}
+#vs-play .vp-top h2{flex:1; min-width:0; font-family:var(--display); font-size:1.25rem; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+#vs-play .vp-top button{font:inherit; font-weight:700; border:2px solid #DDD5C2; background:#fff; color:#1B2A4A; border-radius:999px; padding:.45rem .9rem; min-height:2.8rem; cursor:pointer}
+#vs-play .vp-top button[aria-pressed="true"]{background:#1B2A4A; color:#F9F7F1; border-color:#1B2A4A}
+#vs-play .vp-x{width:2.8rem; padding:0 !important; font-size:1.4rem !important}
+#vs-play .vp-body{flex:1; padding:1rem; display:flex; flex-direction:column; align-items:center; gap:1rem; --pbs:min(38vw, 11rem)}
+#vs-play .vp-hint{margin:0; color:#4E5A72; font-weight:600; text-align:center}
+#vs-play .vp-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(calc(var(--pbs) + 1rem), 1fr)); gap:.8rem; width:100%; max-width:60rem; justify-items:center}
+#vs-play .vp-list{display:flex; flex-direction:column; gap:.7rem; width:100%; max-width:34rem}
+#vs-play .vp-list .vp-c{display:flex; align-items:center; gap:1rem; width:100%; text-align:left}
+#vs-play .vp-list .vp-c .pbc{--pbs:min(30vw, 8rem)}
+#vs-play .vp-list .vp-cap{font-size:1.15rem; font-weight:600; flex:1}
+#vs-play .vp-c{position:relative; font:inherit; color:inherit; background:#fff; border:3px solid #E6DFCC; border-radius:18px; padding:.6rem; cursor:pointer; transition:transform .15s ease, border-color .2s ease, opacity .2s ease}
+#vs-play .vp-c:focus-visible{outline:3px solid #D9A441; outline-offset:3px}
+#vs-play .vp-c.now{border-color:#D9A441; box-shadow:0 0 0 5px rgba(217,164,65,.25)}
+#vs-play .vp-c.done{opacity:.45}
+#vs-play .vp-c.done::after{content:""; position:absolute; top:.4rem; right:.4rem; width:2.2rem; height:2.2rem; border-radius:50%; background:#2F6B4F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat}
+#vs-play .vp-c.picked{border-color:#1B2A4A; box-shadow:0 0 0 5px rgba(27,42,74,.2); transform:scale(1.03)}
+#vs-play .vp-ft{display:flex; align-items:center; gap:1rem; flex-wrap:wrap; justify-content:center}
+#vs-play .vp-ft .vp-lbl{width:100%; text-align:center; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#7C5A14; font-size:.85rem; margin:0}
+#vs-play .vp-arrow{font-size:2rem; color:#D9A441}
+#vs-play .vp-toks{display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; max-width:34rem}
+#vs-play .vp-tok{width:3.6rem; height:3.6rem; border-radius:50%; border:3px dashed #D9A441; background:#fff; cursor:pointer; display:grid; place-items:center; padding:0}
+#vs-play .vp-tok svg{width:70%; height:70%; fill:#D9A441; stroke:#7C5A14; stroke-width:1; opacity:0; transform:scale(.4); transition:opacity .25s ease, transform .3s cubic-bezier(.2,1.4,.4,1)}
+#vs-play .vp-tok.on{border-style:solid; background:#FFF6DF}
+#vs-play .vp-tok.on svg{opacity:1; transform:none}
+#vs-play .vp-sent{display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; width:100%; max-width:60rem; min-height:3.4rem; background:#fff; border:2px solid #E6DFCC; border-radius:14px; padding:.5rem .7rem; font-size:1.2rem; font-weight:700}
+#vs-play .vp-sent span{background:#FFF6DF; border-radius:8px; padding:.15rem .5rem}
+#vs-play .vp-sent .grow{flex:1}
+#vs-play .vp-sent button, #vs-play .vp-again{font:inherit; font-weight:700; border:2px solid #DDD5C2; background:#fff; color:#1B2A4A; border-radius:999px; padding:.4rem .9rem; min-height:2.6rem; cursor:pointer}
+#vs-play .vp-pick{font-size:1.4rem; font-weight:800; text-align:center; min-height:2rem; margin:0}
+#vs-play .vp-yay{position:fixed; left:50%; bottom:2rem; transform:translateX(-50%); background:#1B2A4A; color:#F9F7F1; border-radius:999px; padding:.9rem 1.6rem; font-size:1.3rem; font-weight:800; display:flex; align-items:center; gap:.6rem; box-shadow:0 18px 40px -16px rgba(27,42,74,.6); animation:vpyay .5s cubic-bezier(.2,1.3,.4,1) both}
+#vs-play .vp-yay svg{width:1.8rem; height:1.8rem; fill:#D9A441}
+@keyframes vpyay{from{opacity:0; transform:translate(-50%, 20px) scale(.9)} to{opacity:1; transform:translate(-50%, 0)}}
+#vs-play .vp-brand{margin-top:auto; padding:1rem; text-align:center; font-size:.8rem; color:#4E5A72}
+@media (prefers-reduced-motion: reduce){ #vs-play .vp-c, #vs-play .vp-tok svg{transition:none} #vs-play .vp-yay{animation:none} }
+html.vp-open, html.vp-open body{overflow:hidden}
 .vs-hub-h{font-family:var(--display); font-size:1.5rem; margin:0 0 .9rem}
 .vs-types{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(16rem, 1fr)); gap:.8rem}
 .vs-types li{display:flex}
@@ -470,6 +523,7 @@ body.ls-on #ask-fab:not(.moved){bottom:7rem}
 @media print{
   body.pb-printing #vs-make, body.pb-printing #vs-make[hidden]{display:block !important}
   body.pb-printing #vs-detail, body.pb-printing #vs-detail[hidden]{display:block !important}
+  body.pb-printing #vs-play, body.pb-printing .vs-actions2,
   body.pb-printing #vs-hub, body.pb-printing .vs-back, body.pb-printing .vs-dhead, body.pb-printing #vs-ready, body.pb-printing .vs-make-h, body.pb-printing .vs-more, body.pb-printing .vs-own, body.pb-printing .vs-why{display:none !important}
   .pb-brand-top, .pb-brand{-webkit-print-color-adjust:exact; print-color-adjust:exact}
 }
@@ -1439,6 +1493,7 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
     <div class="page-head"><h1 data-t="pb_title" tabindex="-1">Apoyos visuales</h1><p data-t="vs_lede">Imágenes que ayudan a su hijo a saber qué está pasando y qué viene después. Imprima una de las nuestras o haga la suya en un minuto. Gratis.</p></div>
     <div class="vs-wrap">
     <div id="vs-hub">
+      <section id="vs-mine" hidden aria-labelledby="vs-mine-h"><h2 class="vs-hub-h" id="vs-mine-h" data-t="vs_my">Mis tableros</h2><ul class="vs-mine" id="vs-mine-list"></ul></section>
       <h2 class="vs-hub-h" data-t="vs_hub_h">¿Qué le gustaría hacer?</h2>
       <ul class="vs-types" id="vs-types"></ul>
     </div>
@@ -1456,8 +1511,9 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
         <select id="pb-type" hidden></select><p id="pb-type-d" hidden></p>
       </section>
       <section class="pb-step pb-preview" aria-labelledby="pb-s3">
-        <div class="pb-bar"><h2 id="pb-s3" data-t="vs_s2">2. Su tablero</h2><div class="pb-actions"><button type="button" class="btn line" id="pb-clear" data-t="pb_clear">Empezar de nuevo</button><button type="button" class="btn" id="pb-print" data-t="pb_print">Imprimir</button></div></div>
+        <div class="pb-bar"><h2 id="pb-s3" data-t="vs_s2">2. Su tablero</h2><div class="pb-actions"><button type="button" class="btn" data-vsplay="cur" data-t="vs_use">Usar en pantalla</button><button type="button" class="btn line" id="pb-print" data-t="pb_print">Imprimir</button></div></div>
         <div id="pb-board" class="pb-board" aria-live="polite"></div>
+        <div class="vs-actions2"><button type="button" data-vssave data-t="vs_save">Guardar</button><button type="button" data-vsshare data-t="vs_share">Compartir enlace</button><button type="button" id="pb-clear" data-t="pb_clear">Empezar de nuevo</button></div>
         <p class="small-note" data-t="vs_print_tip">Toque Imprimir y elija su impresora, o «Guardar en Archivos» en iPhone para guardar un PDF. Use las flechas de una imagen para moverla, o × para quitarla.</p>
         <details class="vs-more"><summary data-t="vs_more">Más opciones: nombre, idioma, tamaño</summary>
         <div class="pb-opts">
@@ -2411,7 +2467,7 @@ var VS_SAMPLE = {firstthen:["shoes","park"], routine:["wake","teeth","eat","shoe
 var PB_MARK_SVG = '<svg class="pb-mark" viewBox="-6 27 108 56" aria-hidden="true" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M48 55 C60 77 96 79 96 55 C96 31 60 33 48 55" stroke="#D9A441"/><path d="M48 55 C36 33 0 31 0 55 C0 79 36 77 48 55" stroke="#1B2A4A"/></svg>';
 function vsFromUrl(){ var m = location.search.match(/[?&]v=([a-z]+)/); VS.view = m && VS_TYPES.indexOf(m[1]) > -1 ? m[1] : null; }
 vsFromUrl();
-if (VS.view) setTimeout(function(){ vsSetLayout(VS.view); renderBuilder(); }, 0);
+if (VS.view) setTimeout(function(){ if (!vsFromLink()) vsSetLayout(VS.view); renderBuilder(); }, 0);
 function vsPresets(k){ return Object.keys(PB_Q).filter(function(q){ return PB_Q[q].l === k; }); }
 function vsMini(id){
   var c = pbFind(id); if (!c) return "";
@@ -2424,6 +2480,11 @@ function renderVS(){
   var det = document.getElementById("vs-detail");
   hub.hidden = !!VS.view; det.hidden = !VS.view;
   if (!VS.view){
+    var mine = vsSaved(), ms = document.getElementById("vs-mine"); ms.hidden = !mine.length;
+    document.getElementById("vs-mine-list").innerHTML = mine.map(function(x){
+      var own = x.own || []; own.forEach(function(o){ if (!pbFind(o.id)) PB.own.push(o); });
+      return '<li><span class="vs-prev">' + (x.s || []).filter(Boolean).slice(0, 3).map(vsMini).join("") + '</span><b>' + gsEsc(x.n || t("pb_l_" + x.l)) + '</b><span class="acts"><button type="button" class="go" data-vsmyplay="' + x.id + '">' + gsEsc(t("vs_use")) + '</button><button type="button" data-vsmyopen="' + x.id + '">' + gsEsc(t("vs_open")) + '</button><button type="button" data-vsmydel="' + x.id + '" aria-label="' + gsEsc(t("vs_del")) + '">×</button></span></li>';
+    }).join("");
     document.getElementById("vs-types").innerHTML = VS_TYPES.map(function(k){
       var ps = vsPresets(k), ids = ps.length ? vsIds(PB_Q[ps[0]]) : VS_SAMPLE[k];
       return '<li><button type="button" data-vstype="' + k + '"><span class="vs-prev">' + ids.map(vsMini).join("") + '</span><span><b>' + gsEsc(t("pb_l_" + k)) + ' <i aria-hidden="true">→</i></b><small>' + gsEsc(t("pb_l_" + k + "_d")) + '</small>' +
@@ -2438,7 +2499,7 @@ function renderVS(){
   document.querySelector(".vs-make-h").hidden = !ps.length;
   document.getElementById("vs-grid").innerHTML = ps.map(function(q){
     return '<article class="vs-card"><div class="vs-prev">' + vsIds(PB_Q[q]).map(vsMini).join("") + PB_MARK_SVG + '</div><h3>' + gsEsc(t("pb_q_" + q)) + '</h3>' +
-      '<div class="row"><button type="button" class="btn" data-vsprint="' + q + '">' + gsEsc(t("vs_print")) + '</button><button type="button" class="btn line" data-vsedit="' + q + '">' + gsEsc(t("vs_edit")) + '</button></div></article>';
+      '<div class="row"><button type="button" class="btn" data-vsplay="' + q + '">' + gsEsc(t("vs_use")) + '</button><button type="button" class="btn line" data-vsprint="' + q + '">' + gsEsc(t("vs_print")) + '</button></div><button type="button" class="chg" data-vsedit="' + q + '">' + gsEsc(t("vs_edit")) + '</button></article>';
   }).join("");
   var ex = document.getElementById("pb-example");
   ex.innerHTML = '<option value="">' + gsEsc(t("vs_blank")) + '</option>' + ps.map(function(q){ return '<option value="' + q + '">' + gsEsc(t("pb_q_" + q)) + '</option>'; }).join("");
@@ -2447,9 +2508,111 @@ function renderVS(){
   cs.innerHTML = PB_CATS.map(function(c){ return '<option value="' + c[0] + '">' + gsEsc(t(c[1])) + '</option>'; }).join(""); cs.value = PB.cat;
   document.getElementById("pb-brand").checked = PB.brand;
 }
+// ----- save on this device, share as a link -----
+var VS_SAVE_KEY = "ak-vs-saved";
+function vsSaved(){ try{ return JSON.parse(localStorage.getItem(VS_SAVE_KEY) || "[]"); }catch(e){ return []; } }
+function vsSnap(){ var nm = document.getElementById("pb-name");
+  return {l: PB.layout, s: PB.slots.slice(), c: PB.caps.slice(), n: nm ? nm.value.trim() : "", t: PB.tokens, g: PB.lang, z: PB.size, o: PB.color, d: PB.data, b: PB.brand, p: PB.preset,
+    own: PB.own.filter(function(o){ return PB.slots.indexOf(o.id) > -1; })}; }
+function vsApply(x){
+  (x.own || []).forEach(function(o){ if (!pbFind(o.id)) PB.own.push(o); var n = +String(o.id).replace("own", ""); if (n > PB.seq) PB.seq = n; });
+  PB.layout = PB_LAYOUTS[x.l] ? x.l : "firstthen"; PB.slots = (x.s || []).filter(function(id){ return !id || pbFind(id); }); PB.caps = x.c || []; PB.tokens = x.t || 5; PB.lang = x.g || "site"; PB.size = x.z || "";
+  PB.color = x.o !== false; PB.data = !!x.d; PB.brand = !!x.b; PB.preset = x.p || ""; PB.savedId = x.id || null; PB.note = "";
+  var nm = document.getElementById("pb-name"); if (nm) nm.value = x.n || ""; VS.view = PB.layout;
+}
+function vsSaveBoard(){
+  if (!PB.slots.filter(Boolean).length){ PB.note = t("vs_nothing"); renderBuilder(); return; }
+  var list = vsSaved(), x = vsSnap(); x.id = PB.savedId || ("b" + Date.now()); x.at = Date.now(); PB.savedId = x.id;
+  list = [x].concat(list.filter(function(y){ return y.id !== x.id; })).slice(0, 30);
+  try{ localStorage.setItem(VS_SAVE_KEY, JSON.stringify(list)); PB.note = t("vs_saved"); }catch(e){ PB.note = t("vs_save_full"); }
+  if (window.Track) Track.hit("vs_save"); renderBuilder();
+}
+function vsShare(){
+  if (!PB.slots.filter(Boolean).length){ PB.note = t("vs_nothing"); renderBuilder(); return; }
+  var x = vsSnap(), hadOwn = x.own.length; delete x.own; x.s = x.s.map(function(id){ return id && id.indexOf("own") === 0 ? null : id; });
+  var code = btoa(unescape(encodeURIComponent(JSON.stringify(x)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  var url = location.origin + urlFor("builder") + "?v=" + x.l + "&b=" + code, title = x.n || t("pb_l_" + x.l);
+  var done = function(){ PB.note = t("vs_link_copied") + (hadOwn ? " " + t("vs_link_note") : ""); renderBuilder(); };
+  if (navigator.share) navigator.share({title: title + " · Autism Kin", url: url}).catch(function(){});
+  else if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function(){ prompt("", url); });
+  else prompt("", url);
+  if (navigator.share && hadOwn){ PB.note = t("vs_link_note"); renderBuilder(); }
+  if (window.Track) Track.hit("vs_share");
+}
+function vsFromLink(){
+  var m = location.search.match(/[?&]b=([A-Za-z0-9_-]+)/); if (!m) return false;
+  try{ var json = decodeURIComponent(escape(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")))); vsApply(JSON.parse(json)); PB.savedId = null; return true; }catch(e){ return false; }
+}
+
+// ----- full-screen "use on screen": tap to check off, choose, build a sentence or earn stars; words read aloud -----
+var VP = {speak: true};
+try{ VP.speak = localStorage.getItem("ak-vs-speak") !== "0"; }catch(e){}
+function vpWord(c){ return !c ? "" : c.own ? c.word : c[{en:2, es:3, zh:4}[pbLangs()[0]]]; }
+function vpSay(txt){
+  if (!VP.speak || !txt || !window.speechSynthesis) return;
+  try{ speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(txt); u.lang = {en:"en-US", es:"es-US", zh:"zh-CN"}[pbLangs()[0]]; u.rate = .9; speechSynthesis.speak(u); }catch(e){}
+}
+var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+function vsPlay(){
+  var ids = PB.slots.map(function(id, i){ return id ? {id: id, i: i} : null; }).filter(Boolean);
+  if (!ids.length){ PB.note = t("vs_nothing"); renderBuilder(); return; }
+  var name = (document.getElementById("pb-name") || {}).value || t("pb_l_" + PB.layout);
+  var st = {done: {}, pick: null, sent: [], toks: 0}, L = PB.layout, ov = document.createElement("div");
+  ov.id = "vs-play"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", name);
+  var card = function(x, extra){ var c = pbFind(x.id); return '<button type="button" class="vp-c' + (extra || "") + '" data-vpi="' + x.i + '" aria-label="' + gsEsc(vpWord(c)) + '">' + pbCardHTML(c) + (L === "story" || L === "scale" ? (PB.caps[x.i] ? '<span class="vp-cap">' + gsEsc(PB.caps[x.i]) + '</span>' : "") : "") + '</button>'; };
+  function draw(){
+    var h = "", hint = "", allDone = false;
+    if (L === "firstthen"){
+      hint = t("vs_tap_done");
+      h = '<div class="vp-ft">' + ids.map(function(x, k){ return '<div style="text-align:center"><p class="vp-lbl">' + gsEsc(t(k ? "pb_then" : "pb_first")) + '</p>' + card(x, (st.done[x.i] ? " done" : "") + (!st.done[x.i] && ids.slice(0, k).every(function(y){ return st.done[y.i]; }) ? " now" : "")) + '</div>' + (k < ids.length - 1 ? '<span class="vp-arrow" aria-hidden="true">→</span>' : ""); }).join("") + '</div>';
+      allDone = ids.every(function(x){ return st.done[x.i]; });
+    } else if (L === "routine" || L === "steps" || L === "story"){
+      hint = t("vs_tap_done"); var cur = null; ids.forEach(function(x){ if (cur === null && !st.done[x.i]) cur = x.i; });
+      h = '<div class="vp-list">' + ids.map(function(x){ var c = pbFind(x.id); return '<button type="button" class="vp-c' + (st.done[x.i] ? " done" : "") + (x.i === cur ? " now" : "") + '" data-vpi="' + x.i + '">' + pbCardHTML(c) + '<span class="vp-cap">' + gsEsc(PB.caps[x.i] || vpWord(c)) + '</span></button>'; }).join("") + '</div>';
+      allDone = cur === null;
+    } else if (L === "token"){
+      var rw = ids[0], c0 = pbFind(rw.id); hint = t("vs_tap_star");
+      h = '<p class="vp-lbl" style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7C5A14;margin:0">' + gsEsc(t("vs_working")) + '</p>' + card(rw) + '<div class="vp-toks">' + pbRep(PB.tokens, "x").split("").map(function(_, k){ return '<button type="button" class="vp-tok' + (k < st.toks ? " on" : "") + '" data-vptok="' + k + '" aria-label="' + (k + 1) + '">' + STAR_SVG + '</button>'; }).join("") + '</div>';
+      allDone = st.toks >= PB.tokens;
+    } else if (L === "core"){
+      hint = t("vs_tap_say");
+      h = '<div class="vp-sent" aria-live="polite">' + st.sent.map(function(w){ return '<span>' + gsEsc(w) + '</span>'; }).join("") + '<span class="grow" style="background:none"></span><button type="button" data-vpsay>' + gsEsc(t("vs_say_all")) + '</button><button type="button" data-vpclr>' + gsEsc(t("vs_clear_s")) + '</button></div><div class="vp-grid">' + ids.map(function(x){ return card(x); }).join("") + '</div>';
+    } else {
+      hint = t("vs_tap_choose");
+      h = '<p class="vp-pick" aria-live="polite">' + (st.pick !== null ? gsEsc(PB.caps[st.pick] || vpWord(pbFind(PB.slots[st.pick]))) : "") + '</p><div class="vp-grid">' + ids.map(function(x){ return card(x, st.pick === x.i ? " picked" : ""); }).join("") + '</div>';
+    }
+    ov.innerHTML = '<div class="vp-top"><h2>' + gsEsc(name) + '</h2><button type="button" data-vpread aria-pressed="' + VP.speak + '">' + gsEsc(t("vs_read")) + '</button><button type="button" class="vp-x" data-vpx aria-label="' + gsEsc(t("vs_close")) + '">×</button></div>' +
+      '<div class="vp-body" style="--pbs:' + (L === "core" || L === "sheet" ? "min(26vw, 7.5rem)" : "min(38vw, 11rem)") + '"><p class="vp-hint">' + gsEsc(hint) + '</p>' + h +
+      (allDone ? '<button type="button" class="vp-again" data-vpreset>' + gsEsc(t("vs_reset")) + '</button><div class="vp-yay" role="status">' + STAR_SVG + gsEsc(L === "token" ? t("vs_great") : t("vs_alldone")) + '</div>' : "") +
+      '</div><p class="vp-brand">' + t("vs_brand_foot") + '</p>';
+  }
+  function close(){ ov.remove(); document.documentElement.classList.remove("vp-open"); document.removeEventListener("keydown", onKey); if (window.speechSynthesis) speechSynthesis.cancel(); if (opener && opener.focus) opener.focus(); }
+  function onKey(e){ if (e.key === "Escape") close(); }
+  var opener = document.activeElement;
+  ov.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-vpx")) return close();
+    if (b.hasAttribute("data-vpread")){ VP.speak = !VP.speak; try{ localStorage.setItem("ak-vs-speak", VP.speak ? "1" : "0"); }catch(x){} draw(); return; }
+    if (b.hasAttribute("data-vpreset")){ st = {done: {}, pick: null, sent: [], toks: 0}; draw(); return; }
+    if (b.hasAttribute("data-vpclr")){ st.sent = []; draw(); return; }
+    if (b.hasAttribute("data-vpsay")){ vpSay(st.sent.join(" ")); return; }
+    if (b.dataset.vptok !== undefined){ var k = +b.dataset.vptok; st.toks = k < st.toks ? k : k + 1; if (st.toks >= PB.tokens) vpSay(t("vs_great") + " " + vpWord(pbFind(ids[0].id))); draw(); return; }
+    if (b.dataset.vpi !== undefined){
+      var i = +b.dataset.vpi, c = pbFind(PB.slots[i]), w = PB.caps[i] || vpWord(c);
+      if (L === "core"){ st.sent.push(vpWord(c)); vpSay(vpWord(c)); }
+      else if (L === "token"){ vpSay(w); }
+      else if (L === "firstthen" || L === "routine" || L === "steps" || L === "story"){ st.done[i] = !st.done[i]; vpSay(w); if (ids.every(function(x){ return st.done[x.i]; })) setTimeout(function(){ vpSay(t("vs_alldone")); }, 900); }
+      else { st.pick = i; vpSay(w); }
+      draw(); var again = ov.querySelector('[data-vpi="' + i + '"]'); if (again) again.focus({preventScroll: true});
+    }
+  });
+  draw(); document.body.appendChild(ov); document.documentElement.classList.add("vp-open"); document.addEventListener("keydown", onKey);
+  var x0 = ov.querySelector("[data-vpx]"); if (x0) x0.focus();
+  if (window.Track) Track.hit("vs_play_" + L);
+}
 function vsOpen(k, push){
   VS.view = k;
-  if (k){ vsSetLayout(k); PB.slots = []; PB.caps = []; PB.preset = ""; PB.brand = false; var nm = document.getElementById("pb-name"); if (nm) nm.value = ""; }
+  if (k){ vsSetLayout(k); PB.slots = []; PB.caps = []; PB.preset = ""; PB.brand = false; PB.savedId = null; var nm = document.getElementById("pb-name"); if (nm) nm.value = ""; }
   try{ history[push ? "pushState" : "replaceState"](null, "", urlFor("builder") + (k ? "?v=" + k : "")); }catch(e){}
   renderBuilder();
   var top = document.getElementById(k ? "vs-dt" : "vs-hub"); if (top){ top.scrollIntoView({block: "start", behavior: reduceMotion.matches ? "auto" : "smooth"}); if (k) top.focus({preventScroll: true}); }
@@ -2461,7 +2624,13 @@ function vsSetLayout(k){ var was = PB.layout; PB.layout = k; PB.size = ""; var m
   if (PB.slots.length > max) PB.slots = PB.slots.slice(0, max);
   if (k === "core" && PB.cat === "all") PB.cat = "c"; PB.note = ""; }
 document.addEventListener("click", function(e){
-  var b = e.target.closest && e.target.closest("[data-vstype],[data-vsback],[data-vsprint],[data-vsedit]"); if (!b) return;
+  var b = e.target.closest && e.target.closest("[data-vstype],[data-vsback],[data-vsprint],[data-vsedit],[data-vsplay],[data-vssave],[data-vsshare],[data-vsmyplay],[data-vsmyopen],[data-vsmydel]"); if (!b) return;
+  if (b.dataset.vsplay){ if (b.dataset.vsplay !== "cur") pbLoad(b.dataset.vsplay); vsPlay(); return; }
+  if (b.hasAttribute("data-vssave")){ vsSaveBoard(); return; }
+  if (b.hasAttribute("data-vsshare")){ vsShare(); return; }
+  if (b.dataset.vsmyplay || b.dataset.vsmyopen){ var id = b.dataset.vsmyplay || b.dataset.vsmyopen, x = vsSaved().filter(function(y){ return y.id === id; })[0]; if (!x) return;
+    vsApply(x); try{ history.pushState(null, "", urlFor("builder") + "?v=" + PB.layout); }catch(er){} renderBuilder(); if (b.dataset.vsmyplay) vsPlay(); else { var dt = document.getElementById("vs-dt"); if (dt) dt.scrollIntoView({block: "start"}); } return; }
+  if (b.dataset.vsmydel){ try{ localStorage.setItem(VS_SAVE_KEY, JSON.stringify(vsSaved().filter(function(y){ return y.id !== b.dataset.vsmydel; }))); }catch(er){} renderBuilder(); return; }
   if (b.dataset.vstype){ vsOpen(b.dataset.vstype, true); return; }
   if (b.hasAttribute("data-vsback")){ vsOpen(null, true); return; }
   if (b.dataset.vsprint){ pbLoad(b.dataset.vsprint); vsPrint(); return; }
@@ -2479,7 +2648,7 @@ function pbAdd(id){ var max = PB_LAYOUTS[PB.layout].max;
   if (PB.layout === "scale"){ for (var i = 0; i < max; i++) if (!PB.slots[i]){ PB.slots[i] = id; PB.note = ""; return true; } }
   else if (PB.slots.length < max){ PB.slots.push(id); PB.note = ""; return true; }
   PB.note = t("pb_full"); renderBuilder(); return false; }
-function pbLoad(k){ var q = PB_Q[k]; if (!q) return; PB.preset = k; PB.brand = true;
+function pbLoad(k){ var q = PB_Q[k]; if (!q) return; PB.preset = k; PB.brand = true; PB.savedId = null;
   PB.layout = q.l; PB.size = ""; PB.note = ""; PB.slots = (q.c === "core" ? pbCoreIds() : q.c).slice(0, PB_LAYOUTS[q.l].max);
   PB.caps = q.caps ? PB.slots.map(function(x, i){ return t(q.caps + (i + 1)); }) : [];
   if (q.tokens) PB.tokens = q.tokens; if (q.data) PB.data = true;
@@ -2791,6 +2960,9 @@ Object.assign(T.zh, { vs_lede:"用图片帮助孩子了解正在发生什么、�
   vs_more:"更多选项：名称、语言、大小", vs_brandopt:"加上 Autism Kin 标志", vs_brand_foot:"<b>Autism Kin</b> 免费视觉支持 · autismkin.com",
   vs_hub_h:"您想制作什么？", vs_back:"全部视觉支持", vs_ready_h:"Autism Kin 现成模板", vs_make_h:"或者自己制作", vs_n_ready:"{n} 个现成模板",
   vs_print_tip:"点“打印”后选择打印机；在 iPhone 上可选“存储到文件”保存为 PDF。用图片上的箭头移动，用 × 删除。" });
+Object.assign(T.en, { vs_use:"Use on screen", vs_save:"Save", vs_share:"Share link", vs_saved:"Saved on this device. Find it under My boards.", vs_save_full:"This device has no room for more saved boards.", vs_link_copied:"Link copied. Paste it into a text or email.", vs_link_note:"Your own photos stay on this device and aren't in the link.", vs_my:"My boards", vs_open:"Open", vs_del:"Delete", vs_close:"Close", vs_read:"Read aloud", vs_great:"Great job!", vs_alldone:"All done!", vs_tap_done:"Tap each step when it's done", vs_tap_choose:"Tap to choose", vs_tap_say:"Tap words to make a sentence", vs_tap_star:"Tap a circle to add a star", vs_working:"Working for", vs_nothing:"Add pictures first, then tap Use on screen.", vs_reset:"Start again", vs_clear_s:"Clear", vs_say_all:"Say it", vs_untitled:"My board" });
+Object.assign(T.es, { vs_use:"Usar en pantalla", vs_save:"Guardar", vs_share:"Compartir enlace", vs_saved:"Guardado en este dispositivo. Búsquelo en Mis tableros.", vs_save_full:"Este dispositivo no tiene espacio para más tableros guardados.", vs_link_copied:"Enlace copiado. Péguelo en un mensaje o correo.", vs_link_note:"Sus propias fotos se quedan en este dispositivo y no van en el enlace.", vs_my:"Mis tableros", vs_open:"Abrir", vs_del:"Borrar", vs_close:"Cerrar", vs_read:"Leer en voz alta", vs_great:"¡Muy bien!", vs_alldone:"¡Terminado!", vs_tap_done:"Toque cada paso cuando esté hecho", vs_tap_choose:"Toque para elegir", vs_tap_say:"Toque palabras para formar una frase", vs_tap_star:"Toque un círculo para agregar una estrella", vs_working:"Trabajando por", vs_nothing:"Primero agregue imágenes y luego toque Usar en pantalla.", vs_reset:"Empezar de nuevo", vs_clear_s:"Borrar", vs_say_all:"Decirlo", vs_untitled:"Mi tablero" });
+Object.assign(T.zh, { vs_use:"在屏幕上使用", vs_save:"保存", vs_share:"分享链接", vs_saved:"已保存在本设备上，可在“我的板”中找到。", vs_save_full:"本设备没有空间保存更多板了。", vs_link_copied:"链接已复制，可粘贴到短信或邮件中。", vs_link_note:"您自己的照片只保存在本设备上，不会包含在链接中。", vs_my:"我的板", vs_open:"打开", vs_del:"删除", vs_close:"关闭", vs_read:"朗读", vs_great:"做得好！", vs_alldone:"全部完成！", vs_tap_done:"每完成一步就点一下", vs_tap_choose:"点一下来选择", vs_tap_say:"点选词语组成句子", vs_tap_star:"点圆圈加一颗星", vs_working:"努力目标", vs_nothing:"请先添加图片，再点“在屏幕上使用”。", vs_reset:"重新开始", vs_clear_s:"清除", vs_say_all:"说出来", vs_untitled:"我的板" });
 // Video library words
 var VIDEO_POSTER_BASE = "https://autismkin-videos.peter-rodriguez.workers.dev/v1/";
 Object.assign(T.en, { hv_title:"New here? Start with a short video", hv_sub:"Friendly one-minute videos for parents, in English and Spanish, with captions." });
