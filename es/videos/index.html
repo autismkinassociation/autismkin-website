@@ -54,10 +54,6 @@
   --body:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --wrap:72rem;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#101828; --surface:#162036; --panel:#1B2740; --fg:#F2EEE3; --muted:#B6BECD; --accent:#E2B45A; --accent-text:#E9C783;
-  --rule:#2A3756; --mark-a:#F2EEE3; --mark-b:#E2B45A; --band-bg:#1E2B48; --band-fg:#F2EEE3; --band-muted:#B6BECD;
-  --field-bg:#101828; --field-border:#3A4867; --btn-bg:#E2B45A; --btn-fg:#101828; --ok:#7FC8A0; color-scheme:dark } }
 :root[data-theme="dark"]{
   --bg:#101828; --surface:#162036; --panel:#1B2740; --fg:#F2EEE3; --muted:#B6BECD; --accent:#E2B45A; --accent-text:#E9C783;
   --rule:#2A3756; --mark-a:#F2EEE3; --mark-b:#E2B45A; --band-bg:#1E2B48; --band-fg:#F2EEE3; --band-muted:#B6BECD;
@@ -130,9 +126,12 @@ body{overflow-x:clip}
 .theme-btn .ti-moon{fill:currentColor; stroke:none}
 .theme-btn .ti-sun{display:none}
 html.is-dark .theme-btn .ti-sun{display:block} html.is-dark .theme-btn .ti-moon{display:none}
+.theme-btn{display:none !important}
 .nav-theme{display:none}
-@media (max-width:640px){
-  .theme-btn{display:none}
+.nav .ng-panel .ng-theme{display:flex; align-items:flex-start; gap:.8rem; width:100%; padding:.7rem .75rem; border:0; border-radius:12px; background:none; color:var(--fg); font:inherit; text-align:left; cursor:pointer}
+.nav .ng-panel .ng-theme:hover, .nav .ng-panel .ng-theme:focus-visible{background:var(--panel)}
+@media (max-width:1040px){
+  .nav .ng-panel .ng-theme{display:none}
   .nav-theme{display:block; width:100%; text-align:left; font:inherit; font-size:1.1rem; color:var(--fg); background:transparent; border:0; border-top:1px solid var(--rule); padding:.8rem 0; cursor:pointer}
 }
 .lang{display:flex; border:1px solid var(--rule); border-radius:999px; padding:2px}
@@ -904,6 +903,33 @@ body.has-back .page{padding-top:1.75rem}
 @media (max-width:1100px) and (min-width:861px){ .programs{grid-template-columns:repeat(2, minmax(0,1fr))} .program:nth-child(3){padding-left:0; border-left:0} .program{padding-bottom:1.5rem} }
 
 /* footer */
+.app-foot{grid-column:1 / -1; display:flex; align-items:center; gap:.9rem; padding:1rem 1.1rem; background:var(--panel); border-radius:16px; color:var(--fg)}
+.app-foot img{flex:none; width:3rem; height:3rem; border-radius:11px}
+.app-foot > div{flex:1; min-width:0}
+.app-foot b{display:block; font-size:1.02rem}
+.app-foot span{display:block; color:var(--muted); font-size:.9rem; line-height:1.4}
+.app-foot .btn{white-space:nowrap; min-height:2.9rem}
+@media (max-width:520px){ .app-foot{flex-wrap:wrap} .app-foot .btn{width:100%} }
+.app-pop{position:fixed; inset:0; z-index:300; display:flex; align-items:flex-end; justify-content:center; background:rgba(16,24,40,.45); padding:0}
+.app-pop[hidden]{display:none}
+.app-pop-card{position:relative; width:100%; max-width:30rem; background:var(--surface); color:var(--fg); border-radius:22px 22px 0 0; padding:1.4rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); box-shadow:0 -18px 50px -20px rgba(16,24,40,.5); animation:appup .35s cubic-bezier(.2,.8,.2,1) both}
+@media (min-width:640px){ .app-pop{align-items:center} .app-pop-card{border-radius:22px} }
+@keyframes appup{from{transform:translateY(100%)} to{transform:none}}
+@media (prefers-reduced-motion: reduce){ .app-pop-card{animation:none} }
+.app-pop-x{position:absolute; top:.7rem; right:.7rem; width:2.6rem; height:2.6rem; border-radius:50%; border:1.5px solid var(--rule); background:none; color:var(--fg); font:inherit; font-size:1.3rem; cursor:pointer}
+.app-pop-head{display:flex; gap:.9rem; align-items:center; padding-right:2.6rem}
+.app-pop-head img{flex:none; width:4rem; height:4rem; border-radius:15px}
+.app-pop-head h2{font-family:var(--display); font-size:1.3rem; margin:0; line-height:1.25}
+.app-pop-head p{margin:.3rem 0 0; color:var(--muted); font-size:.95rem; line-height:1.45}
+.app-steps{margin:1rem 0 0; padding:0; list-style:none; counter-reset:as; display:flex; flex-direction:column; gap:.55rem}
+.app-steps:empty{display:none}
+.app-steps li{display:flex; align-items:center; gap:.7rem; font-size:1rem; line-height:1.4}
+.app-steps li::before{counter-increment:as; content:counter(as); flex:none; width:1.8rem; height:1.8rem; border-radius:50%; background:var(--panel); display:grid; place-items:center; font-weight:800; font-size:.9rem}
+.ai-share{width:1.35rem; height:1.35rem; vertical-align:-.25rem; fill:none; stroke:#2F7BF5; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.app-pop-acts{display:flex; gap:.6rem; margin-top:1.2rem}
+.app-pop-acts .btn{flex:1; min-height:3rem}
+.app-pop-x:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+@media print{ .app-pop, .app-foot{display:none !important} }
 .site-foot{border-top:1px solid var(--rule); padding-block:2.5rem 3rem; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2rem; font-size:.92rem; color:var(--muted)}
 .site-foot .tagline{font-family:var(--display); font-weight:600; font-size:1.2rem; letter-spacing:-0.015em; color:var(--fg); margin-bottom:.5rem}
 .foot-links{display:flex; flex-direction:column; gap:.4rem; text-align:right}
@@ -1274,6 +1300,7 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
           <div class="ng-panel" id="ng-about">
             <a data-go="about" href="/es/about/" data-nav="about"><span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span class="ng-txt"><b data-t="nm_about">Nuestra historia</b><small data-t="nd_about">Quiénes somos y por qué empezamos</small></span></a>
             <a data-go="faq" href="/es/faq/" data-nav="faq"><span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.8v.2"/></svg></span><span class="ng-txt"><b data-t="nav_faq">Preguntas frecuentes</b><small data-t="nd_faq">Respuestas a preguntas comunes</small></span></a>
+            <button type="button" class="ng-theme theme-toggle" id="ng-theme"><span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="ng-txt"><b id="ng-theme-t"></b><small data-t="theme_d">Más cómodo para la vista de noche</small></span></button>
             <a data-go="contact" href="/es/contact/" data-nav="contact"><span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span class="ng-txt"><b data-t="nav_contact">Contacto</b><small data-t="nd_contact">Escriba a nuestro equipo</small></span></a>
           </div>
         </div>
@@ -1604,7 +1631,16 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
     <div class="ml-embedded" data-form="YJy3r2"></div>
   </section>
 
+  <div class="app-pop" id="app-pop" role="dialog" aria-modal="true" aria-labelledby="app-pop-t" hidden>
+    <div class="app-pop-card">
+      <button type="button" class="app-pop-x" data-appclose data-t-aria="vs_close">×</button>
+      <div class="app-pop-head"><img src="/img/icon-192.png" alt="" width="64" height="64"><div><h2 id="app-pop-t" data-t="app_pop_t">Obtenga la app gratuita de Autism Kin</h2><p data-t="app_pop_d">Agregue Autism Kin a su pantalla de inicio. Se abre como una app, y sus tableros guardados funcionan sin internet.</p></div></div>
+      <ol class="app-steps" id="app-steps"></ol>
+      <div class="app-pop-acts"><button type="button" class="btn" id="app-pop-go" hidden data-t="app_install">Agregar a la pantalla de inicio</button><button type="button" class="btn line" data-appclose data-t="app_notnow">Ahora no</button></div>
+    </div>
+  </div>
   <footer class="site-foot">
+    <div class="app-foot" id="app-foot" hidden><img src="/img/icon-192.png" alt="" width="48" height="48"><div><b data-t="app_pop_t">Obtenga la app gratuita de Autism Kin</b><span data-t="app_foot_d">Apoyos visuales, videos y el curso en su pantalla de inicio. Funciona sin internet.</span></div><button type="button" class="btn" data-appopen data-t="app_get">Obtener la app</button></div>
     <div><p class="tagline" data-t="h_title">Dando voz a cada persona.</p><p class="measure" data-t="legal">Autism Kin Association es una corporación sin fines de lucro de beneficio público de California con sede en Los Ángeles. Aún no hemos recibido la exención de impuestos federales.</p></div>
     <div class="foot-links">
       <a data-go="course" href="/es/course/" data-nav="course" data-t="nav_course">Curso para Cuidadores</a>
@@ -2369,10 +2405,11 @@ document.addEventListener("submit", function(e){ if (e.target.id === "ask-f"){ e
 
 /* Light / dark mode: follows the device until the visitor picks one, then remembers it on this device. */
 var themeMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-function themeIsDark(){ var a = document.documentElement.getAttribute("data-theme"); return a ? a === "dark" : !!(themeMQ && themeMQ.matches); }
+function themeIsDark(){ return document.documentElement.getAttribute("data-theme") === "dark"; } // light unless the visitor picks dark in the menu
 function themeSync(){ var dark = themeIsDark(), b = document.getElementById("theme-btn");
   document.documentElement.classList.toggle("is-dark", dark);
   var nb = document.getElementById("nav-theme"); if (nb) nb.textContent = t(dark ? "theme_to_light" : "theme_to_dark");
+  var gt = document.getElementById("ng-theme-t"); if (gt) gt.textContent = t(dark ? "theme_to_light" : "theme_to_dark");
   if (b){ b.setAttribute("aria-pressed", String(dark)); b.setAttribute("aria-label", t(dark ? "theme_to_light" : "theme_to_dark")); b.title = t(dark ? "theme_to_light" : "theme_to_dark"); } }
 document.addEventListener("click", function(e){ if (e.target.closest && e.target.closest(".theme-toggle")){
   var next = themeIsDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next);
@@ -2696,8 +2733,49 @@ function vsPlay(){
 var APP = {prompt: null};
 addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); APP.prompt = e; vsAppTip(); });
 addEventListener("appinstalled", function(){ APP.prompt = null; try{ localStorage.setItem("ak-app-tip", "0"); }catch(x){} vsAppTip(); if (window.Track) Track.hit("app_installed"); });
+// "Get the free Autism Kin app": pop-up on phones when the site opens (not again for a week after "Not now"), and a spot in the footer.
+function appEnv(){
+  var ua = navigator.userAgent, android = /Android/.test(ua), ios = !android && (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+  var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  return {ios: ios, android: android, standalone: standalone, can: !!APP.prompt};
+}
+function appSteps(){
+  var e = appEnv(), steps = APP.prompt ? [] : e.ios ? ["app_s_ios1", "app_s_ios2", "app_s_ios3"] : ["app_s_and1", "app_s_and2"];
+  document.getElementById("app-steps").innerHTML = steps.map(function(k){ return "<li><span>" + t(k) + "</span></li>"; }).join("");
+  document.getElementById("app-pop-go").hidden = !APP.prompt;
+}
+function appFoot(){
+  var el = document.getElementById("app-foot"); if (!el) return; var e = appEnv();
+  el.hidden = e.standalone || !(e.ios || e.android || e.can);
+}
+function appOpen(auto){
+  var pop = document.getElementById("app-pop"); if (!pop || appEnv().standalone) return;
+  if (document.getElementById("vs-play") || document.querySelector("dialog[open]")) return;
+  appSteps(); pop.hidden = false; APP.lastFocus = document.activeElement;
+  var x = pop.querySelector(".app-pop-x"); if (x) x.focus({preventScroll: true});
+  if (window.Track) Track.hit(auto ? "app_pop_auto" : "app_pop_open");
+}
+function appClose(){
+  var pop = document.getElementById("app-pop"); if (!pop || pop.hidden) return; pop.hidden = true;
+  try{ localStorage.setItem("ak-app-pop", String(Date.now() + 7 * 864e5)); }catch(x){}
+  if (APP.lastFocus && APP.lastFocus.focus) APP.lastFocus.focus({preventScroll: true});
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("[data-appopen],[data-appclose],#app-pop-go"); if (!b){ if (e.target.id === "app-pop") appClose(); return; }
+  if (b.hasAttribute("data-appopen")) return appOpen(false);
+  if (b.id === "app-pop-go" && APP.prompt){ APP.prompt.prompt(); APP.prompt.userChoice.then(function(){ APP.prompt = null; appClose(); appFoot(); }); return; }
+  appClose();
+});
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") appClose(); });
+addEventListener("beforeinstallprompt", function(){ setTimeout(function(){ appFoot(); var p = document.getElementById("app-pop"); if (p && !p.hidden) appSteps(); }, 0); });
+addEventListener("load", function(){
+  appFoot();
+  var e = appEnv(), until = 0; try{ until = +localStorage.getItem("ak-app-pop") || 0; }catch(x){}
+  if (!e.standalone && (e.ios || e.android) && Date.now() > until) setTimeout(function(){ appOpen(true); }, 600);
+});
 function vsAppTip(){
   var box = document.getElementById("vs-app"); if (!box) return;
+  box.hidden = true; return; // replaced by the site-wide pop-up and the footer spot ("Get the free Autism Kin app")
   var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true, off = false;
   try{ off = localStorage.getItem("ak-app-tip") === "0"; }catch(x){}
   var ua = navigator.userAgent, android = /Android/.test(ua), ios = !android && (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)); // iPads can report themselves as Macs
@@ -2863,6 +2941,7 @@ function applyLang(l){
   document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
   renderShelf();
   if (window.renderVideos) renderVideos();
+  if (window.appSteps && document.getElementById("app-pop") && !document.getElementById("app-pop").hidden) appSteps();
   renderPolicy();
   renderBenefits();
   renderGuideSearch();
@@ -3080,6 +3159,16 @@ Object.assign(T.zh, { pb_l_timer:"可视计时器", pb_l_timer_d:"显示还要�
 Object.assign(T.en, { lv_watch:"Watch this lesson", lv_vis:"Try it with a ready-made visual", lv_vis_d:"Opens it ready to use on your phone or to print." });
 Object.assign(T.es, { lv_watch:"Vea esta lección", lv_vis:"Pruébelo con un apoyo visual ya hecho", lv_vis_d:"Se abre listo para usar en su teléfono o para imprimir." });
 Object.assign(T.zh, { lv_watch:"观看本课视频", lv_vis:"用现成的视觉支持试一试", lv_vis_d:"打开后即可在手机上使用或打印。" });
+Object.assign(T.en, { theme_d:"Easier on the eyes at night" }); Object.assign(T.es, { theme_d:"Más cómodo para la vista de noche" }); Object.assign(T.zh, { theme_d:"夜间看起来更舒适" });
+Object.assign(T.en, { app_pop_t:"Get the free Autism Kin app", app_pop_d:"Add Autism Kin to your home screen. It opens like an app, and your saved boards work without internet.", app_foot_d:"Visual supports, videos and the course on your home screen. Works without internet.", app_get:"Get the app", app_notnow:"Not now",
+  app_s_ios1:"Tap the Share button <svg class=\"ai-share\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M8 7l4-4 4 4\"/><path d=\"M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1\"/></svg> at the bottom of Safari.", app_s_ios2:"Scroll down and tap “Add to Home Screen.”", app_s_ios3:"Tap “Add.” The Autism Kin icon appears on your home screen.",
+  app_s_and1:"Tap the menu ⋮ at the top of your browser.", app_s_and2:"Tap “Add to Home screen” or “Install app.”" });
+Object.assign(T.es, { app_pop_t:"Obtenga la app gratuita de Autism Kin", app_pop_d:"Agregue Autism Kin a su pantalla de inicio. Se abre como una app, y sus tableros guardados funcionan sin internet.", app_foot_d:"Apoyos visuales, videos y el curso en su pantalla de inicio. Funciona sin internet.", app_get:"Obtener la app", app_notnow:"Ahora no",
+  app_s_ios1:"Toque el botón Compartir <svg class=\"ai-share\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M8 7l4-4 4 4\"/><path d=\"M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1\"/></svg> en la parte de abajo de Safari.", app_s_ios2:"Desplácese y toque «Agregar a inicio».", app_s_ios3:"Toque «Agregar». El ícono de Autism Kin aparece en su pantalla de inicio.",
+  app_s_and1:"Toque el menú ⋮ en la parte de arriba del navegador.", app_s_and2:"Toque «Agregar a la pantalla de inicio» o «Instalar app»." });
+Object.assign(T.zh, { app_pop_t:"获取免费的 Autism Kin 应用", app_pop_d:"把 Autism Kin 添加到主屏幕。像应用一样打开，保存的板在没有网络时也能用。", app_foot_d:"视觉支持、视频和课程都在主屏幕上，没有网络也能用。", app_get:"获取应用", app_notnow:"以后再说",
+  app_s_ios1:"点 Safari 底部的“分享”按钮 <svg class=\"ai-share\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M8 7l4-4 4 4\"/><path d=\"M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1\"/></svg>。", app_s_ios2:"向下滑动，点“添加到主屏幕”。", app_s_ios3:"点“添加”，Autism Kin 图标就会出现在主屏幕上。",
+  app_s_and1:"点浏览器顶部的菜单 ⋮。", app_s_and2:"点“添加到主屏幕”或“安装应用”。" });
 Object.assign(T.en, { app_t:"Keep Autism Kin on your phone", app_d:"It opens like an app, and your saved boards work even without internet.", app_ios:"On iPhone: tap the Share button, then “Add to Home Screen.”", app_other:"Use your browser's menu and choose “Add to Home screen” or “Install.”", app_install:"Add to home screen" });
 Object.assign(T.es, { app_t:"Tenga Autism Kin en su teléfono", app_d:"Se abre como una app, y sus tableros guardados funcionan incluso sin internet.", app_ios:"En iPhone: toque el botón Compartir y luego «Agregar a inicio».", app_other:"Use el menú de su navegador y elija «Agregar a la pantalla de inicio» o «Instalar».", app_install:"Agregar a la pantalla de inicio" });
 Object.assign(T.zh, { app_t:"把 Autism Kin 放到手机上", app_d:"像应用一样打开，保存的板在没有网络时也能用。", app_ios:"在 iPhone 上：点“分享”按钮，然后选“添加到主屏幕”。", app_other:"打开浏览器菜单，选择“添加到主屏幕”或“安装”。", app_install:"添加到主屏幕" });
