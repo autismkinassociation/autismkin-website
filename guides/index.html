@@ -1010,6 +1010,44 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
 .vd-list .pr{display:block; height:3px; border-radius:2px; background:var(--rule); margin-top:.4rem; overflow:hidden}
 .vd-list .pr i{display:block; height:100%; background:var(--accent)}
 .vd-count{font-size:.85rem; color:var(--muted); margin:.7rem .5rem 0}
+.vd-next{display:flex; align-items:center; gap:.8rem; width:100%; margin:.5rem 0 .9rem; padding:.8rem 1rem; text-align:left; font:inherit; color:var(--btn-fg); background:var(--btn-bg); border:0; border-radius:14px; cursor:pointer; min-height:3.6rem}
+.vd-next .pl{flex:none; width:2.2rem; height:2.2rem; border-radius:50%; background:var(--accent); color:#1B2A4A; display:grid; place-items:center}
+.vd-next .pl svg{width:.9rem; height:.9rem; fill:currentColor; margin-left:2px}
+.vd-next b{display:block; font-size:1.02rem}
+.vd-next small{display:block; opacity:.85; font-size:.85rem; margin-top:.1rem}
+.vd-next:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.vd-next.pulse{animation:vdpulse 1.4s ease-out 2}
+@keyframes vdpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent)} 100%{box-shadow:0 0 0 14px transparent}}
+@media (prefers-reduced-motion: reduce){ .vd-next.pulse{animation:none} }
+.journey .j-tabs .jn{display:none}
+.j-main{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.1rem 1.25rem; min-height:4.5rem; background:var(--btn-bg); color:var(--btn-fg); border-radius:16px; text-decoration:none}
+.j-main small{display:block; font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.8; margin-bottom:.2rem}
+.j-main b{display:block; font-family:var(--display); font-weight:600; font-size:1.25rem; line-height:1.3}
+.j-main .go{flex:none; font-size:1.3rem; color:var(--accent)}
+.j-main:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.j-also{margin:1rem .2rem 0; line-height:1.9; color:var(--muted); font-size:.95rem}
+.j-also .text-link{margin-right:.9rem; white-space:normal}
+@media (max-width:700px){
+  .journey .j-tabs{display:grid; grid-template-columns:1fr 1fr; gap:.5rem}
+  .journey .j-tabs button{min-height:3.4rem; justify-content:center; text-align:center; border:2px solid var(--rule); border-radius:12px; padding:.55rem .6rem; font-size:.95rem; line-height:1.3}
+  .journey .j-tabs button[aria-selected="true"]{background:var(--btn-bg); color:var(--btn-fg); border-color:var(--btn-bg)}
+}
+.dir-list{list-style:none; margin:1.4rem 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.75rem}
+.dir-list a{display:flex; align-items:center; gap:1rem; min-height:4.75rem; padding:1rem 1.1rem; background:var(--surface); border:1px solid var(--rule); border-radius:16px; color:var(--fg); text-decoration:none; transition:border-color .2s ease, transform .15s ease}
+.dir-list a:hover{border-color:var(--accent); transform:translateY(-2px)}
+.dir-list a:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.dir-ic{flex:none; width:2.9rem; height:2.9rem; border-radius:12px; background:var(--panel); display:grid; place-items:center}
+.dir-ic svg{width:1.4rem; height:1.4rem; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.dir-tx{flex:1; min-width:0}
+.dir-tx b{display:block; font-size:1.08rem; font-weight:700}
+.dir-tx small{display:block; color:var(--muted); font-size:.9rem; line-height:1.4; margin-top:.15rem}
+.dir-go{flex:none; color:var(--accent-text); font-size:1.2rem; font-weight:700}
+@media (max-width:700px){ .dir-list{grid-template-columns:1fr; gap:.6rem} .dir-list a{min-height:4.25rem; padding:.85rem 1rem} }
+@media (prefers-reduced-motion: reduce){ .dir-list a{transition:none} .dir-list a:hover{transform:none} }
+.vd-tap{font-size:.85rem; color:var(--muted); margin:0 .5rem .5rem}
+.vd-list .pi{flex:none; width:2rem; height:2rem; border-radius:50%; border:1.5px solid var(--rule); display:grid; place-items:center; color:var(--fg)}
+.vd-list .pi svg{width:.75rem; height:.75rem; fill:currentColor; margin-left:2px}
+.vd-list button[aria-current="true"] .pi{background:var(--btn-bg); border-color:var(--btn-bg); color:var(--btn-fg)}
 @media (max-width: 860px){ .vd-main{grid-template-columns:1fr} }
 @media (max-width: 640px){
   .vd-bar{flex-direction:column; align-items:stretch; gap:.7rem; border-bottom:0; margin-bottom:1rem}
@@ -1097,7 +1135,7 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
         <p class="lede" data-t="h_lede"></p>
         <div class="actions">
           <a class="btn" href="#lesson-1-1" data-start data-t="cta_course"></a>
-          <a data-go="resources" class="btn line" href="/guides/" data-nav="resources" data-t="h_cta2"></a>
+          <a data-go="videos" class="btn line" href="/videos/" data-nav="videos" data-t="vd_cta"></a>
         </div>
       </div>
       <div class="hero-mark" aria-hidden="true" id="hero-mark">
@@ -1110,47 +1148,22 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
       </div>
     </section>
 
-    <section class="hc rv" aria-labelledby="pil-title">
-      <div class="hc-head">
-        <div><span class="eyebrow" data-t="hc_eyebrow"></span><h2 class="section-title" id="pil-title" data-t="pil_title"></h2><p class="muted measure" data-t="c_lede"></p></div>
-        <div class="hc-go"><a class="btn" href="#lesson-1-1" data-start data-t="c_start"></a><p class="small-note" data-t="c_start_note"></p></div>
-      </div>
-      <div class="hc-path" role="tablist" id="hc-path" aria-labelledby="pil-title"></div>
-      <div class="hc-detail" id="hc-detail" role="tabpanel" tabindex="0"></div>
-      <a data-go="course" class="text-link" href="/course/" data-nav="course" data-t="pil_link"></a>
-    </section>
-
-    <section class="hg rv" aria-labelledby="hg-title">
-      <div class="hg-head">
-        <div><span class="eyebrow" data-t="nav_resources"></span><h2 class="section-title" id="hg-title" data-t="hg_title"></h2><p class="muted measure" data-t="r_lede"></p></div>
-        <div class="hg-go"><button type="button" class="hg-pause" id="hg-pause" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button><a data-go="resources" class="btn line" href="/guides/" data-nav="resources" data-t="h_cta2"></a></div>
-      </div>
-      <div class="hg-rail" id="hg-rail"></div>
-    </section>
-
-    <section class="vs-feature rv" aria-labelledby="vs-title">
-      <div class="vs-copy">
-        <span class="eyebrow" data-t="js_tool"></span>
-        <h2 class="section-title" id="vs-title" data-t="vs_title"></h2>
-        <p class="muted" data-t="vs_lede"></p>
-        <ul class="vs-list"><li data-t="pb_l_firstthen"></li><li data-t="pb_l_routine"></li><li data-t="pb_l_choice"></li><li data-t="pb_l_sheet"></li></ul>
-        <div class="actions"><a data-go="builder" class="btn" href="/visual-supports/" data-nav="builder" data-t="vs_cta"></a></div>
-      </div>
-      <div class="vs-demo" id="vs-demo" aria-hidden="true"></div>
+    <section class="dir rv" aria-labelledby="dir-title">
+      <h2 class="section-title" id="dir-title" data-t="dir_title"></h2>
+      <ul class="dir-list">
+        <li><a data-go="course" href="/course/" data-nav="course"><span class="dir-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5-9 4.5z"/><path d="M7 9.6v5.2c0 1.4 2.2 2.7 5 2.7s5-1.3 5-2.7V9.6"/><path d="M21 7.5v6"/></svg></span><span class="dir-tx"><b data-t="nav_course"></b><small data-t="dir_course"></small></span><span class="dir-go" aria-hidden="true">→</span></a></li>
+        <li><a data-go="videos" href="/videos/" data-nav="videos"><span class="dir-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></span><span class="dir-tx"><b data-t="nav_videos"></b><small data-t="nd_videos"></small></span><span class="dir-go" aria-hidden="true">→</span></a></li>
+        <li><a data-go="resources" href="/guides/" data-nav="resources"><span class="dir-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4.5h6a2 2 0 0 1 2 2V20a1.5 1.5 0 0 0-1.5-1.5H4z"/><path d="M20 4.5h-6a2 2 0 0 0-2 2V20a1.5 1.5 0 0 1 1.5-1.5H20z"/></svg></span><span class="dir-tx"><b data-t="nav_resources"></b><small data-t="nd_resources"></small></span><span class="dir-go" aria-hidden="true">→</span></a></li>
+        <li><a data-go="builder" href="/visual-supports/" data-nav="builder"><span class="dir-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 17.5h5M17.5 15v5"/></svg></span><span class="dir-tx"><b data-t="nav_builder"></b><small data-t="nd_builder"></small></span><span class="dir-go" aria-hidden="true">→</span></a></li>
+        <li><a data-go="support" href="/support/" data-nav="support"><span class="dir-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="dir-tx"><b data-t="nav_support"></b><small data-t="dir_support"></small></span><span class="dir-go" aria-hidden="true">→</span></a></li>
+        <li><a data-go="faq" href="/faq/" data-nav="faq"><span class="dir-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><path d="M12 16.8v.2"/></svg></span><span class="dir-tx"><b data-t="nav_faq"></b><small data-t="nd_faq"></small></span><span class="dir-go" aria-hidden="true">→</span></a></li>
+      </ul>
     </section>
 
     <section class="journey rv" aria-labelledby="j-title">
-      <div class="j-head"><span class="eyebrow" data-t="j_eyebrow"></span><h2 class="section-title" id="j-title" data-t="j_title"></h2><p class="muted" data-t="j_lede"></p>
+      <div class="j-head"><h2 class="section-title" id="j-title" data-t="j_eyebrow"></h2><p class="muted" data-t="j_pick"></p>
         <div class="j-tabs" role="tablist" id="j-tabs" aria-labelledby="j-title"></div></div>
       <div class="j-panel" id="j-panel" role="tabpanel" tabindex="0"></div>
-    </section>
-
-    <section class="soon rv" aria-labelledby="soon-title">
-      <div class="soon-head"><h2 id="soon-title" data-t="soon_t"></h2><p class="muted" data-t="b_lede"></p></div>
-      <div class="soon-items">
-        <div><span class="tag" data-t="p2_tag_new"></span><h3 data-t="p2_t"></h3><p data-t="p2_d"></p><p><a class="text-link" data-go="videos" href="/videos/" data-t="vd_cta"></a></p></div>
-        <div><span class="tag" data-t="p4_tag"></span><h3 data-t="p4_t"></h3><p data-t="p4_d"></p></div>
-      </div>
     </section>
 
     <section aria-labelledby="f-title" class="rv">
@@ -1164,8 +1177,6 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
       </div>
     </div>
     </section>
-
-    <div class="callout support-cta rv"><span class="sc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><p data-t="bn_home"></p><a data-go="support" class="btn" href="/support/" data-nav="support" data-t="bn_home_btn"></a></div>
 
     <section class="band rv" id="home-waitlist" aria-labelledby="w-title">
       <div><h2 id="w-title" data-t="w_title"></h2><p class="muted" data-t="w_lede"></p></div>
@@ -2578,24 +2589,30 @@ Object.assign(T.zh, {
 });
 /* Start the course without an account (Dec 2026) */
 // Video library words
+Object.assign(T.en, { j_pick:"Tap what fits your family today.", j_start:"Start here", j_also:"Also helpful:" });
+Object.assign(T.es, { j_pick:"Toque lo que describe a su familia hoy.", j_start:"Empiece aquí", j_also:"También le puede ayudar:" });
+Object.assign(T.zh, { j_pick:"点选最符合您家庭目前情况的一项。", j_start:"从这里开始", j_also:"也可能有帮助：" });
+Object.assign(T.en, { dir_title:"What do you need today?", dir_course:"Nine short lessons, free and at your own pace", dir_support:"Free programs and rights in your state" });
+Object.assign(T.es, { dir_title:"¿Qué necesita hoy?", dir_course:"Nueve lecciones cortas, gratis y a su ritmo", dir_support:"Programas gratuitos y derechos en su estado" });
+Object.assign(T.zh, { dir_title:"您今天需要什么？", dir_course:"九节简短课程，免费，按自己的节奏学习", dir_support:"您所在州的免费项目和权利" });
 Object.assign(T.en, { nav_videos:"Video library", nd_videos:"Short animated lessons in English and Spanish", vd_title:"Video library",
   vd_lede:"Short animated videos for every lesson of the Caregiver Course. Watch them on their own, or open the lesson to go deeper.",
   vd_lang:"Language", vd_overview:"Pillar overview", vd_lesson:"Lesson {n}", vd_open:"Open the lesson", vd_course:"Open the course", vd_pillars:"Pillars",
-  vd_done:"Finished", vd_at:"Pick up at {t}", vd_resume:"Pick up where you left off", vd_count:"{d} of {n} finished", vd_min:"{t} min",
+  vd_done:"Finished", vd_next:"Play next video", vd_start:"Start here", vd_now:"Now playing", vd_tap:"Tap a video to play it", vd_at:"Pick up at {t}", vd_resume:"Pick up where you left off", vd_count:"{d} of {n} finished", vd_min:"{t} min",
   vd_cta:"Watch the videos", vd_note:"These videos are for general education, not medical, legal or clinical advice for your child. They were made with the help of AI tools and reviewed by the Autism Kin team.",
   v_d:"Short animated videos for every lesson of the Caregiver Course, in English and Spanish, with captions.",
   seo_videos:"Free Autism Parent Videos (Caregiver Course) | Autism Kin", seo_videos_d:"Short, free animated videos for parents of children with autism: what a diagnosis means, how ABA and parent training work, and how to build skills at home. In English and Spanish, with captions." });
 Object.assign(T.es, { nav_videos:"Biblioteca de videos", nd_videos:"Lecciones animadas cortas en inglés y español", vd_title:"Biblioteca de videos",
   vd_lede:"Videos animados cortos para cada lección del Curso para Cuidadores. Véalos por separado o abra la lección para aprender más.",
   vd_lang:"Idioma", vd_overview:"Introducción al pilar", vd_lesson:"Lección {n}", vd_open:"Abrir la lección", vd_course:"Abrir el curso", vd_pillars:"Pilares",
-  vd_done:"Terminado", vd_at:"Continúe en {t}", vd_resume:"Continúe donde se quedó", vd_count:"{d} de {n} terminados", vd_min:"{t} min",
+  vd_done:"Terminado", vd_next:"Ver el siguiente video", vd_start:"Empiece aquí", vd_now:"Reproduciendo", vd_tap:"Toque un video para verlo", vd_at:"Continúe en {t}", vd_resume:"Continúe donde se quedó", vd_count:"{d} de {n} terminados", vd_min:"{t} min",
   vd_cta:"Ver los videos", vd_note:"Estos videos son de educación general y no son consejo médico, legal ni clínico para su hijo. Se hicieron con la ayuda de herramientas de IA y fueron revisados por el equipo de Autism Kin.",
   v_d:"Videos animados cortos para cada lección del Curso para Cuidadores, en inglés y español, con subtítulos.",
   seo_videos:"Videos gratuitos sobre autismo para padres | Autism Kin", seo_videos_d:"Videos animados cortos y gratuitos para padres de niños con autismo: qué significa un diagnóstico, cómo funcionan ABA y el entrenamiento para padres, y cómo practicar habilidades en casa. En español e inglés, con subtítulos." });
 Object.assign(T.zh, { nav_videos:"视频库", nd_videos:"英文和西班牙文的简短动画课程", vd_title:"视频库",
   vd_lede:"家长课程每节课都配有简短的动画视频。可以单独观看，也可以打开课程深入学习。视频目前提供英文和西班牙文版本，并附有字幕。",
   vd_lang:"语言", vd_overview:"支柱概览", vd_lesson:"第{n}课", vd_open:"打开课程", vd_course:"打开课程", vd_pillars:"支柱",
-  vd_done:"已看完", vd_at:"从 {t} 继续", vd_resume:"从上次停下的地方继续", vd_count:"已看完 {d}/{n}", vd_min:"{t} 分钟",
+  vd_done:"已看完", vd_next:"播放下一个视频", vd_start:"从这里开始", vd_now:"正在播放", vd_tap:"点击视频即可播放", vd_at:"从 {t} 继续", vd_resume:"从上次停下的地方继续", vd_count:"已看完 {d}/{n}", vd_min:"{t} 分钟",
   vd_cta:"观看视频", vd_note:"这些视频仅供一般教育之用，不构成针对您孩子的医疗、法律或临床建议。视频在 AI 工具的帮助下制作，并经 Autism Kin 团队审核。",
   v_d:"家长课程每节课都配有简短的动画视频，提供英文和西班牙文版本，并附有字幕。",
   seo_videos:"免费自闭症家长视频（家长课程） | Autism Kin", seo_videos_d:"为自闭症儿童家长制作的免费简短动画视频：诊断意味着什么、ABA 和家长培训如何进行、如何在家练习技能。提供英文和西班牙文版本，并附有字幕。" });
@@ -2643,14 +2660,15 @@ document.addEventListener("click", function(e){
   showPage("resources"); openPeek(g.dataset.guide);
 });
 
-function jStepHTML(st){
+function jStepInfo(st){
   var k, h, d, href, attr = "", go = t("js_go");
   if (st[0] === "guide"){ var key = "d_" + st[1].replace(/-/g, "_"); k = t("js_guide"); h = t(key + "_t"); d = t(key + "_d"); href = urlFor("resources"); attr = ' data-guide="' + st[1] + '"'; go = t("pk_open"); }
   else if (st[0] === "course"){ k = t("nav_course") + " · " + t("js_pillar").replace("{n}", lang === "zh" ? {I:"一", II:"二", III:"三"}[st[1]] : st[1]); h = t("p" + st[1] + "_n"); d = t("p" + st[1] + "_d"); href = urlFor("course"); attr = ' data-go="course"'; }
   else if (st[0] === "support"){ k = t("nav_support"); h = t("bn_home_btn"); d = t("bn_home"); href = urlFor("support"); attr = ' data-go="support"'; }
   else { k = t("js_tool"); h = t("nav_builder"); d = t("pb_promo_d"); href = urlFor("builder"); attr = ' data-go="builder"'; }
-  return '<a class="j-step" href="' + href + '"' + attr + '><span class="i" aria-hidden="true"></span><span class="k">' + gsEsc(k) + '</span><b>' + gsEsc(h) + '</b><span class="go" aria-hidden="true">→</span></a>';
+  return {k: k, h: h, href: href, attr: attr};
 }
+function jStepHTML(st){ var x = jStepInfo(st); return '<a class="j-step" href="' + x.href + '"' + x.attr + '><span class="i" aria-hidden="true"></span><span class="k">' + gsEsc(x.k) + '</span><b>' + gsEsc(x.h) + '</b><span class="go" aria-hidden="true">→</span></a>'; }
 function renderJourney(focus){
   var tabs = document.getElementById("j-tabs"), panel = document.getElementById("j-panel"); if (!tabs) return;
   tabs.innerHTML = JOURNEY.map(function(j, i){
@@ -2658,8 +2676,9 @@ function renderJourney(focus){
   }).join("");
   panel.setAttribute("aria-labelledby", "jt-" + jSel);
   var j = JOURNEY[jSel];
-  panel.innerHTML = '<p class="j-intro">' + gsEsc(t(j[0] + "_d")) + '</p><div class="j-steps">' + j[1].map(jStepHTML).join("") + '</div>';
-  panel.querySelectorAll(".j-step .i").forEach(function(x, i){ x.textContent = "0" + (i + 1); });
+  var m = jStepInfo(j[1][0]), more = j[1].slice(1).map(jStepInfo);
+  panel.innerHTML = '<a class="j-main" href="' + m.href + '"' + m.attr + '><span><small>' + gsEsc(t("j_start")) + '</small><b>' + gsEsc(m.h) + '</b></span><span class="go" aria-hidden="true">→</span></a>' +
+    '<p class="j-also"><span>' + gsEsc(t("j_also")) + '</span> ' + more.map(function(x){ return '<a class="text-link" href="' + x.href + '"' + x.attr + '>' + gsEsc(x.h) + '</a>'; }).join(" ") + '</p>';
   if (focus) document.getElementById("jt-" + jSel).focus();
 }
 document.addEventListener("click", function(e){
@@ -3216,7 +3235,7 @@ function vdStatus(it){
   var all = vdProg(), p = all[it.k + ":" + vdL()] || {}, len = vdLen(it.k);
   if (p.d || (all[it.k + ":en"] || {}).d || (all[it.k + ":es"] || {}).d) return {done: true, text: t("vd_done") + " · " + vdTime(len)};
   if (p.t > 5 && len && p.t < len - 5) return {done: false, part: Math.min(1, p.t / len), text: t("vd_at").replace("{t}", vdTime(p.t))};
-  return {done: false, text: vdTime(len)};
+  return {done: false, text: (it.k.slice(-2) === "-0" ? t("vd_start") + " · " : "") + vdTime(len)};
 }
 function renderVideos(){
   var root = document.getElementById("vd-root"); if (!root || typeof COURSE === "undefined") return;
@@ -3238,13 +3257,18 @@ function renderVideos(){
   // player + playlist
   var sel = VD.sel[pl.n] || 0, it = items[sel], base = VIDEO_BASE + it.file + "-" + vl;
   var done = items.filter(function(x){ return vdStatus(x).done; }).length;
+  var npl = COURSE.pillars[pl.n], nx = items[sel + 1] || (npl ? vdItems(npl)[0] : null);
+  if (nx && !items[sel + 1]) nx = Object.assign({}, nx, {meta: vdNum(npl)});
   root.innerHTML = '<div class="vd-main"><div class="vd-player"><video id="vd-player" controls playsinline preload="metadata" crossorigin="anonymous" poster="' + base + '.jpg" aria-label="' + vdEsc(it.title) + '" data-k="' + it.k + '">' +
     '<source src="' + base + '.mp4" type="video/mp4"><track kind="captions" src="' + base + '.vtt" srclang="' + vl + '" label="' + (vl === "es" ? "Español" : "English") + '" default></video>' +
-    '<div class="vd-info"><p>' + vdEsc(it.meta + " · " + vdTime(vdLen(it.k))) + '</p><h2>' + vdEsc(it.title) + '</h2><a class="text-link" href="' + it.href + '"' + it.go + '>' + vdEsc(it.link) + ' →</a></div></div>' +
-    '<div><ol class="vd-list">' + items.map(function(x, i){
+    '<div class="vd-info"><p>' + vdEsc(it.meta + " · " + vdTime(vdLen(it.k))) + '</p><h2>' + vdEsc(it.title) + '</h2>' +
+    (nx ? '<button type="button" class="vd-next" id="vd-next" data-vdnext><span class="pl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span><span><b>' + vdEsc(t("vd_next")) + '</b><small>' + vdEsc(nx.meta + " · " + nx.title) + '</small></span></button>' : "") +
+    '<a class="text-link" href="' + it.href + '"' + it.go + '>' + vdEsc(it.link) + ' →</a></div></div>' +
+    '<div><p class="vd-tap">' + vdEsc(t("vd_tap")) + '</p><ol class="vd-list">' + items.map(function(x, i){
       var st = vdStatus(x);
       return '<li><button type="button" data-vdi="' + i + '"' + (i === sel ? ' aria-current="true"' : "") + '><span class="st' + (st.done ? " done" : "") + '">' + (st.done ? CHECK_SVG : vdEsc(x.no)) + '</span>' +
-        '<span class="tx"><b>' + vdEsc(x.title) + '</b><small' + (st.part ? ' class="go"' : "") + '>' + vdEsc(st.text) + '</small>' + (st.part ? '<span class="pr"><i style="width:' + Math.round(st.part * 100) + '%"></i></span>' : "") + '</span></button></li>';
+        '<span class="tx"><b>' + vdEsc(x.title) + '</b><small' + (st.part || i === sel ? ' class="go"' : "") + '>' + vdEsc(i === sel && !st.done ? t("vd_now") : st.text) + '</small>' + (st.part ? '<span class="pr"><i style="width:' + Math.round(st.part * 100) + '%"></i></span>' : "") + '</span>' +
+        '<span class="pi" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 3v10l8-5z"/></svg></span></button></li>';
     }).join("") + '</ol><p class="vd-count">' + vdEsc(t("p" + pl.numeral + "_n") + " · " + t("vd_count").replace("{d}", done).replace("{n}", items.length)) + '</p></div></div>';
   if (window.fixLinks) fixLinks();
   vdWire();
@@ -3256,7 +3280,8 @@ function vdWire(){
   v.addEventListener("loadedmetadata", function(){ var p = vdProg()[key]; if (p && !p.d && p.t > 5 && p.t < v.duration - 5) v.currentTime = p.t; });
   v.addEventListener("timeupdate", function(){ if (Date.now() - lastSave < 3000) return; lastSave = Date.now(); if (v.currentTime > 5) vdSet(key, {t: v.currentTime}); });
   v.addEventListener("pause", function(){ if (!v.ended && v.currentTime > 5) { vdSet(key, {t: v.currentTime}); vdRefresh(); } });
-  v.addEventListener("ended", function(){ vdSet(key, {t: 0, d: 1}); if (window.Track) Track.hit("video_done"); vdRefresh(); });
+  v.addEventListener("ended", function(){ vdSet(key, {t: 0, d: 1}); if (window.Track) Track.hit("video_done"); vdRefresh();
+    var nb = document.getElementById("vd-next"); if (nb){ nb.classList.add("pulse"); nb.focus({preventScroll: true}); nb.scrollIntoView({block: "nearest", behavior: "smooth"}); } });
 }
 // Update the playlist and tabs without interrupting the player.
 function vdRefresh(){
@@ -3270,6 +3295,9 @@ document.addEventListener("click", function(e){
   var b = e.target.closest("[data-vdlang]"); if (b){ VD.lang = b.dataset.vdlang; vdSaveUi(); renderVideos(); return; }
   b = e.target.closest("[data-vdp]"); if (b){ VD.pillar = +b.dataset.vdp; vdSaveUi(); renderVideos(); return; }
   b = e.target.closest("[data-vdi]"); if (b){ VD.sel[VD.pillar] = +b.dataset.vdi; renderVideos(); var v = document.getElementById("vd-player"); if (v){ v.scrollIntoView({block: "nearest", behavior: "smooth"}); v.play().catch(function(){}); } return; }
+  b = e.target.closest("[data-vdnext]"); if (b){ var plc = COURSE.pillars[VD.pillar - 1], cur = VD.sel[VD.pillar] || 0;
+    if (cur + 1 < vdItems(plc).length) VD.sel[VD.pillar] = cur + 1; else if (COURSE.pillars[VD.pillar]){ VD.pillar++; VD.sel[VD.pillar] = 0; vdSaveUi(); }
+    renderVideos(); var vn = document.getElementById("vd-player"); if (vn){ vn.scrollIntoView({block: "nearest", behavior: "smooth"}); vn.play().catch(function(){}); } return; }
   b = e.target.closest("[data-vdgo]"); if (b){ var k = b.dataset.vdgo, n = +k.split("-")[0], i = +k.split("-")[1]; VD.pillar = n; VD.lang = b.dataset.vdgl || VD.lang; VD.sel[n] = i; vdSaveUi(); renderVideos(); var v2 = document.getElementById("vd-player"); if (v2){ v2.scrollIntoView({block: "center", behavior: "smooth"}); v2.play().catch(function(){}); } }
 });
 renderVideos();
