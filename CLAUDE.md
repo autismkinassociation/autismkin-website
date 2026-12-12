@@ -16,6 +16,8 @@ Read README.md first. These are the rules Peter (the site owner) has set. He is 
 - Course lessons: each lesson shows its short video at the top (progress shared with the Video library) and, under "Try this at home", ready-made visuals that match it (`LESSON_VISUALS` in `index.html`; links open `/visual-supports/?v=<kind>&q=<example>`).
 - Parents can start the course without an account (guest progress is saved on the device).
 
+- Home-screen app (Dec 2026): `manifest.webmanifest` (opens at Visual supports) and `sw.js` (offline support). Pages load from the network first and fall back to the saved copy offline; videos are never stored. If you change what `sw.js` saves, bump `CACHE` ("ak-v1" → "ak-v2") so phones refresh it. Visual supports shows a "Keep Autism Kin on your phone" card on phones (install button where the browser allows it, Share → Add to Home Screen steps on iPhone).
+
 ## Services
 - Firebase (accounts, database). Rules live in `firebase/firestore.rules`; Peter pastes them into the Firebase console himself.
 - Formspree (contact), MailerLite (newsletter), Zeffy (donations).

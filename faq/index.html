@@ -9,6 +9,12 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Autism Kin">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) addEventListener("load", function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); });</script>
 <!--ak:head (written by scripts/build-pages.mjs from T: edit the words there, not here) -->
 <title>Autism Parent FAQ: Free Course and Guides | Autism Kin</title>
 <meta name="description" content="Short answers to the questions parents ask most about Autism Kin's free caregiver course, guides, languages, privacy and care packages.">
@@ -423,6 +429,16 @@ body.ls-on #ask-fab:not(.moved){bottom:7rem}
 #vs-play .vp-mins button, #vs-play .vp-go{font:inherit; font-weight:700; border:2px solid #DDD5C2; background:#fff; color:#1B2A4A; border-radius:999px; padding:.45rem .9rem; min-height:2.8rem; cursor:pointer}
 #vs-play .vp-mins button[aria-pressed="true"]{background:#1B2A4A; color:#F9F7F1; border-color:#1B2A4A}
 #vs-play .vp-go{background:#D9A441; border-color:#D9A441; min-width:8rem; font-size:1.1rem}
+.vs-app{display:flex; align-items:center; gap:.9rem; margin-bottom:1.4rem; padding:.9rem 1rem; background:var(--panel); border-radius:16px}
+.vs-app img{flex:none; width:3.2rem; height:3.2rem; border-radius:12px}
+.vs-app > div:first-of-type{flex:1; min-width:0}
+.vs-app b{display:block; font-size:1.02rem}
+.vs-app p{margin:.15rem 0 0; color:var(--muted); font-size:.9rem; line-height:1.45}
+.vs-app-acts{display:flex; align-items:center; gap:.4rem}
+.vs-app .btn{min-height:2.8rem; padding:.45rem 1rem; font-size:.95rem; white-space:nowrap}
+.vs-app-x{font:inherit; font-size:1.3rem; width:2.6rem; height:2.6rem; border-radius:50%; border:1.5px solid var(--rule); background:none; color:var(--fg); cursor:pointer}
+@media (max-width:560px){ .vs-app{flex-wrap:wrap} .vs-app-acts{width:100%; justify-content:flex-end} }
+@media print{ .vs-app{display:none !important} }
 .vs-actions2{display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; margin-top:.7rem}
 .vs-actions2 button{font:inherit; font-weight:700; background:none; border:0; padding:.4rem 0; color:var(--accent-text); text-decoration:underline; text-underline-offset:3px; cursor:pointer; min-height:2.6rem}
 #vs-mine{margin-bottom:1.6rem}
@@ -1520,6 +1536,11 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
     <div class="page-head"><h1 data-t="pb_title" tabindex="-1"></h1><p data-t="vs_lede"></p></div>
     <div class="vs-wrap">
     <div id="vs-hub">
+      <aside class="vs-app" id="vs-app" hidden aria-labelledby="vs-app-t">
+        <img src="/img/icon-192.png" alt="" width="56" height="56">
+        <div><b id="vs-app-t" data-t="app_t"></b><p id="vs-app-how"></p></div>
+        <div class="vs-app-acts"><button type="button" class="btn" id="vs-app-btn" hidden data-t="app_install"></button><button type="button" class="vs-app-x" data-appx data-t-aria="vs_close">×</button></div>
+      </aside>
       <section id="vs-mine" hidden aria-labelledby="vs-mine-h"><h2 class="vs-hub-h" id="vs-mine-h" data-t="vs_my"></h2><ul class="vs-mine" id="vs-mine-list"></ul></section>
       <h2 class="vs-hub-h" data-t="vs_hub_h"></h2>
       <ul class="vs-types" id="vs-types"></ul>
@@ -2526,6 +2547,7 @@ function renderVS(){
   var det = document.getElementById("vs-detail");
   hub.hidden = !!VS.view; det.hidden = !VS.view;
   if (!VS.view){
+    vsAppTip();
     var mine = vsSaved(), ms = document.getElementById("vs-mine"); ms.hidden = !mine.length;
     document.getElementById("vs-mine-list").innerHTML = mine.map(function(x){
       var own = x.own || []; own.forEach(function(o){ if (!pbFind(o.id)) PB.own.push(o); });
@@ -2671,6 +2693,25 @@ function vsPlay(){
   var x0 = ov.querySelector("[data-vpx]"); if (x0) x0.focus();
   if (window.Track) Track.hit("vs_play_" + L);
 }
+// ----- "Keep it on your phone": install as an app -----
+var APP = {prompt: null};
+addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); APP.prompt = e; vsAppTip(); });
+addEventListener("appinstalled", function(){ APP.prompt = null; try{ localStorage.setItem("ak-app-tip", "0"); }catch(x){} vsAppTip(); if (window.Track) Track.hit("app_installed"); });
+function vsAppTip(){
+  var box = document.getElementById("vs-app"); if (!box) return;
+  var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true, off = false;
+  try{ off = localStorage.getItem("ak-app-tip") === "0"; }catch(x){}
+  var ua = navigator.userAgent, android = /Android/.test(ua), ios = !android && (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)); // iPads can report themselves as Macs
+  var phoneish = ios || android || !!APP.prompt;
+  box.hidden = standalone || off || !phoneish;
+  document.getElementById("vs-app-btn").hidden = !APP.prompt;
+  document.getElementById("vs-app-how").textContent = t("app_d") + " " + (APP.prompt ? "" : ios ? t("app_ios") : t("app_other"));
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("#vs-app-btn,[data-appx]"); if (!b) return;
+  if (b.id === "vs-app-btn" && APP.prompt){ APP.prompt.prompt(); APP.prompt.userChoice.then(function(){ APP.prompt = null; vsAppTip(); }); if (window.Track) Track.hit("app_prompt"); return; }
+  try{ localStorage.setItem("ak-app-tip", "0"); }catch(x){} vsAppTip();
+});
 function vsOpen(k, push){
   VS.view = k;
   if (k){ vsSetLayout(k); PB.slots = []; PB.caps = []; PB.preset = ""; PB.brand = false; PB.savedId = null; var nm = document.getElementById("pb-name"); if (nm) nm.value = ""; }
@@ -3040,6 +3081,9 @@ Object.assign(T.zh, { pb_l_timer:"可视计时器", pb_l_timer_d:"显示还要�
 Object.assign(T.en, { lv_watch:"Watch this lesson", lv_vis:"Try it with a ready-made visual", lv_vis_d:"Opens it ready to use on your phone or to print." });
 Object.assign(T.es, { lv_watch:"Vea esta lección", lv_vis:"Pruébelo con un apoyo visual ya hecho", lv_vis_d:"Se abre listo para usar en su teléfono o para imprimir." });
 Object.assign(T.zh, { lv_watch:"观看本课视频", lv_vis:"用现成的视觉支持试一试", lv_vis_d:"打开后即可在手机上使用或打印。" });
+Object.assign(T.en, { app_t:"Keep Autism Kin on your phone", app_d:"It opens like an app, and your saved boards work even without internet.", app_ios:"On iPhone: tap the Share button, then “Add to Home Screen.”", app_other:"Use your browser's menu and choose “Add to Home screen” or “Install.”", app_install:"Add to home screen" });
+Object.assign(T.es, { app_t:"Tenga Autism Kin en su teléfono", app_d:"Se abre como una app, y sus tableros guardados funcionan incluso sin internet.", app_ios:"En iPhone: toque el botón Compartir y luego «Agregar a inicio».", app_other:"Use el menú de su navegador y elija «Agregar a la pantalla de inicio» o «Instalar».", app_install:"Agregar a la pantalla de inicio" });
+Object.assign(T.zh, { app_t:"把 Autism Kin 放到手机上", app_d:"像应用一样打开，保存的板在没有网络时也能用。", app_ios:"在 iPhone 上：点“分享”按钮，然后选“添加到主屏幕”。", app_other:"打开浏览器菜单，选择“添加到主屏幕”或“安装”。", app_install:"添加到主屏幕" });
 // Video library words
 var VIDEO_POSTER_BASE = "https://autismkin-videos.peter-rodriguez.workers.dev/v1/";
 Object.assign(T.en, { hv_title:"New here? Start with a short video", hv_sub:"Friendly one-minute videos for parents, in English and Spanish, with captions." });
