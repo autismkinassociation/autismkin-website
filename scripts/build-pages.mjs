@@ -25,6 +25,7 @@ const LANG_NAME = { en: "English", es: "Español", zh: "中文" };
 const PAGES = [
   { id: "home",      dir: "",                title: null,           desc: "h_lede" },
   { id: "resources", dir: "guides/",         title: "r_title",      desc: "r_lede" },
+  { id: "videos",    dir: "videos/",         title: "vd_title",     desc: "vd_lede" },
   { id: "support",   dir: "support/",        title: "bn_title",     desc: "bn_lede" },
   { id: "course",    dir: "course/",         title: "c_title",      desc: "c_lede" },
   { id: "builder",   dir: "visual-supports/",title: "pb_title",     desc: "pb_lede" },

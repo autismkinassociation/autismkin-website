@@ -972,6 +972,20 @@ html:not(:lang(zh)) :is(h1,h2,h3,.brand-name,.numeral,.g-num,.founder blockquote
 html:not(:lang(zh)) :is(h1,h2,h3){font-weight:450; letter-spacing:-0.012em}
 html:not(:lang(zh)) .hero h1{font-weight:400; letter-spacing:-0.02em; line-height:1.05}
 html:not(:lang(zh)) .brand-name{font-family:var(--body)}
+/* Video library */
+.vd-tools{display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin:1.6rem 0 .4rem}
+.vd-tools .lbl{font-weight:700; margin-right:.2rem}
+.vd-tools button[aria-pressed="true"]{background:var(--btn-bg); color:var(--btn-fg); border-color:var(--btn-bg)}
+.vd-pillar{margin-top:2.6rem}
+.vd-pillar h2{font-family:var(--display); font-size:1.6rem; margin:0 0 .3rem}
+.vd-pillar > p{margin:0 0 1.1rem}
+.vd-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(17rem, 1fr)); gap:1.2rem}
+.vd-card{background:var(--surface); border:1px solid var(--rule); border-radius:14px; overflow:hidden; display:flex; flex-direction:column}
+.vd-card video{display:block; width:100%; aspect-ratio:16/9; background:#1B2A4A}
+.vd-body{padding:.85rem 1rem 1rem; display:flex; flex-direction:column; gap:.3rem}
+.vd-meta{font-size:.85rem; color:var(--muted); margin:0}
+.vd-body h3{font-size:1.05rem; margin:0; line-height:1.3}
+.vd-body a{font-size:.95rem; margin-top:.2rem}
 </style>
 <!-- MailerLite Universal -->
 <script>
@@ -1002,6 +1016,7 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
           <div class="ng-panel" id="ng-learn">
             <a data-go="course" href="/es/course/" data-nav="course"><span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5-9 4.5z"/><path d="M7 9.6v5.2c0 1.4 2.2 2.7 5 2.7s5-1.3 5-2.7V9.6"/><path d="M21 7.5v6"/></svg></span><span class="ng-txt"><b data-t="nav_course">Curso para Cuidadores</b><small data-t="nd_course">Tres pilares gratuitos, a su ritmo</small></span></a>
             <a data-go="resources" href="/es/guides/" data-nav="resources"><span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4.5h6a2 2 0 0 1 2 2V20a1.5 1.5 0 0 0-1.5-1.5H4z"/><path d="M20 4.5h-6a2 2 0 0 0-2 2V20a1.5 1.5 0 0 1 1.5-1.5H20z"/></svg></span><span class="ng-txt"><b data-t="nav_resources">Biblioteca de guías</b><small data-t="nd_resources">10 guías para imprimir en 3 idiomas</small></span></a>
+            <a data-go="videos" href="/es/videos/" data-nav="videos"><span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></span><span class="ng-txt"><b data-t="nav_videos">Biblioteca de videos</b><small data-t="nd_videos">Lecciones animadas cortas en inglés y español</small></span></a>
             <a data-go="builder" href="/es/visual-supports/" data-nav="builder"><span class="ng-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 17.5h5M17.5 15v5"/></svg></span><span class="ng-txt"><b data-t="nav_builder">Apoyos visuales</b><small data-t="nd_builder">Horarios, tableros de fichas y más para imprimir</small></span></a>
           </div>
         </div>
@@ -1096,7 +1111,7 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
     <section class="soon rv" aria-labelledby="soon-title">
       <div class="soon-head"><h2 id="soon-title" data-t="soon_t"></h2><p class="muted" data-t="b_lede"></p></div>
       <div class="soon-items">
-        <div><span class="tag" data-t="p2_tag"></span><h3 data-t="p2_t"></h3><p data-t="p2_d"></p></div>
+        <div><span class="tag" data-t="p2_tag_new"></span><h3 data-t="p2_t"></h3><p data-t="p2_d"></p><p><a class="text-link" data-go="videos" href="/es/videos/" data-t="vd_cta"></a></p></div>
         <div><span class="tag" data-t="p4_tag"></span><h3 data-t="p4_t"></h3><p data-t="p4_d"></p></div>
       </div>
     </section>
@@ -1231,11 +1246,21 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
       </div>
     </dialog>
     <p class="notice" id="dl-status" role="status" hidden></p>
-    <section aria-labelledby="v-title" class="callout" style="display:block">
-      <h2 id="v-title" style="font-size:1.4rem; margin-bottom:.4rem" data-t="v_title">Biblioteca de videos</h2>
-      <p class="muted" data-t="v_d">Los videos animados cortos están en producción y se agregarán a las lecciones del curso a medida que estén listos.</p>
+    <section aria-labelledby="v-title" class="callout">
+      <div><h2 id="v-title" style="font-size:1.4rem; margin-bottom:.4rem" data-t="v_title">Biblioteca de videos</h2>
+      <p class="muted" data-t="v_d">Videos animados cortos para cada lección del Curso para Cuidadores, en inglés y español, con subtítulos.</p></div>
+      <a class="btn" data-go="videos" href="/es/videos/" data-t="vd_cta">Ver los videos</a>
     </section>
     <p class="small-note" data-t="r_note">Estas guías son información educativa; no son asesoramiento médico, legal ni clínico. Hable con el equipo de atención de su hijo sobre la situación de su familia.</p>
+  </main>
+
+  <!-- VIDEOS -->
+  <main class="page" id="page-videos" data-page="videos" hidden>
+    <div class="page-head"><h1 data-t="vd_title" tabindex="-1"></h1><p data-t="vd_lede"></p></div>
+    <div class="vd-tools" role="group" aria-labelledby="vd-lbl"><span class="lbl" id="vd-lbl" data-t="vd_lang"></span>
+      <button type="button" class="btn line sm" data-vdlang="en">English</button><button type="button" class="btn line sm" data-vdlang="es">Español</button></div>
+    <div id="vd-root"></div>
+    <p class="small-note" data-t="vd_note"></p>
   </main>
 
   <!-- CONTACT -->
@@ -1325,6 +1350,7 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
     <div class="foot-links">
       <a data-go="course" href="/es/course/" data-nav="course" data-t="nav_course">Curso para Cuidadores</a>
       <a data-go="resources" href="/es/guides/" data-nav="resources" data-t="nav_resources">Biblioteca de guías</a>
+      <a data-go="videos" href="/es/videos/" data-nav="videos" data-t="nav_videos">Biblioteca de videos</a>
       <a data-go="builder" href="/es/visual-supports/" data-nav="builder" data-t="nav_builder">Apoyos visuales</a>
       <a data-go="support" href="/es/support/" data-nav="support" data-t="nav_support">Encontrar apoyo</a>
       <a data-go="about" href="/es/about/" data-nav="about" data-t="nav_about">Nosotros</a>
@@ -1608,7 +1634,7 @@ zh:{
  legal:"Autism Kin Association 是一家总部位于洛杉矶的加州公益非营利法人。我们尚未获得联邦免税资格。"
 }};
 
-var currentPage = "home", lang = "en", PAGES = ["home","about","course","resources","faq","contact","donate","support","learn","privacy","admin","builder"];
+var currentPage = "home", lang = "en", PAGES = ["home","about","course","resources","videos","faq","contact","donate","support","learn","privacy","admin","builder"];
 function t(k){ return (T[lang] && T[lang][k]) || T.en[k] || ""; }
 
 var PRIVACY = {
@@ -2333,6 +2359,7 @@ function applyLang(l){
   document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = t(el.getAttribute("data-t")); });
   document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
   renderShelf();
+  if (window.renderVideos) renderVideos();
   renderPolicy();
   renderBenefits();
   renderGuideSearch();
@@ -2377,7 +2404,7 @@ function showPage(id, anchor){
 }
 // Real addresses: each main page has its own path (/support/, /es/guides/ ...), made by scripts/build-pages.mjs.
 // Account pages (#learn, #lesson-..., #quiz, #admin) stay on a hash. Old links like /#support still work.
-var PATHS = {home:"", resources:"guides/", support:"support/", course:"course/", faq:"faq/", about:"about/", contact:"contact/", donate:"donate/", builder:"visual-supports/", privacy:"privacy/"};
+var PATHS = {home:"", resources:"guides/", videos:"videos/", support:"support/", course:"course/", faq:"faq/", about:"about/", contact:"contact/", donate:"donate/", builder:"visual-supports/", privacy:"privacy/"};
 function langPrefix(l){ return l === "en" ? "/" : "/" + l + "/"; }
 function urlFor(id){ return PATHS.hasOwnProperty(id) ? langPrefix(lang) + PATHS[id] : langPrefix(lang) + "#" + id; }
 function pathInfo(){
@@ -2506,6 +2533,26 @@ Object.assign(T.zh, {
   pb_who:"谁在制作？", pb_who_d:"选择一项，查看适合您角色的建议和快速开始。所有工具对每个人都开放。", pb_r_parent:"家长或照顾者", pb_r_aba:"ABA 团队（BCBA、RBT）", pb_r_slp:"言语治疗师（SLP）", pb_r_ot:"作业治疗师（OT）", pb_r_teach:"老师或助教", pb_r_other:"其他支持者（家人、临时照护、教练）", pb_tip_parent:"先为一个困难时刻准备一个支持，比如离开公园或睡觉时间。|在那个时刻到来之前就给孩子看，状态好的日子也继续使用。|问问孩子的治疗师或老师用哪些图片和词语，让家里保持一致。", pb_tip_aba:"代币板：先确认学习者此刻想要什么，把那张图片放在板上。在目标技能出现后立即给代币，板子一满就马上兑换奖励。|先从 3 个代币开始，学习者成功后再增加。|任务步骤：打开数据栏，为每一步记录提示等级，然后逐步减少提示。|为家庭打印？在“卡片上的文字”中选择两种语言，让家里和治疗保持一致。", pb_tip_slp:"核心词板：说话时指着词语（辅助语言示范）。只示范，不要求孩子模仿。|每份副本上的词语位置保持不变，帮助动作计划延续。|选择板帮助孩子提出要求，社交故事帮助孩子预先了解新情况。", pb_tip_ot:"在孩子平静时教感觉休息选项和情绪量表，然后在情绪升高之前及早提供。|用任务步骤练习穿衣、洗手等自理技能，技能提高后逐步撤除图片。|加入孩子实际使用的秋千、解压玩具或椅子的照片。", pb_tip_teach:"把班级时间表贴在视线高度，每次转换时指给学生看。|给需要的学生一条自己的步骤条或“先—再”板。|用家庭的语言寄一份回家，让家人可以预先了解这一天。", pb_tip_other:"问问家人哪些支持已经有效，使用同样的图片和词语。|“帮忙”“休息”“好了”卡片让孩子能快速告诉您需要什么。|外出时，“先—再”板能让转换更顺利。", pb_quick:"快速开始：", pb_suggest:"推荐", pb_team_note:"这些是一般性工具，不是治疗。如果孩子有治疗或学校团队，请遵循他们的计划，并使用同样的图片和词语。", pb_q_morning:"早晨日常", pb_q_bedtime:"睡前日常", pb_q_park:"先穿鞋，再去公园", pb_q_free:"自由时间选择", pb_q_doctor:"去看医生", pb_q_token:"代币板", pb_q_ta:"准备出门：任务步骤", pb_q_fct:"帮忙、休息、好了卡片", pb_q_workbreak:"先学习，再休息", pb_q_core:"核心词板", pb_q_want:"“我想要……”板", pb_q_turn:"轮流", pb_q_checkin:"情绪签到", pb_q_sensory:"感觉休息选择", pb_q_scale:"我的情绪量表", pb_q_move:"运动休息", pb_q_class:"班级时间表", pb_q_outing:"去商店", pb_q_comm:"沟通卡片", pb_l_token:"代币板", pb_l_token_d:"为选定的奖励赚取 3、5 或 10 个代币。", pb_l_steps:"任务步骤", pb_l_steps_d:"最多 12 个编号步骤，附勾选框或数据栏。", pb_l_core:"核心词板", pb_l_core_d:"最多 30 个常用词，按词类上色。", pb_l_scale:"情绪量表", pb_l_scale_d:"从平静到非常激动的五个等级，以及有帮助的方法。", pb_l_story:"社交故事", pb_l_story_d:"最多 6 张图片，每张配一句您写的话。", pb_tokens:"代币数量", pb_data:"加入数据栏（提示等级）", pb_work4:"我在为它努力", pb_cut:"剪下这些代币", pb_step_h:"步骤", pb_date:"日期", pb_done_h:"完成", pb_codes:"提示代码：I = 独立，G = 手势，V = 口头，M = 示范，P = 肢体。为每一步写上代码。", pb_corefill:"填入核心词", pb_legend:"颜色：人物（黄）、动作（绿）、描述（蓝）、社交（粉）、位置与方向（橙）、问题（紫）。", pb_story_ph:"为这张图片写一句话", pb_lv_ph:"在这个等级什么有帮助", pb_lv5:"我需要帮助才能保持安全", pb_lv4:"我非常难受", pb_lv3:"我感到担心或烦躁", pb_lv2:"我有一点不对劲", pb_lv1:"我很平静，准备好了", pb_up:"上移", pb_down:"下移", pb_c_c:"核心词", pb_c_s:"感觉与平静", pb_c_t:"学校与治疗", pb_st1:"我喜欢和朋友一起玩。", pb_st2:"有时候我需要等待轮到我。", pb_st3:"等待可能很难。我可以深呼吸。", pb_st4:"然后就轮到我了！", pb_st5:"轮流让每个人都玩得开心。", pb_sd1:"今天我要去看医生。", pb_sd2:"我可能要在候诊室等待。", pb_sd3:"医生会检查我的身体。可能会觉得怪怪的，没关系。", pb_sd4:"我可以听音乐，或拿着我喜欢的东西。", pb_sd5:"然后我们回家。"
 });
 /* Start the course without an account (Dec 2026) */
+// Video library words
+Object.assign(T.en, { nav_videos:"Video library", nd_videos:"Short animated lessons in English and Spanish", vd_title:"Video library",
+  vd_lede:"Short animated videos for every lesson of the Caregiver Course. Watch them on their own, or open the lesson to go deeper.",
+  vd_lang:"Video language:", vd_overview:"Pillar overview", vd_lesson:"Lesson {n}", vd_open:"Open the lesson", vd_course:"Open the course",
+  vd_cta:"Watch the videos", vd_note:"These videos are for general education, not medical, legal or clinical advice for your child. They were made with the help of AI tools and reviewed by the Autism Kin team.",
+  v_d:"Short animated videos for every lesson of the Caregiver Course, in English and Spanish, with captions.",
+  seo_videos:"Free Autism Parent Videos (Caregiver Course) | Autism Kin", seo_videos_d:"Short, free animated videos for parents of children with autism: what a diagnosis means, how ABA and parent training work, and how to build skills at home. In English and Spanish, with captions." });
+Object.assign(T.es, { nav_videos:"Biblioteca de videos", nd_videos:"Lecciones animadas cortas en inglés y español", vd_title:"Biblioteca de videos",
+  vd_lede:"Videos animados cortos para cada lección del Curso para Cuidadores. Véalos por separado o abra la lección para aprender más.",
+  vd_lang:"Idioma del video:", vd_overview:"Introducción al pilar", vd_lesson:"Lección {n}", vd_open:"Abrir la lección", vd_course:"Abrir el curso",
+  vd_cta:"Ver los videos", vd_note:"Estos videos son de educación general y no son consejo médico, legal ni clínico para su hijo. Se hicieron con la ayuda de herramientas de IA y fueron revisados por el equipo de Autism Kin.",
+  v_d:"Videos animados cortos para cada lección del Curso para Cuidadores, en inglés y español, con subtítulos.",
+  seo_videos:"Videos gratuitos sobre autismo para padres | Autism Kin", seo_videos_d:"Videos animados cortos y gratuitos para padres de niños con autismo: qué significa un diagnóstico, cómo funcionan ABA y el entrenamiento para padres, y cómo practicar habilidades en casa. En español e inglés, con subtítulos." });
+Object.assign(T.zh, { nav_videos:"视频库", nd_videos:"英文和西班牙文的简短动画课程", vd_title:"视频库",
+  vd_lede:"家长课程每节课都配有简短的动画视频。可以单独观看，也可以打开课程深入学习。视频目前提供英文和西班牙文版本，并附有字幕。",
+  vd_lang:"视频语言：", vd_overview:"支柱概览", vd_lesson:"第{n}课", vd_open:"打开课程", vd_course:"打开课程",
+  vd_cta:"观看视频", vd_note:"这些视频仅供一般教育之用，不构成针对您孩子的医疗、法律或临床建议。视频在 AI 工具的帮助下制作，并经 Autism Kin 团队审核。",
+  v_d:"家长课程每节课都配有简短的动画视频，提供英文和西班牙文版本，并附有字幕。",
+  seo_videos:"免费自闭症家长视频（家长课程） | Autism Kin", seo_videos_d:"为自闭症儿童家长制作的免费简短动画视频：诊断意味着什么、ABA 和家长培训如何进行、如何在家练习技能。提供英文和西班牙文版本，并附有字幕。" });
+Object.assign(T.en, { p2_tag_new:"Now available" }); Object.assign(T.es, { p2_tag_new:"Ya disponible" }); Object.assign(T.zh, { p2_tag_new:"现已上线" });
 Object.assign(T.en, { c_start:"Start now", c_start_note:"Free, no account needed. Create one any time to save your progress." });
 Object.assign(T.es, { c_start:"Empezar ahora", c_start_note:"Gratis, sin necesidad de una cuenta. Cree una cuando quiera para guardar su progreso." });
 Object.assign(T.zh, { c_start:"立即开始", c_start_note:"免费，无需注册账户。可随时创建账户保存进度。" });
@@ -3098,6 +3145,37 @@ zh:{
 }};
 function lt(k, vars){ var s = (LT[lang] && LT[lang][k]) || LT.en[k] || ""; if (vars) for (var v in vars) s = s.split("{" + v + "}").join(vars[v]); return s; }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+// ----- Video library (files served from Cloudflare R2 by video-server/) -----
+var VIDEO_BASE = "https://autismkin-videos.peter-rodriguez.workers.dev/v1/";
+// Length in seconds of each video: [English, Spanish]
+var VIDEO_LEN = {"1-0":[35,36],"1-1":[87,86],"1-2":[91,91],"1-3":[81,84],"2-0":[33,32],"2-1":[83,80],"2-2":[77,79],"2-3":[74,74],"3-0":[34,34],"3-1":[74,75],"3-2":[72,73],"3-3":[79,82]};
+var vdLang = null;
+function renderVideos(){
+  var root = document.getElementById("vd-root"); if (!root || typeof COURSE === "undefined") return;
+  var vl = vdLang || (lang === "es" ? "es" : "en");
+  document.querySelectorAll("[data-vdlang]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.vdlang === vl)); });
+  var mmss = function(s){ return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); };
+  var esc = function(x){ return String(x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  root.innerHTML = COURSE.pillars.map(function(pl){
+    var items = [{k:pl.n + "-0", file:"p" + pl.n + "-overview", title:t("vd_overview"), meta:t("js_pillar").replace("{n}", lang === "zh" ? {I:"一", II:"二", III:"三"}[pl.numeral] : pl.numeral), href:urlFor("course"), go:' data-go="course"', link:t("vd_course")}]
+      .concat(pl.lessons.map(function(id, i){ return {k:id, file:"p" + pl.n + "-l" + (i + 1), title:L(id).t, meta:t("vd_lesson").replace("{n}", i + 1), href:langPrefix(lang) + "#lesson-" + id, go:"", link:t("vd_open")}; }));
+    return '<section class="vd-pillar" aria-labelledby="vd-p' + pl.n + '"><h2 id="vd-p' + pl.n + '">' + esc(t("js_pillar").replace("{n}", lang === "zh" ? {I:"一", II:"二", III:"三"}[pl.numeral] : pl.numeral) + " · " + t("p" + pl.numeral + "_n")) + '</h2>' +
+      '<p class="muted">' + esc(t("p" + pl.numeral + "_d")) + '</p><div class="vd-grid">' + items.map(function(v){
+        var base = VIDEO_BASE + v.file + "-" + vl, len = VIDEO_LEN[v.k] ? VIDEO_LEN[v.k][vl === "es" ? 1 : 0] : 0;
+        return '<article class="vd-card"><video controls playsinline preload="none" crossorigin="anonymous" poster="' + base + '.jpg" aria-label="' + esc(v.title) + '">' +
+          '<source src="' + base + '.mp4" type="video/mp4"><track kind="captions" src="' + base + '.vtt" srclang="' + vl + '" label="' + (vl === "es" ? "Español" : "English") + '" default></video>' +
+          '<div class="vd-body"><p class="vd-meta">' + esc(v.meta) + (len ? " · " + mmss(len) : "") + '</p><h3>' + esc(v.title) + '</h3><a class="text-link" href="' + v.href + '"' + v.go + '>' + esc(v.link) + ' →</a></div></article>';
+      }).join("") + '</div></section>';
+  }).join("");
+  if (window.fixLinks) fixLinks();
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-vdlang]"); if (!b) return;
+  vdLang = b.dataset.vdlang; renderVideos();
+});
+// Only one video plays at a time.
+document.addEventListener("play", function(e){ document.querySelectorAll(".vd-card video").forEach(function(v){ if (v !== e.target) v.pause(); }); }, true);
+renderVideos();
 var ALL_LESSONS = COURSE.pillars.reduce(function(a, p){ return a.concat(p.lessons); }, []);
 function L(id){ var x = COURSE.lessons[id]; return x[lang] || x.en; }
 function pillarName(n){ return t(["pI_n","pII_n","pIII_n"][n-1]); }
