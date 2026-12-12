@@ -762,6 +762,22 @@ input:focus, select:focus, textarea:focus{outline:none; border-color:var(--accen
 .crumb{font-size:.95rem}
 .meta-l{font-size:.95rem; font-weight:700; color:var(--accent-text)}
 .numeral-s{font-family:var(--display); font-size:1.2rem}
+.lv{margin:1.1rem 0 1.4rem}
+.lv video{display:block; width:100%; aspect-ratio:16/9; border-radius:14px; background:#1B2A4A}
+.lv figcaption{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem; margin-top:.5rem; font-size:.9rem; color:var(--muted)}
+.lv-lang{display:flex; gap:.35rem}
+.lv-lang button{font:inherit; font-size:.85rem; font-weight:700; background:none; border:1px solid var(--rule); color:var(--fg); border-radius:999px; padding:.25rem .75rem; min-height:2.2rem; cursor:pointer}
+.lv-lang button[aria-pressed="true"]{background:var(--btn-bg); border-color:var(--btn-bg); color:var(--btn-fg)}
+.lv-vis{margin-top:1rem; padding-top:1rem; border-top:1px dashed var(--rule)}
+.lv-vis p{margin:0 0 .7rem}
+.lv-vis-row{display:grid; grid-template-columns:repeat(auto-fill, minmax(15rem, 1fr)); gap:.6rem}
+.lv-vis-row a{display:flex; align-items:center; gap:.75rem; padding:.6rem .7rem; background:var(--surface); border:1px solid var(--rule); border-radius:14px; color:var(--fg); text-decoration:none; min-height:3.8rem}
+.lv-vis-row a:hover{border-color:var(--accent)}
+.lv-vis-row a:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.lv-vis-row .vs-prev{flex:none; width:5.6rem; min-height:2.8rem; padding:.3rem}
+.lv-vis-row b{display:block; font-size:.98rem; line-height:1.3}
+.lv-vis-row small{display:block; color:var(--muted); font-size:.82rem}
+.lv-vis-row .go{margin-left:auto; color:var(--accent-text); font-weight:700}
 .take, .tryit{border-radius:14px; padding:1.2rem 1.4rem; margin-top:.5rem}
 .take{background:var(--panel)}
 .take ul{margin:.5rem 0 0; padding-left:1.2rem; display:flex; flex-direction:column; gap:.35rem}
@@ -2496,7 +2512,7 @@ var VS_SAMPLE = {firstthen:["shoes","park"], routine:["wake","teeth","eat","shoe
 var PB_MARK_SVG = '<svg class="pb-mark" viewBox="-6 27 108 56" aria-hidden="true" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M48 55 C60 77 96 79 96 55 C96 31 60 33 48 55" stroke="#D9A441"/><path d="M48 55 C36 33 0 31 0 55 C0 79 36 77 48 55" stroke="#1B2A4A"/></svg>';
 function vsFromUrl(){ var m = location.search.match(/[?&]v=([a-z]+)/); VS.view = m && VS_TYPES.indexOf(m[1]) > -1 ? m[1] : null; }
 vsFromUrl();
-if (VS.view) setTimeout(function(){ if (!vsFromLink()) vsSetLayout(VS.view); renderBuilder(); }, 0);
+if (VS.view) setTimeout(function(){ if (!vsFromLink()){ vsSetLayout(VS.view); var qm = location.search.match(/[?&]q=([a-z]+)/); if (qm && PB_Q[qm[1]] && PB_Q[qm[1]].l === VS.view) pbLoad(qm[1]); } renderBuilder(); }, 0);
 function vsPresets(k){ return Object.keys(PB_Q).filter(function(q){ return PB_Q[q].l === k; }); }
 function vsMini(id){
   var c = pbFind(id); if (!c) return "";
@@ -3020,6 +3036,9 @@ Object.assign(T.zh, { pb_l_timer:"可视计时器", pb_l_timer_d:"显示还要�
   pb_wait_h:"等待", pb_timer_cross:"每过一分钟划掉一格。", pb_timer_len:"分钟", pb_calm_h:"我难过或生气时，可以：", pb_calm_f:"然后我会平静下来，准备好。", pb_sc_h:"我做到了！", pb_sc_cols:"早上|下午|晚上",
   pb_q_waittab:"等平板", pb_q_waitpark:"等一等，然后去公园", pb_q_calmplan:"我的平静计划", pb_q_calmschool:"学校平静计划", pb_q_morningcheck:"早晨自我检查", pb_q_tablecheck:"用餐自我检查",
   vs_start_t:"开始", vs_pause:"暂停", vs_timer_hint:"选好时间，然后点“开始”", vs_tap_check:"点选你做到的每一项", vs_timer_done:"时间到！" });
+Object.assign(T.en, { lv_watch:"Watch this lesson", lv_vis:"Try it with a ready-made visual", lv_vis_d:"Opens it ready to use on your phone or to print." });
+Object.assign(T.es, { lv_watch:"Vea esta lección", lv_vis:"Pruébelo con un apoyo visual ya hecho", lv_vis_d:"Se abre listo para usar en su teléfono o para imprimir." });
+Object.assign(T.zh, { lv_watch:"观看本课视频", lv_vis:"用现成的视觉支持试一试", lv_vis_d:"打开后即可在手机上使用或打印。" });
 // Video library words
 var VIDEO_POSTER_BASE = "https://autismkin-videos.peter-rodriguez.workers.dev/v1/";
 Object.assign(T.en, { hv_title:"New here? Start with a short video", hv_sub:"Friendly one-minute videos for parents, in English and Spanish, with captions." });
@@ -3904,11 +3923,40 @@ function viewLesson(id){
   learnRoot.innerHTML = guestNote() + '<article class="lesson">' +
     '<p class="crumb"><a href="#learn" class="text-link">' + esc(lt("back_dash")) + '</a></p>' +
     '<p class="meta-l"><span class="numeral-s">' + pl.numeral + '</span> ' + esc(pillarName(pl.n)) + ' &nbsp;|&nbsp; ' + esc(lt("lesson_n", {n:idx + 1})) + ' &nbsp;|&nbsp; ' + esc(lt("minutes", {m:les.min})) + '</p>' +
-    '<h1 tabindex="-1">' + esc(c.t) + '</h1>' + c.body.map(function(b){ return '<p>' + esc(b) + '</p>'; }).join("") +
+    '<h1 tabindex="-1">' + esc(c.t) + '</h1>' + lvVideoHTML(id) + c.body.map(function(b){ return '<p>' + esc(b) + '</p>'; }).join("") +
     '<aside class="take"><h2>' + esc(lt("takeaways")) + '</h2><ul>' + c.take.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></aside>' +
-    '<aside class="tryit"><h2>' + esc(lt("try_home")) + '</h2><p>' + esc(c.try) + '</p></aside>' + pdf +
+    '<aside class="tryit"><h2>' + esc(lt("try_home")) + '</h2><p>' + esc(c.try) + '</p>' + lvVisualsHTML(id) + '</aside>' + pdf +
     '<div class="lesson-actions">' + actions + '</div></article>';
+  lvWire(id);
 }
+// Each lesson: its short video (progress shared with the Video library) and ready-made visuals that match it.
+var LESSON_VISUALS = {"1-1":["free","checkin"], "1-2":["waittab"], "1-3":["doctor"], "2-1":["token","workbreak"], "2-2":["morning","park"], "2-3":["morningcheck","ta"], "3-1":["fct","calmplan"], "3-2":["morning","park","want"], "3-3":["want","core"]};
+function lvVideoHTML(id){
+  if (typeof VIDEO_LEN === "undefined" || !VIDEO_LEN[id]) return "";
+  var vl = vdL(), n = +id.split("-")[1], base = VIDEO_BASE + "p" + id.split("-")[0] + "-l" + n + "-" + vl;
+  return '<figure class="lv"><video id="lv-player" controls playsinline preload="metadata" crossorigin="anonymous" poster="' + base + '.jpg" aria-label="' + esc(lt("lv_watch") || t("lv_watch")) + '">' +
+    '<source src="' + base + '.mp4" type="video/mp4"><track kind="captions" src="' + base + '.vtt" srclang="' + vl + '" label="' + (vl === "es" ? "Español" : "English") + '" default></video>' +
+    '<figcaption><span>' + esc(t("lv_watch")) + ' · ' + vdTime(vdLen(id)) + '</span><span class="lv-lang">' + ["en", "es"].map(function(l){ return '<button type="button" data-lvlang="' + l + '" aria-pressed="' + (vl === l) + '">' + (l === "es" ? "Español" : "English") + '</button>'; }).join("") + '</span></figcaption></figure>';
+}
+function lvVisualsHTML(id){
+  var list = (LESSON_VISUALS[id] || []).filter(function(k){ return PB_Q[k]; }); if (!list.length) return "";
+  return '<div class="lv-vis"><p><b>' + esc(t("lv_vis")) + '</b><br><span class="muted">' + esc(t("lv_vis_d")) + '</span></p><div class="lv-vis-row">' + list.map(function(k){
+    var q = PB_Q[k];
+    return '<a href="' + urlFor("builder") + '?v=' + q.l + '&q=' + k + '"><span class="vs-prev">' + vsIds(q).map(vsMini).join("") + '</span><span><b>' + esc(t("pb_q_" + k)) + '</b><small>' + esc(t("pb_l_" + q.l)) + '</small></span><span aria-hidden="true" class="go">→</span></a>';
+  }).join("") + '</div></div>';
+}
+function lvWire(id){
+  var v = document.getElementById("lv-player"); if (!v) return;
+  var key = id + ":" + vdL(), last = 0;
+  v.addEventListener("loadedmetadata", function(){ var p = vdProg()[key]; if (p && !p.d && p.t > 5 && p.t < v.duration - 5) v.currentTime = p.t; });
+  v.addEventListener("timeupdate", function(){ if (Date.now() - last < 3000) return; last = Date.now(); if (v.currentTime > 5) vdSet(key, {t: v.currentTime}); });
+  v.addEventListener("pause", function(){ if (!v.ended && v.currentTime > 5) vdSet(key, {t: v.currentTime}); });
+  v.addEventListener("ended", function(){ vdSet(key, {t: 0, d: 1}); if (window.Track) Track.hit("lesson_video_done"); });
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("[data-lvlang]"); if (!b) return;
+  VD.lang = b.dataset.lvlang; vdSaveUi(); var h = location.hash.slice(1); if (h.indexOf("lesson-") === 0) viewLesson(h.slice(7));
+});
 
 var quizAnswers = {};
 function viewQuiz(result){
