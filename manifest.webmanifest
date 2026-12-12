@@ -1,0 +1,22 @@
+{
+  "name": "Autism Kin",
+  "short_name": "Autism Kin",
+  "description": "Free visual supports, short videos and a caregiver course for families of children with autism, in English, Spanish and Chinese.",
+  "id": "/visual-supports/",
+  "start_url": "/visual-supports/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F9F7F1",
+  "theme_color": "#1B2A4A",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Visual supports", "short_name": "Visuals", "url": "/visual-supports/?source=app", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Video library", "short_name": "Videos", "url": "/videos/?source=app", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Caregiver Course", "short_name": "Course", "url": "/course/?source=app", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
