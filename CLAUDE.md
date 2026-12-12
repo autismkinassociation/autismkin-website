@@ -17,6 +17,7 @@ Read README.md first. These are the rules Peter (the site owner) has set. He is 
 ## Services
 - Firebase (accounts, database). Rules live in `firebase/firestore.rules`; Peter pastes them into the Firebase console himself.
 - Formspree (contact), MailerLite (newsletter), Zeffy (donations).
+- Video library (`/videos/`): the Caregiver Course videos (English and Spanish, with captions and preview images) live in the Cloudflare R2 bucket `autismkin-videos` under `v1/`, and are served by the Cloudflare Worker in `video-server/` (https://autismkin-videos.peter-rodriguez.workers.dev). The list of videos and their lengths is `VIDEO_LEN` in `index.html`. To replace a video, upload it again under the same name; to add one, upload it and add it to `VIDEO_LEN`.
 - "Kin" question helper: Cloudflare Worker in `ask-server/`, answers only from approved answers in `ask-bank.json`. Its Claude API key is a Cloudflare secret (`ANTHROPIC_API_KEY`), never in code or chat.
 
 ## Pull requests

@@ -11,11 +11,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
 const CHECK = process.argv.includes("--check");
 const out = new Map(); // file -> content
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://autismkin.com";
 const LANGS = ["en", "es", "zh"];
 const HTML_LANG = { en: "en", es: "es", zh: "zh-Hans" };
@@ -25,6 +26,7 @@ const LANG_NAME = { en: "English", es: "Español", zh: "中文" };
 const PAGES = [
   { id: "home",      dir: "",                title: null,           desc: "h_lede" },
   { id: "resources", dir: "guides/",         title: "r_title",      desc: "r_lede" },
+  { id: "videos",    dir: "videos/",         title: "vd_title",     desc: "vd_lede" },
   { id: "support",   dir: "support/",        title: "bn_title",     desc: "bn_lede" },
   { id: "course",    dir: "course/",         title: "c_title",      desc: "c_lede" },
   { id: "builder",   dir: "visual-supports/",title: "pb_title",     desc: "pb_lede" },
