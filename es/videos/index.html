@@ -972,20 +972,57 @@ html:not(:lang(zh)) :is(h1,h2,h3){font-weight:450; letter-spacing:-0.012em}
 html:not(:lang(zh)) .hero h1{font-weight:400; letter-spacing:-0.02em; line-height:1.05}
 html:not(:lang(zh)) .brand-name{font-family:var(--body)}
 /* Video library */
-.vd-tools{display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin:1.6rem 0 .4rem}
-.vd-tools .lbl{font-weight:700; margin-right:.2rem}
-.vd-tools button[aria-pressed="true"]{background:var(--btn-bg); color:var(--btn-fg); border-color:var(--btn-bg)}
-.vd-pillar{margin-top:2.6rem}
-.vd-pillar h2{font-family:var(--display); font-size:1.6rem; margin:0 0 .3rem}
-.vd-pillar > p{margin:0 0 1.1rem}
-.vd-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(17rem, 1fr)); gap:1.2rem}
-.vd-card{background:var(--surface); border:1px solid var(--rule); border-radius:14px; overflow:hidden; display:flex; flex-direction:column}
-.vd-card video{display:block; width:100%; aspect-ratio:16/9; background:#1B2A4A}
-.vd-body{padding:.85rem 1rem 1rem; display:flex; flex-direction:column; gap:.3rem}
-.vd-meta{font-size:.85rem; color:var(--muted); margin:0}
-.vd-body h3{font-size:1.05rem; margin:0; line-height:1.3}
-.vd-body a{font-size:.95rem; margin-top:.2rem}
-</style>
+#vd-resume-wrap:empty{display:none}
+.vd-resume{display:flex; align-items:center; gap:.9rem; width:100%; text-align:left; margin:0 0 .4rem; padding:.85rem 1.1rem; background:var(--panel); border:0; border-radius:14px; font:inherit; color:var(--fg); cursor:pointer}
+.vd-resume:hover{outline:2px solid var(--accent)}
+.vd-resume .pl{flex:none; width:2.4rem; height:2.4rem; border-radius:50%; background:var(--btn-bg); color:var(--btn-fg); display:grid; place-items:center}
+.vd-resume .pl svg{width:1rem; height:1rem; fill:currentColor; margin-left:2px}
+.vd-resume small{display:block; color:var(--muted); font-size:.85rem}
+.vd-bar{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1rem; margin:0 0 1.4rem; border-bottom:1px solid var(--rule)}
+.vd-tabs{display:flex; gap:.2rem; overflow-x:auto}
+.vd-tabs button{font:inherit; background:none; border:0; border-bottom:3px solid transparent; padding:.6rem .9rem .7rem; color:var(--muted); cursor:pointer; text-align:left; white-space:nowrap}
+.vd-tabs button b{display:block; font-family:var(--display); font-weight:600; font-size:1.1rem; color:var(--fg)}
+.vd-tabs button small{font-size:.82rem}
+.vd-tabs button[aria-pressed="true"]{border-bottom-color:var(--accent)}
+.vd-tabs button[aria-pressed="true"] small{color:var(--accent-text)}
+.vd-tabs button:focus-visible, .vd-langs button:focus-visible, .vd-list button:focus-visible, .vd-resume:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.vd-langs{display:flex; align-items:center; gap:.4rem; padding-bottom:.6rem; font-size:.9rem; color:var(--muted)}
+.vd-langs button{font:inherit; font-size:.85rem; font-weight:700; background:none; border:1px solid var(--rule); color:var(--fg); border-radius:999px; padding:.25rem .75rem; cursor:pointer}
+.vd-langs button[aria-pressed="true"]{background:var(--btn-bg); border-color:var(--btn-bg); color:var(--btn-fg)}
+.vd-main{display:grid; grid-template-columns:minmax(0, 1.75fr) minmax(16rem, 1fr); gap:1.6rem; align-items:start}
+.vd-player video{display:block; width:100%; aspect-ratio:16/9; border-radius:14px; background:#1B2A4A}
+.vd-info{padding:.9rem .1rem 0}
+.vd-info p{margin:0; font-size:.9rem; color:var(--muted)}
+.vd-info h2{font-family:var(--display); font-size:1.45rem; line-height:1.25; margin:.2rem 0 .4rem}
+.vd-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--rule)}
+.vd-list li{border-bottom:1px solid var(--rule)}
+.vd-list button{display:flex; align-items:center; gap:.9rem; width:100%; min-height:3.6rem; padding:.85rem .6rem; background:none; border:0; font:inherit; color:var(--fg); text-align:left; cursor:pointer; border-radius:10px}
+.vd-list button:hover{background:var(--panel)}
+.vd-list button[aria-current="true"]{background:var(--panel)}
+.vd-list .st{flex:none; width:2.1rem; height:2.1rem; border-radius:50%; border:2px solid var(--rule); display:grid; place-items:center; font-size:.8rem; font-weight:700; color:var(--muted)}
+.vd-list .st.done{background:var(--accent); border-color:var(--accent); color:#1B2A4A}
+.vd-list .st svg{width:.9rem; height:.9rem}
+.vd-list .tx{flex:1; min-width:0}
+.vd-list .tx b{display:block; font-weight:600; font-size:1.02rem; line-height:1.3}
+.vd-list .tx small{display:block; color:var(--muted); font-size:.83rem; margin-top:.15rem}
+.vd-list .tx small.go{color:var(--accent-text)}
+.vd-list .pr{display:block; height:3px; border-radius:2px; background:var(--rule); margin-top:.4rem; overflow:hidden}
+.vd-list .pr i{display:block; height:100%; background:var(--accent)}
+.vd-count{font-size:.85rem; color:var(--muted); margin:.7rem .5rem 0}
+@media (max-width: 860px){ .vd-main{grid-template-columns:1fr} }
+@media (max-width: 640px){
+  .vd-bar{flex-direction:column; align-items:stretch; gap:.7rem; border-bottom:0; margin-bottom:1rem}
+  .vd-tabs{display:grid; grid-template-columns:repeat(3, 1fr); gap:.4rem; overflow:visible}
+  .vd-tabs button{text-align:center; border:2px solid var(--rule); border-radius:12px; padding:.7rem .3rem; min-height:3rem}
+  .vd-tabs button small{display:none}
+  .vd-tabs button[aria-pressed="true"]{background:var(--btn-bg); border-color:var(--btn-bg)}
+  .vd-tabs button[aria-pressed="true"] b{color:var(--btn-fg)}
+  .vd-langs{padding-bottom:0}
+  .vd-langs button{padding:.45rem .95rem; font-size:.9rem}
+  .vd-player video{border-radius:10px}
+  .vd-info h2{font-size:1.3rem}
+}
+</style></style>
 <!-- MailerLite Universal -->
 <script>
     (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
@@ -1256,9 +1293,14 @@ html:not(:lang(zh)) .brand-name{font-family:var(--body)}
   <!-- VIDEOS -->
   <main class="page" id="page-videos" data-page="videos">
     <div class="page-head"><h1 data-t="vd_title" tabindex="-1">Biblioteca de videos</h1><p data-t="vd_lede">Videos animados cortos para cada lección del Curso para Cuidadores. Véalos por separado o abra la lección para aprender más.</p></div>
-    <div class="vd-tools" role="group" aria-labelledby="vd-lbl"><span class="lbl" id="vd-lbl" data-t="vd_lang">Idioma del video:</span>
-      <button type="button" class="btn line sm" data-vdlang="en">English</button><button type="button" class="btn line sm" data-vdlang="es">Español</button></div>
+    <div class="vd-wrap">
+    <div id="vd-resume-wrap"></div>
+    <div class="vd-bar">
+      <div class="vd-tabs" id="vd-tabs" role="group" data-t-aria="vd_pillars"></div>
+      <div class="vd-langs" role="group" aria-labelledby="vd-lbl"><span id="vd-lbl" data-t="vd_lang">Idioma</span><button type="button" data-vdlang="en">English</button><button type="button" data-vdlang="es">Español</button></div>
+    </div>
     <div id="vd-root"></div>
+    </div>
     <p class="small-note" data-t="vd_note">Estos videos son de educación general y no son consejo médico, legal ni clínico para su hijo. Se hicieron con la ayuda de herramientas de IA y fueron revisados por el equipo de Autism Kin.</p>
   </main>
 
@@ -2535,19 +2577,22 @@ Object.assign(T.zh, {
 // Video library words
 Object.assign(T.en, { nav_videos:"Video library", nd_videos:"Short animated lessons in English and Spanish", vd_title:"Video library",
   vd_lede:"Short animated videos for every lesson of the Caregiver Course. Watch them on their own, or open the lesson to go deeper.",
-  vd_lang:"Video language:", vd_overview:"Pillar overview", vd_lesson:"Lesson {n}", vd_open:"Open the lesson", vd_course:"Open the course",
+  vd_lang:"Language", vd_overview:"Pillar overview", vd_lesson:"Lesson {n}", vd_open:"Open the lesson", vd_course:"Open the course", vd_pillars:"Pillars",
+  vd_done:"Finished", vd_at:"Pick up at {t}", vd_resume:"Pick up where you left off", vd_count:"{d} of {n} finished", vd_min:"{t} min",
   vd_cta:"Watch the videos", vd_note:"These videos are for general education, not medical, legal or clinical advice for your child. They were made with the help of AI tools and reviewed by the Autism Kin team.",
   v_d:"Short animated videos for every lesson of the Caregiver Course, in English and Spanish, with captions.",
   seo_videos:"Free Autism Parent Videos (Caregiver Course) | Autism Kin", seo_videos_d:"Short, free animated videos for parents of children with autism: what a diagnosis means, how ABA and parent training work, and how to build skills at home. In English and Spanish, with captions." });
 Object.assign(T.es, { nav_videos:"Biblioteca de videos", nd_videos:"Lecciones animadas cortas en inglés y español", vd_title:"Biblioteca de videos",
   vd_lede:"Videos animados cortos para cada lección del Curso para Cuidadores. Véalos por separado o abra la lección para aprender más.",
-  vd_lang:"Idioma del video:", vd_overview:"Introducción al pilar", vd_lesson:"Lección {n}", vd_open:"Abrir la lección", vd_course:"Abrir el curso",
+  vd_lang:"Idioma", vd_overview:"Introducción al pilar", vd_lesson:"Lección {n}", vd_open:"Abrir la lección", vd_course:"Abrir el curso", vd_pillars:"Pilares",
+  vd_done:"Terminado", vd_at:"Continúe en {t}", vd_resume:"Continúe donde se quedó", vd_count:"{d} de {n} terminados", vd_min:"{t} min",
   vd_cta:"Ver los videos", vd_note:"Estos videos son de educación general y no son consejo médico, legal ni clínico para su hijo. Se hicieron con la ayuda de herramientas de IA y fueron revisados por el equipo de Autism Kin.",
   v_d:"Videos animados cortos para cada lección del Curso para Cuidadores, en inglés y español, con subtítulos.",
   seo_videos:"Videos gratuitos sobre autismo para padres | Autism Kin", seo_videos_d:"Videos animados cortos y gratuitos para padres de niños con autismo: qué significa un diagnóstico, cómo funcionan ABA y el entrenamiento para padres, y cómo practicar habilidades en casa. En español e inglés, con subtítulos." });
 Object.assign(T.zh, { nav_videos:"视频库", nd_videos:"英文和西班牙文的简短动画课程", vd_title:"视频库",
   vd_lede:"家长课程每节课都配有简短的动画视频。可以单独观看，也可以打开课程深入学习。视频目前提供英文和西班牙文版本，并附有字幕。",
-  vd_lang:"视频语言：", vd_overview:"支柱概览", vd_lesson:"第{n}课", vd_open:"打开课程", vd_course:"打开课程",
+  vd_lang:"语言", vd_overview:"支柱概览", vd_lesson:"第{n}课", vd_open:"打开课程", vd_course:"打开课程", vd_pillars:"支柱",
+  vd_done:"已看完", vd_at:"从 {t} 继续", vd_resume:"从上次停下的地方继续", vd_count:"已看完 {d}/{n}", vd_min:"{t} 分钟",
   vd_cta:"观看视频", vd_note:"这些视频仅供一般教育之用，不构成针对您孩子的医疗、法律或临床建议。视频在 AI 工具的帮助下制作，并经 Autism Kin 团队审核。",
   v_d:"家长课程每节课都配有简短的动画视频，提供英文和西班牙文版本，并附有字幕。",
   seo_videos:"免费自闭症家长视频（家长课程） | Autism Kin", seo_videos_d:"为自闭症儿童家长制作的免费简短动画视频：诊断意味着什么、ABA 和家长培训如何进行、如何在家练习技能。提供英文和西班牙文版本，并附有字幕。" });
@@ -3148,32 +3193,82 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"
 var VIDEO_BASE = "https://autismkin-videos.peter-rodriguez.workers.dev/v1/";
 // Length in seconds of each video: [English, Spanish]
 var VIDEO_LEN = {"1-0":[35,36],"1-1":[87,86],"1-2":[91,91],"1-3":[81,84],"2-0":[33,32],"2-1":[83,80],"2-2":[77,79],"2-3":[74,74],"3-0":[34,34],"3-1":[74,75],"3-2":[72,73],"3-3":[79,82]};
-var vdLang = null;
+// Progress is kept on this device only: { "<pillar>-<n>:<lang>": {t: seconds, d: 1 when finished, at: last watched} }
+var VD = { lang: null, pillar: 1, sel: {}, key: "ak-video-progress" };
+try{ var _vs = JSON.parse(localStorage.getItem("ak-video-ui") || "{}"); if (_vs.lang) VD.lang = _vs.lang; if (_vs.pillar) VD.pillar = _vs.pillar; }catch(e){}
+function vdSaveUi(){ try{ localStorage.setItem("ak-video-ui", JSON.stringify({lang: VD.lang, pillar: VD.pillar})); }catch(e){} }
+function vdProg(){ try{ return JSON.parse(localStorage.getItem(VD.key) || "{}"); }catch(e){ return {}; } }
+function vdSet(k, v){ var p = vdProg(); p[k] = Object.assign(p[k] || {}, v, {at: Date.now()}); try{ localStorage.setItem(VD.key, JSON.stringify(p)); }catch(e){} }
+function vdL(){ return VD.lang || (lang === "es" ? "es" : "en"); }
+function vdTime(s){ s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+function vdEsc(x){ return String(x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function vdNum(pl){ return t("js_pillar").replace("{n}", lang === "zh" ? {I:"一", II:"二", III:"三"}[pl.numeral] : pl.numeral); }
+function vdItems(pl){
+  return [{k: pl.n + "-0", file: "p" + pl.n + "-overview", title: t("vd_overview"), meta: vdNum(pl), href: urlFor("course"), go: ' data-go="course"', link: t("vd_course"), no: "★"}]
+    .concat(pl.lessons.map(function(id, i){ return {k: id, file: "p" + pl.n + "-l" + (i + 1), title: L(id).t, meta: t("vd_lesson").replace("{n}", i + 1), href: langPrefix(lang) + "#lesson-" + id, go: "", link: t("vd_open"), no: String(i + 1)}; }));
+}
+function vdLen(k){ var x = VIDEO_LEN[k]; return x ? x[vdL() === "es" ? 1 : 0] : 0; }
+var CHECK_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function vdStatus(it){
+  var all = vdProg(), p = all[it.k + ":" + vdL()] || {}, len = vdLen(it.k);
+  if (p.d || (all[it.k + ":en"] || {}).d || (all[it.k + ":es"] || {}).d) return {done: true, text: t("vd_done") + " · " + vdTime(len)};
+  if (p.t > 5 && len && p.t < len - 5) return {done: false, part: Math.min(1, p.t / len), text: t("vd_at").replace("{t}", vdTime(p.t))};
+  return {done: false, text: vdTime(len)};
+}
 function renderVideos(){
   var root = document.getElementById("vd-root"); if (!root || typeof COURSE === "undefined") return;
-  var vl = vdLang || (lang === "es" ? "es" : "en");
+  var vl = vdL(), pl = COURSE.pillars[VD.pillar - 1] || COURSE.pillars[0], items = vdItems(pl);
   document.querySelectorAll("[data-vdlang]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.vdlang === vl)); });
-  var mmss = function(s){ return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); };
-  var esc = function(x){ return String(x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
-  root.innerHTML = COURSE.pillars.map(function(pl){
-    var items = [{k:pl.n + "-0", file:"p" + pl.n + "-overview", title:t("vd_overview"), meta:t("js_pillar").replace("{n}", lang === "zh" ? {I:"一", II:"二", III:"三"}[pl.numeral] : pl.numeral), href:urlFor("course"), go:' data-go="course"', link:t("vd_course")}]
-      .concat(pl.lessons.map(function(id, i){ return {k:id, file:"p" + pl.n + "-l" + (i + 1), title:L(id).t, meta:t("vd_lesson").replace("{n}", i + 1), href:langPrefix(lang) + "#lesson-" + id, go:"", link:t("vd_open")}; }));
-    return '<section class="vd-pillar" aria-labelledby="vd-p' + pl.n + '"><h2 id="vd-p' + pl.n + '">' + esc(t("js_pillar").replace("{n}", lang === "zh" ? {I:"一", II:"二", III:"三"}[pl.numeral] : pl.numeral) + " · " + t("p" + pl.numeral + "_n")) + '</h2>' +
-      '<p class="muted">' + esc(t("p" + pl.numeral + "_d")) + '</p><div class="vd-grid">' + items.map(function(v){
-        var base = VIDEO_BASE + v.file + "-" + vl, len = VIDEO_LEN[v.k] ? VIDEO_LEN[v.k][vl === "es" ? 1 : 0] : 0;
-        return '<article class="vd-card"><video controls playsinline preload="none" crossorigin="anonymous" poster="' + base + '.jpg" aria-label="' + esc(v.title) + '">' +
-          '<source src="' + base + '.mp4" type="video/mp4"><track kind="captions" src="' + base + '.vtt" srclang="' + vl + '" label="' + (vl === "es" ? "Español" : "English") + '" default></video>' +
-          '<div class="vd-body"><p class="vd-meta">' + esc(v.meta) + (len ? " · " + mmss(len) : "") + '</p><h3>' + esc(v.title) + '</h3><a class="text-link" href="' + v.href + '"' + v.go + '>' + esc(v.link) + ' →</a></div></article>';
-      }).join("") + '</div></section>';
+  // tabs
+  document.getElementById("vd-tabs").innerHTML = COURSE.pillars.map(function(p){
+    var its = vdItems(p), d = its.filter(function(it){ return vdStatus(it).done; }).length;
+    return '<button type="button" data-vdp="' + p.n + '" aria-pressed="' + (p.n === pl.n) + '"><b>' + vdEsc(vdNum(p)) + '</b><small>' + vdEsc(t("p" + p.numeral + "_n")) + (d ? " · " + d + "/" + its.length : "") + '</small></button>';
   }).join("");
+  // "pick up where you left off": the most recent unfinished video
+  var prog = vdProg(), last = null;
+  Object.keys(prog).forEach(function(k){ var x = prog[k]; var kl = k.split(":"), xl = VIDEO_LEN[kl[0]] ? VIDEO_LEN[kl[0]][kl[1] === "es" ? 1 : 0] : 0; if (!x.d && x.t > 5 && x.t < xl - 5 && (!last || x.at > prog[last].at)) last = k; });
+  var rw = document.getElementById("vd-resume-wrap");
+  if (last){
+    var lk = last.split(":")[0], lp = COURSE.pillars[+lk.split("-")[0] - 1], li = vdItems(lp).filter(function(it){ return it.k === lk; })[0];
+    rw.innerHTML = '<button type="button" class="vd-resume" data-vdgo="' + lk + '" data-vdgl="' + last.split(":")[1] + '"><span class="pl"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></span><span><b>' + vdEsc(t("vd_resume")) + '</b><small>' + vdEsc(vdNum(lp) + " · " + li.title + " · " + t("vd_at").replace("{t}", vdTime(prog[last].t))) + '</small></span></button>';
+  } else rw.innerHTML = "";
+  // player + playlist
+  var sel = VD.sel[pl.n] || 0, it = items[sel], base = VIDEO_BASE + it.file + "-" + vl;
+  var done = items.filter(function(x){ return vdStatus(x).done; }).length;
+  root.innerHTML = '<div class="vd-main"><div class="vd-player"><video id="vd-player" controls playsinline preload="metadata" crossorigin="anonymous" poster="' + base + '.jpg" aria-label="' + vdEsc(it.title) + '" data-k="' + it.k + '">' +
+    '<source src="' + base + '.mp4" type="video/mp4"><track kind="captions" src="' + base + '.vtt" srclang="' + vl + '" label="' + (vl === "es" ? "Español" : "English") + '" default></video>' +
+    '<div class="vd-info"><p>' + vdEsc(it.meta + " · " + vdTime(vdLen(it.k))) + '</p><h2>' + vdEsc(it.title) + '</h2><a class="text-link" href="' + it.href + '"' + it.go + '>' + vdEsc(it.link) + ' →</a></div></div>' +
+    '<div><ol class="vd-list">' + items.map(function(x, i){
+      var st = vdStatus(x);
+      return '<li><button type="button" data-vdi="' + i + '"' + (i === sel ? ' aria-current="true"' : "") + '><span class="st' + (st.done ? " done" : "") + '">' + (st.done ? CHECK_SVG : vdEsc(x.no)) + '</span>' +
+        '<span class="tx"><b>' + vdEsc(x.title) + '</b><small' + (st.part ? ' class="go"' : "") + '>' + vdEsc(st.text) + '</small>' + (st.part ? '<span class="pr"><i style="width:' + Math.round(st.part * 100) + '%"></i></span>' : "") + '</span></button></li>';
+    }).join("") + '</ol><p class="vd-count">' + vdEsc(t("p" + pl.numeral + "_n") + " · " + t("vd_count").replace("{d}", done).replace("{n}", items.length)) + '</p></div></div>';
   if (window.fixLinks) fixLinks();
+  vdWire();
+}
+// Remember the position while playing, resume there, and mark finished videos.
+function vdWire(){
+  var v = document.getElementById("vd-player"); if (!v) return;
+  var key = v.dataset.k + ":" + vdL(), lastSave = 0;
+  v.addEventListener("loadedmetadata", function(){ var p = vdProg()[key]; if (p && !p.d && p.t > 5 && p.t < v.duration - 5) v.currentTime = p.t; });
+  v.addEventListener("timeupdate", function(){ if (Date.now() - lastSave < 3000) return; lastSave = Date.now(); if (v.currentTime > 5) vdSet(key, {t: v.currentTime}); });
+  v.addEventListener("pause", function(){ if (!v.ended && v.currentTime > 5) { vdSet(key, {t: v.currentTime}); vdRefresh(); } });
+  v.addEventListener("ended", function(){ vdSet(key, {t: 0, d: 1}); if (window.Track) Track.hit("video_done"); vdRefresh(); });
+}
+// Update the playlist and tabs without interrupting the player.
+function vdRefresh(){
+  // Re-draw, then put the playing video element back so playback is not interrupted.
+  var old = document.getElementById("vd-player");
+  renderVideos();
+  var nv = document.getElementById("vd-player");
+  if (old && nv && nv.dataset.k === old.dataset.k) nv.parentNode.replaceChild(old, nv);
 }
 document.addEventListener("click", function(e){
-  var b = e.target.closest("[data-vdlang]"); if (!b) return;
-  vdLang = b.dataset.vdlang; renderVideos();
+  var b = e.target.closest("[data-vdlang]"); if (b){ VD.lang = b.dataset.vdlang; vdSaveUi(); renderVideos(); return; }
+  b = e.target.closest("[data-vdp]"); if (b){ VD.pillar = +b.dataset.vdp; vdSaveUi(); renderVideos(); return; }
+  b = e.target.closest("[data-vdi]"); if (b){ VD.sel[VD.pillar] = +b.dataset.vdi; renderVideos(); var v = document.getElementById("vd-player"); if (v){ v.scrollIntoView({block: "nearest", behavior: "smooth"}); v.play().catch(function(){}); } return; }
+  b = e.target.closest("[data-vdgo]"); if (b){ var k = b.dataset.vdgo, n = +k.split("-")[0], i = +k.split("-")[1]; VD.pillar = n; VD.lang = b.dataset.vdgl || VD.lang; VD.sel[n] = i; vdSaveUi(); renderVideos(); var v2 = document.getElementById("vd-player"); if (v2){ v2.scrollIntoView({block: "center", behavior: "smooth"}); v2.play().catch(function(){}); } }
 });
-// Only one video plays at a time.
-document.addEventListener("play", function(e){ document.querySelectorAll(".vd-card video").forEach(function(v){ if (v !== e.target) v.pause(); }); }, true);
 renderVideos();
 var ALL_LESSONS = COURSE.pillars.reduce(function(a, p){ return a.concat(p.lessons); }, []);
 function L(id){ var x = COURSE.lessons[id]; return x[lang] || x.en; }
