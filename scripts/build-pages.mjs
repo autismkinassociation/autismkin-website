@@ -69,7 +69,7 @@ const rel = (lang, dir) => "/" + (lang === "en" ? "" : lang + "/") + dir;
 const word = (lang, key) => { const v = T[lang][key] ?? T.en[key]; if (!v) throw new Error(`Missing T.${lang}.${key}`); return v; };
 const maybe = (lang, key) => T[lang][key] ?? T.en[key];
 const ld = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
-const ORG = { "@type": "NGO", "@id": SITE + "/#org", name: "Autism Kin Association", url: SITE + "/" };
+const ORG = { "@type": "NGO", "@id": SITE + "/#org", name: "Autism Kin Association", url: SITE + "/", taxID: "43-2426986", nonprofitStatus: "Nonprofit501c3" };
 const titleOf = (p, lang) => maybe(lang, "seo_" + p.id) || (p.title ? word(lang, p.title) + " | Autism Kin" : "Autism Kin: " + word(lang, "h_title").replace(/[.。]$/, ""));
 const descOf = (p, lang) => maybe(lang, "seo_" + p.id + "_d") || word(lang, p.desc);
 const crumbs = (lang, items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList",
